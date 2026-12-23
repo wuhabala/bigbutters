@@ -1,4 +1,5 @@
-const CACHE_NAME = 'basquiat-soup-v5';
+const CACHE_PREFIX = 'basquiat-soup-';
+const CACHE_NAME = CACHE_PREFIX + 'v6';
 
 const CORE_ASSETS = [
   '/soup/',
@@ -32,7 +33,7 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+        Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k)))
       )
       .then(() => self.clients.claim())
   );

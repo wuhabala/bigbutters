@@ -415,7 +415,7 @@
     // Model badge (shortened display name; hidden in blind mode until revealed)
     if (state.blindMode) {
       elCardModel.textContent = '???';
-      elCardModel.setAttribute('aria-label', '盲测中，作者模型已隐藏');
+      elCardModel.setAttribute('aria-label', soup.edition === 'general' ? '盲测中，来源已隐藏' : '盲测中，作者模型已隐藏');
       elCardModel.title = '盲测中';
       elCardModel.classList.add('is-blind');
     } else {
@@ -973,7 +973,8 @@
       const allBtn = document.createElement('button');
       allBtn.type = 'button';
       allBtn.className = 'cat-pill';
-      allBtn.textContent = '全部模型';
+      elCatalogModelFilters.setAttribute('aria-label', edition === 'general' ? '来源筛选' : '模型筛选');
+      allBtn.textContent = edition === 'general' ? '全部来源' : '全部模型';
       allBtn.setAttribute('aria-pressed', String(catalogModel === 'ALL'));
       allBtn.addEventListener('click', () => {
         catalogModel = 'ALL';
