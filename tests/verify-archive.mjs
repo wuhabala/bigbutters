@@ -33,11 +33,13 @@ for (const path of hidden) {
 }
 
 const home = JSDOM.fragment(html('/'));
-assert.equal(home.querySelector('h1')?.textContent, '海龟汤');
+assert.match(home.querySelector('h1')?.textContent ?? '', /大大黄油\s*个人作品展/);
+assert(home.querySelector('#work-title'));
+assert.equal(!!home.querySelector('a[href="#more"]'), !!home.querySelector('#more'));
 assert(!home.querySelector('a[href^="/topics/"], a[href^="/research/"]'));
 const soup = existsSync('dist/soup/index.html');
 assert.equal(!!home.querySelector('a[href="/soup/"]'), soup);
-if (!soup) assert(home.querySelector('button[disabled]'));
+if (!soup) assert(home.querySelector('button[disabled], .unavailable'));
 
 let links = 0;
 for (const path of routes) {

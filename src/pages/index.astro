@@ -1,86 +1,111 @@
 ---
-import { existsSync } from 'node:fs';
 import { getImage, Image } from 'astro:assets';
 import BaseLayout from '@layouts/BaseLayout.astro';
-import Nav from '@components/chrome/Nav.astro';
-import turtle from '../assets/home/turtle-soup.webp';
+import Masthead from '@components/gallery/Masthead.astro';
+import MoreWorks from '@components/gallery/MoreWorks.astro';
+import { projects, curate } from '../data/projects';
 
-const ready = existsSync('public/soup/index.html');
-const share = await getImage({ src: turtle, width: 1000, format: 'jpg', quality: 86 });
+const { lead, others } = curate(projects);
+const share = await getImage({ src: lead.cover, width: Math.min(1000, lead.cover.width), format: 'jpg', quality: 86 });
+const letters = Array.from(lead.title);
 ---
 <BaseLayout
-  title="海龟汤 · 大大黄油"
-  description="一碗海龟汤，一个离奇的故事。向主持人提问，从「是」「否」「无关」拼出真相。"
+  title={`大大黄油 · 个人作品展 | ${lead.title}`}
+  description={`大大黄油的个人作品展，主推《${lead.title}》。${lead.description.replaceAll('\n', '')}`}
   ogImage={share.src}
-  bodyClass="soup"
+  bodyClass="gallery"
   preloadReadingFonts={false}
 >
   <Fragment slot="head">
     <link rel="icon" type="image/svg+xml" href="/butter.svg" />
     <link rel="preload" href="/fonts/MaShanZheng-Soup.woff2" as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#fff7e5" />
+    <meta name="theme-color" content={lead.paper} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta property="og:image:alt" content="戴着王冠的海龟从蓝色汤碗里探出头，头顶飘着一个问号。" />
+    <meta property="og:image:alt" content={lead.alt} />
   </Fragment>
-  <div class="poster">
-    <header>
-      <a class="brand" href="/"><img src="/butter.svg" alt="" width="42" height="34" />大大黄油</a>
-      <Nav />
-    </header>
-    <main>
-      <div class="lettering">
-        <p lang="en">Turtle Soup</p>
-        <h1>海<span>龟</span>汤</h1>
-        <svg viewBox="0 0 500 52" aria-hidden="true">
-          <path fill="currentColor" d="M8 17 3 10 45 9 28 6 Q312 -1 490 17L463 19 494 24 440 23 451 26Q279 13 104 30L403 33 415 40 371 39 384 44 12 38 22 32 15 31 126 18Z"/>
-          <path stroke="currentColor" stroke-width="3" fill="none" d="M12 22Q159 5 480 27M37 42 363 47M4 5 91 4"/>
+  <div id="top" class="exhibit" style={`--paper:${lead.paper}; --highlight:${lead.accent}`}>
+    <div class="poster">
+      <Masthead />
+      <main id="featured" aria-labelledby="work-title">
+        <div class="intro">
+          <div class="label">
+            <span class="number">
+              No. {lead.number}
+              <svg viewBox="0 0 122 62" aria-hidden="true" stroke="currentColor" stroke-linecap="round" fill="none">
+                <path stroke-width="3.5" d="M99 10C60 -5 -7 17 5 42S135 49 113 18C103 5 63 4 43 12"/>
+                <path stroke-width="1.5" d="M17 44C-17 18 101 -16 117 19 133 51 35 60 22 52"/>
+              </svg>
+            </span>
+            <span class="category">{lead.category}</span>
+          </div>
+          <div class="lettering" style={`--columns:${Math.min(6, Math.max(3, letters.length))}`}>
+            <h2 id="work-title" aria-label={lead.title}>{letters.map(c => <span>{c}</span>)}</h2>
+            <div class="caption">
+              <svg viewBox="0 0 270 47" preserveAspectRatio="none" aria-hidden="true">
+                <path fill="currentColor" d="m5 16 2-5 9 1 -7-3 72-2 -13-2 Q142 2 256 5l-9 3 18 1 -34 4 26 2 -162 10 130 3 -31 2 52 8 -62-1 5 3L9 33l3-5 -9 1 54-11 -52 3Z"/>
+                <path fill="none" stroke="currentColor" stroke-width="2.3" d="m7 6 137-4M0 24 251 8M13 36l187 6 -113-7M30 41l35 1"/>
+              </svg>
+              {lead.english && <p lang="en">{lead.english}</p>}
+            </div>
+          </div>
+        </div>
+        <Image class:list={['art', { overprint: lead.overprint }]} src={lead.cover} alt={lead.alt}
+          widths={[420, 680, 900, 1254]} sizes="(min-width: 760px) 49vw, 86vw"
+          quality={86} loading="eager" fetchpriority="high" />
+        <div class="invitation">
+          <p>{lead.description}</p>
+          <div class="action">
+            {lead.ready ? (
+              <a class="go" href={lead.href}>{lead.action}
+                <svg viewBox="0 0 78 40" aria-hidden="true" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round">
+                  <path stroke-width="5" d="m5 21 64-3 M48 4l23 14-27 18"/>
+                  <path stroke-width="2" d="M3 18q45 4 63 1M44 2l30 17-25 13"/>
+                </svg>
+              </a>
+            ) : (
+              <button class="go" type="button" disabled aria-describedby="status">{lead.action}</button>
+            )}
+            <svg class="rays" viewBox="0 0 66 64" aria-hidden="true" stroke="currentColor" stroke-linecap="round">
+              <path stroke-width="5" d="M6 33 17 6M21 43 53 16M30 57 59 52"/>
+              <path stroke-width="2" d="M4 29 15 5M18 42 52 11M31 54 53 53"/>
+            </svg>
+          </div>
+          {!lead.ready && <small id="status">暂时无法打开此作品</small>}
+        </div>
+      </main>
+      <div class="imprint">
+        <span lang="en">BigButters © {new Date().getFullYear()}</span>
+        {others.length > 0 && <a href="#more">更多作品 ↓</a>}
+        <svg viewBox="0 0 124 24" aria-hidden="true">
+          {['#12120f', '#1243ae', '#008778', '#dc2715', '#ffcd00'].map((color, i) => (
+            <path fill={color} transform={`translate(${i * 25} 0) rotate(${i % 2 ? 8 : -9} 12 12)`}
+              d="M2 4 20 2 18 5 22 4 21 19 18 18 17 21 1 20 4 18 1 18 3 10Z"/>
+          ))}
         </svg>
       </div>
-      <Image class="turtle" src={turtle} alt="戴着王冠的海龟从蓝色汤碗里探出头，头顶飘着一个问号。"
-        widths={[420, 680, 900, 1254]} sizes="(min-aspect-ratio: 4/5) and (min-width: 760px) 49vw, 86vw"
-        quality={86} loading="eager" fetchpriority="high" />
-      <div class="play">
-        <p>读完谜面，向主持人提问。<br />从<b>「是」</b><b>「否」</b><b>「无关」</b>拼出真相。</p>
-        <div class="action">
-          {ready ? (
-            <a class="go" href="/soup/">进入游戏</a>
-          ) : (
-            <button class="go" type="button" disabled aria-describedby="status">进入游戏</button>
-          )}
-          <svg class="arrow" viewBox="0 0 122 75" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path stroke-width="5" d="M116 8C99 33 61 29 70 15 82-1 115 53 13 53M31 36 7 54 35 69"/>
-            <path stroke-width="2" d="M118 5C95 32 63 24 69 16 88-4 101 57 10 56M29 34 6 52 37 65"/>
-          </svg>
-        </div>
-        {!ready && <small id="status">游戏暂不可用</small>}
-      </div>
-    </main>
+    </div>
+    {others.length > 0 && <MoreWorks items={others} />}
   </div>
 </BaseLayout>
 
 <style>
   @font-face {
-    font-family: 'Soup Brush';
+    font-family: 'Exhibit Brush';
     src: url('/fonts/MaShanZheng-Soup.woff2') format('woff2');
     font-display: swap;
   }
-  :global(body.soup) {
-    background: #fff7e5;
-    color: #15120e;
+  .exhibit {
+    --red: #df2313;
+    --blue: #103dae;
+    --brush: 'Exhibit Brush', 'Ma Shan Zheng', var(--font-sans);
+    --marker: 'Permanent Marker', cursive;
+    --gutter: clamp(16px, 5vw, 88px);
+    background: var(--paper);
+    color: #131210;
     font-family: var(--font-sans);
   }
-  .poster {
-    --red: #dc2715;
-    --blue: #123da7;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    min-height: 100svh;
-    max-width: 1620px;
-    padding: 0 6vw;
-    margin: auto;
-  }
-  .poster::after {
+  .exhibit :global(a:focus-visible) { outline: 3px dashed var(--blue); outline-offset: 6px; }
+  .exhibit::after {
     content: '';
     position: fixed;
     inset: 0;
@@ -89,118 +114,157 @@ const share = await getImage({ src: turtle, width: 1000, format: 'jpg', quality:
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='paper'%3E%3CfeTurbulence baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23paper)' opacity='.85' d='M0 0h150v150H0z'/%3E%3C/svg%3E");
     mix-blend-mode: multiply;
   }
-  header, .brand, .action { display: flex; align-items: center; }
-  header { justify-content: space-between; padding: clamp(8px, 2svh, 24px) 0; }
-  .brand {
-    gap: 6px;
-    font: 24px 'Soup Brush', sans-serif;
-    -webkit-text-stroke: 0.6px;
-    transform: rotate(-2deg);
+  .poster {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    max-width: 1620px;
+    padding: 0 var(--gutter);
+    margin: auto;
   }
-  .brand img { width: 1.5em; height: auto; }
-  header :global(.site-nav) { gap: clamp(20px, 3vw, 54px); }
-  header :global(.nav-link) {
-    display: grid;
-    align-items: center;
-    min-height: 44px;
-    font: 600 clamp(15px, 1.3vw, 19px) var(--font-sans);
-    letter-spacing: .08em;
-    color: inherit;
-  }
-  header :global(.nav-link:hover), .brand:hover { color: var(--blue); }
   main {
     flex: 1;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     align-content: center;
     text-align: center;
-    row-gap: clamp(12px, 2.3svh, 32px);
-    padding: 8px 0 26px;
+    row-gap: clamp(12px, 2.1svh, 26px);
+    padding-block: 20px;
   }
-  .lettering { transform: rotate(-5deg); font-size: min(24vw, 12svh, 140px); }
-  .lettering p {
-    font: clamp(20px, 3.4svh, 34px)/1 'Permanent Marker', cursive;
-    color: var(--blue);
-    text-transform: uppercase;
-    letter-spacing: .025em;
-  }
-  h1 {
-    font: 1em/1.04 'Soup Brush', sans-serif;
-    letter-spacing: -.055em;
+  .intro { display: grid; justify-items: center; gap: clamp(12px, 2.1svh, 26px); width: 100%; }
+  .label, .number, .caption, .go, .imprint { display: flex; align-items: center; }
+  .label { gap: 1.3em; font-size: clamp(14px, 3.5vw, 19px); }
+  .number {
+    font: 1.32em/1.1 var(--marker);
+    position: relative;
+    transform: rotate(-6deg);
+    justify-content: center;
     white-space: nowrap;
-    -webkit-text-stroke: .04em;
   }
-  h1 span { display: inline-block; transform: rotate(7deg) translateY(.04em); }
-  .lettering svg { width: 2.95em; max-width: none; margin-left: -1%; color: var(--red); }
-  .turtle { width: min(86vw, 41svh, 540px); height: auto; mix-blend-mode: multiply; }
-  .play p { font-size: clamp(15px, 4.1vw, 20px); font-weight: 500; line-height: 1.85; }
-  b { font-weight: 800; white-space: nowrap; }
-  .action { margin-top: clamp(16px, 3svh, 32px); position: relative; width: fit-content; margin-inline: auto; }
+  .number svg { position: absolute; width: 148%; max-width: none; color: var(--red); }
+  .category { font-weight: 650; letter-spacing: .15em; }
+  .lettering {
+    transform: rotate(-4deg);
+    font-size: calc(min(74vw, 31svh, 380px) / var(--columns));
+    width: fit-content;
+    max-width: 100%;
+  }
+  h2 { font: 1em/1.06 var(--brush); -webkit-text-stroke: .038em; text-wrap: balance; }
+  h2 span { display: inline-block; white-space: pre; }
+  h2 span:nth-child(3n+2) { transform: rotate(6deg) translateY(.04em); }
+  .caption { gap: .09em; margin-top: .045em; }
+  .caption svg { width: 0; flex: 1; color: var(--red); min-width: 0; height: .31em; }
+  .caption p {
+    max-width: 74%;
+    color: var(--blue);
+    font: clamp(17px, .285em, 46px)/1 var(--marker);
+    text-transform: uppercase;
+    transform: rotate(1deg);
+  }
+  .art { width: min(83vw, 39svh, 540px); aspect-ratio: 1; height: auto; object-fit: contain; }
+  .overprint { mix-blend-mode: multiply; }
+  .invitation { font-size: clamp(15px, 4.1vw, 20px); line-height: 1.65; font-weight: 550; }
+  .invitation p { white-space: pre-line; text-wrap: balance; }
+  .action { position: relative; width: fit-content; max-width: 100%; margin: clamp(14px, 2.4svh, 32px) auto 0; }
   .go {
     appearance: none;
-    display: flex;
-    align-items: center;
     justify-content: center;
-    padding: .42em 1.15em .5em;
-    font: clamp(27px, 3.8svh, 36px)/1 'Soup Brush', sans-serif;
-    letter-spacing: .08em;
-    -webkit-text-stroke: 1px;
+    gap: .72em;
+    padding: .42em .94em .48em;
+    font: clamp(26px, 3.65svh, 36px)/1 var(--brush);
+    letter-spacing: .05em;
+    -webkit-text-stroke: .028em;
     border: 3px solid currentColor;
-    border-radius: 2% 1% 3% 1% / 5% 8% 3% 7%;
-    color: #15120e;
-    background: #ffcf00;
+    border-radius: 1% 2% 1% 2% / 4% 6% 3% 7%;
+    color: #131210;
+    background: var(--highlight);
     opacity: 1;
     transform: rotate(-2deg);
     box-shadow: 5px 6px 0 currentColor;
   }
-  a.go:hover { background: #ffe355; transform: rotate(0) translateY(-2px); }
+  .go::after {
+    content: '';
+    position: absolute;
+    inset: 0 -3px -2px -4px;
+    border: 1.5px solid;
+    transform: rotate(1deg);
+    pointer-events: none;
+  }
+  .go svg { width: 1.65em; }
+  a.go:is(:hover, :focus-visible) {
+    transform: rotate(.5deg) translateY(-3px);
+    box-shadow: 6px 8px 0 currentColor;
+  }
+  a.go:is(:hover, :focus-visible) svg { transform: translateX(.3em); }
   a.go:active { box-shadow: 1px 1px 0 currentColor; transform: translate(4px, 5px); }
   .go:disabled { cursor: not-allowed; }
-  .arrow { position: absolute; left: 108%; top: 0; color: var(--red); width: min(15vw, 110px); }
-  @media (max-width: 360px) { .go { font-size: 26px; } }
-  small { display: block; margin-top: 16px; font-size: 13px; color: #635749; }
-  @media (min-width: 760px) and (min-aspect-ratio: 4/5), (min-aspect-ratio: 6/5) and (min-width: 560px) {
-    .poster { padding-inline: min(6vw, 92px); }
-    .brand { font-size: clamp(26px, 2.2vw, 36px); }
+  .rays { position: absolute; left: 103%; top: -42%; color: var(--red); width: min(10vw, 62px); pointer-events: none; }
+  small { display: block; line-height: 1.2; margin-top: 14px; font-size: 13px; color: #635749; }
+  .imprint { justify-content: space-between; gap: 10px; padding: 6px 0 clamp(12px, 2.5svh, 34px); }
+  .imprint span { font: clamp(12px, 1.2vw, 18px)/1.2 var(--marker); text-transform: uppercase; }
+  .imprint svg { width: clamp(72px, 9vw, 138px); }
+  .imprint a { line-height: 1.4; font-size: clamp(14px, 1.2vw, 18px); font-weight: 650; padding: 5px; }
+  .imprint a:hover { text-decoration: underline wavy var(--red); text-underline-offset: 5px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .go, .go svg { transition: transform .17s ease, box-shadow .17s ease; }
+  }
+  @media (max-height: 795px) and (orientation: portrait) {
+    main { row-gap: 12px; padding-block: 16px; }
+    .art { width: min(78vw, 36svh); }
+    .invitation { font-size: 15px; line-height: 1.5; }
+    .action { margin-top: 12px; }
+    .imprint { padding-bottom: 8px; }
+    .go { font-size: 24px; }
+  }
+  @media (orientation: portrait) and (max-height: 860px), (orientation: landscape) and (max-height: 520px) {
+    .poster:has(.go:disabled) .imprint:not(:has(a)) { display: none; }
+  }
+  @media (max-height: 620px) and (orientation: portrait) {
+    .art { width: min(72vw, 31svh); }
+    .intro { gap: 11px; }
+    main { padding-block: 14px; }
+    .imprint { padding: 0 0 6px; }
+    .imprint a { padding: 2px; }
+    small { line-height: 1; }
+  }
+  @media (min-width: 760px) and (min-aspect-ratio: 4/5), (min-width: 560px) and (min-aspect-ratio: 6/5) {
     main {
-      grid-template-columns: 44% 56%;
+      grid-template-columns: 45% 55%;
       grid-template-rows: auto auto;
-      row-gap: clamp(34px, 7svh, 80px);
+      row-gap: clamp(26px, 4.6svh, 54px);
+      justify-items: start;
       text-align: left;
-      padding: 1svh 0 7svh;
+      padding-block: clamp(18px, 2.5svh, 48px);
     }
-    .lettering { justify-self: start; align-self: end; margin-left: 6%; }
-    .lettering p { font-size: min(3.1vw, 5.5svh, 50px); margin: 0 0 .16em .3em; }
-    .lettering { font-size: min(11.8vw, 21svh, 190px); }
-    .turtle { grid-column: 2; grid-row: 1 / 3; align-self: center; justify-self: end; width: min(100%, 79svh); }
-    .play { justify-self: start; align-self: start; margin-left: 9%; }
-    .play p { font-size: clamp(15px, 1.48vw, 23px); }
-    .go { font-size: clamp(28px, 2.8vw, 42px); }
-    .action { margin: clamp(22px, 4svh, 50px) 0 0; }
-    .arrow { width: min(8vw, 128px); top: -6%; }
+    .intro { align-self: end; justify-items: start; gap: clamp(18px, 4.4svh, 52px); }
+    .label { font-size: clamp(14px, 1.38vw, 22px); margin-left: 10%; }
+    .lettering { margin-left: 4%; font-size: calc(min(36vw, 53svh, 580px) / var(--columns)); }
+    .art { grid-column: 2; grid-row: 1 / 3; align-self: center; justify-self: end; width: min(100%, 72svh); }
+    .invitation { align-self: start; margin-left: 7%; font-size: clamp(15px, 1.5vw, 23px); }
+    .go { font-size: clamp(28px, 2.7vw, 44px); }
+    .action { margin: clamp(20px, 3.7svh, 42px) 0 0; }
+    .rays { width: min(5vw, 70px); }
   }
-  @media (max-height: 800px) and (orientation: portrait) {
-    header { padding-block: 6px; }
-    .play p { line-height: 1.6; }
-    .action { margin-top: 12px; }
-    small { line-height: 1.25; margin-top: 14px; }
-    .turtle { width: min(80vw, 39svh); }
-    main { row-gap: 12px; padding-block: 4px 12px; }
+  @media (max-height: 820px) and (min-aspect-ratio: 6/5) {
+    .art { width: min(100%, 69svh); }
+    main { padding-block: 16px; }
+    .imprint { padding-block: 2px 10px; }
   }
-  @media (max-height: 600px) and (orientation: portrait) {
-    .turtle { width: 35svh; }
-    .go { font-size: 25px; }
-  }
-  @media (max-height: 500px) and (orientation: landscape), (max-width: 690px) and (min-aspect-ratio: 6/5) {
-    header { padding: 0; }
-    main { row-gap: 16px; padding: 10px 0; }
-    .lettering p { font-size: 18px; }
-    .lettering { font-size: min(11vw, 19svh); }
-    .play { margin-left: 3%; }
-    .play p { font-size: 14px; line-height: 1.4; }
-    .action { margin-top: 12px; }
-    .go { font-size: 22px; }
-    .turtle { width: min(98%, 76svh); }
-    small { margin-top: 12px; line-height: 1.2; }
+  @media (max-height: 520px) and (orientation: landscape) {
+    main { row-gap: 12px; padding-block: 12px; }
+    .intro { gap: 10px; }
+    .label { font-size: 12px; }
+    .lettering { font-size: calc(min(34vw, 44svh) / var(--columns)); }
+    .caption p { font-size: 14px; }
+    .invitation { font-size: 14px; line-height: 1.35; margin-left: 3%; }
+    .rays { top: -12%; width: 24px; }
+    .go { font-size: 20px; padding: .32em .8em .42em; }
+    .action { margin-top: 10px; }
+    .art { width: min(94%, 68svh); justify-self: center; }
+    .imprint { padding: 3px 0 7px; }
+    .imprint a { padding-block: 0; }
+    small { line-height: 1; }
   }
 </style>
