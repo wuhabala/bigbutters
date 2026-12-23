@@ -29,7 +29,7 @@ export const projects: Project[] = [
     category: '情境推理游戏',
     description: '读完谜面，向主持人提问。\n用「是」「否」「无关」拼出真相。',
     cover: turtle,
-    alt: '俯视一只手绘蓝边空汤碗，碗底投出游动海龟的炭笔剪影，碗中涟漪、瓷勺与一滴朱红汤珠巧妙组成一个问号。',
+    alt: '戴着王冠的海龟从蓝色汤碗里探出头，头顶飘着一个问号。',
     overprint: true,
     paper: '#fff7e5',
     accent: '#ffcf00',
