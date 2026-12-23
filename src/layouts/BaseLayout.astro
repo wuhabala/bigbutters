@@ -15,15 +15,17 @@ export interface Props {
   ogType?: 'website' | 'article';
   /** Extra body class merged with theme classOverrides (e.g. 'home-heckel' for the home page) */
   bodyClass?: string;
+  preloadReadingFonts?: boolean;
 }
 
 const {
   title,
-  description = '大大黄油 · 交互式学术策展空间',
+  description = '大大黄油的互动游戏、专题与研究',
   theme,
   ogImage,
   ogType = 'website',
   bodyClass,
+  preloadReadingFonts = true,
 } = Astro.props;
 const pack = getTheme(theme);
 const cssVars = tokensToCss(pack.tokens);
@@ -48,19 +50,23 @@ const pageTitle = title.includes(BRAND) ? title : `${title} · ${BRAND}`;
   {description && <meta name="description" content={description} />}
 
   {/* OG / 社交分享 */}
-  <meta property="og:title" content={title} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content="大大黄油" />
   {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
 
   {/* 字体预加载：只 preload 核心 Regular（外部评审反馈，避免 ~3MB 中文首屏负担）*/}
-  <link rel="preload" href="/fonts/NotoSerifSC-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/EBGaramond-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  {preloadReadingFonts && <>
+    <link rel="preload" href="/fonts/NotoSerifSC-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/EBGaramond-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  </>}
   {pack.preloadFonts?.map(href => (
     <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
   ))}
 
+  <slot name="head" />
 </head>
 <body class={mergedBodyClass} data-theme={pack.id} style={`${cssVars} ${fontFamilyOverride}`}>
   <slot />

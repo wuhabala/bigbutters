@@ -7,12 +7,7 @@ const topics = await getCollection('topics');
 const sorted = topics.sort((a, b) => b.data.started.localeCompare(a.data.started));
 const items: ListItem[] = sorted.map(t => {
   const slug = t.id.split('/')[0];
-  const meta =
-    t.data.status === 'ongoing'
-      ? '进行中'
-      : t.data.status === 'planning'
-      ? '筹备'
-      : '已完结';
+  const meta = t.data.type === 'single' ? '互动长文' : '系列专题';
   return {
     href: `/topics/${slug}/`,
     title: t.data.title,
@@ -32,7 +27,7 @@ const items: ListItem[] = sorted.map(t => {
   zhTitle="所有专题"
   mark="mountain"
   count={`${sorted.length} 个专题`}
-  cols={4}
+  cols={3}
   items={items}
   emptyText="还没有发布的专题。"
 />

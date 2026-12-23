@@ -1,243 +1,206 @@
 ---
+import { existsSync } from 'node:fs';
+import { getImage, Image } from 'astro:assets';
 import BaseLayout from '@layouts/BaseLayout.astro';
-import Header from '@components/chrome/Header.astro';
-import Footer from '@components/chrome/Footer.astro';
-import HeckelHome from '@layouts/HeckelHome.astro';
-import type { FeaturedTopic, TopicCardData, ResearchGroup } from '@layouts/HeckelHome.astro';
-import { getCollection } from 'astro:content';
+import Nav from '@components/chrome/Nav.astro';
+import turtle from '../assets/home/turtle-soup.webp';
 
-const topics = await getCollection('topics');
-// Collection ID 格式（修正后）：
-//   topic.id  = '<slug>/index'        → split('/')[0] = slug
-//   issue.id  = '<topic-slug>/<issue-slug>'
-const topicMap = new Map(topics.map(t => [t.id.split('/')[0], t]));
-
-const allIssues = await getCollection('issues');
-const publishedIssues = allIssues.filter(i => i.data.status === 'published');
-const latestIssue = [...publishedIssues].sort(
-  (a, b) => b.data.date.getTime() - a.data.date.getTime()
-)[0];
-
-const allArticles = await getCollection('researchArticles');
-const researchAll = await getCollection('research');
-const researchMap = new Map(researchAll.map(r => [r.id.split('/')[0], r]));
-
-// 真空状态独立分支：不存在任何专题时，渲染纯介绍页（评审 #11）
-const isEmptyState = topics.length === 0;
-
-let featured: FeaturedTopic | null = null;
-if (!isEmptyState) {
-  const featuredArticleId = 'ai-safety-boundary/02-deep-risk-views';
-  const featuredArticle = allArticles.find(a => a.id === featuredArticleId);
-  const featuredResearchSlug = featuredArticleId.split('/')[0];
-  const featuredResearch = researchMap.get(featuredResearchSlug);
-
-  if (featuredArticle && featuredResearch) {
-    const articleSlug = featuredArticle.id.split('/').slice(1).join('/');
-    featured = {
-      slug: featuredResearchSlug,
-      title: featuredResearch.data.title,
-      theme: featuredResearch.data.theme,
-      issueTitle: featuredArticle.data.title,
-      issueHref: `/research/${featuredResearchSlug}/${articleSlug}/`,
-      issueNum: featuredArticle.data.order ?? 2,
-      blurb: '从维纳、古德、罗素到 mesa-optimizer 与欺骗性对齐，梳理 AI 安全中最有理论支撑的深层风险观点。',
-      coverImage: featuredArticle.data.cover?.hero_image
-        ?? featuredResearch.data.cover?.hero_image_portrait
-        ?? featuredResearch.data.cover?.hero_image,
-      eyebrow: '本期主推',
-      meta: '第 2 篇',
-      stamp: '第 2 篇',
-      primaryLabel: '↪ 读这篇',
-      secondaryHref: `/research/${featuredResearchSlug}/`,
-      secondaryLabel: '↪ 看研究全貌',
-    };
-  }
-
-  if (!featured && latestIssue) {
-    const parts = latestIssue.id.split('/');
-    const topicSlug = parts[0];
-    const issueSlug = parts.slice(1).join('/');
-    const featuredTopic = topicMap.get(topicSlug);
-    if (featuredTopic) {
-      featured = {
-        slug: topicSlug,
-        title: featuredTopic.data.title,
-        theme: featuredTopic.data.theme,
-        issueTitle: latestIssue.data.title,
-        issueHref: `/topics/${topicSlug}/${issueSlug}/`,
-        issueNum: latestIssue.data.issue,
-        blurb: latestIssue.data.summary ?? featuredTopic.data.summary,
-        // 首页卡片优先竖版（aspect-ratio 4:5），缺省回退横版
-        coverImage: featuredTopic.data.cover?.hero_image_portrait ?? featuredTopic.data.cover?.hero_image,
-      };
-    }
-  }
-  if (!featured) {
-    const fallbackTopic = topics[0];
-    const fallbackSlug = fallbackTopic.id.split('/')[0];
-    featured = {
-      slug: fallbackSlug,
-      title: fallbackTopic.data.title,
-      theme: fallbackTopic.data.theme,
-      issueTitle: fallbackTopic.data.title,
-      issueHref: `/topics/${fallbackSlug}/`,
-      issueNum: 0,
-      blurb: fallbackTopic.data.summary,
-      coverImage: fallbackTopic.data.cover?.hero_image_portrait ?? fallbackTopic.data.cover?.hero_image,
-    };
-  }
-}
-
-const allTopics: TopicCardData[] = topics
-  .sort((a, b) => b.data.started.localeCompare(a.data.started))
-  .map(t => {
-    const slug = t.id.split('/')[0];
-    const numIssues = publishedIssues.filter(i => i.id.startsWith(slug + '/')).length;
-    let meta = '';
-    if (t.data.status === 'ongoing') {
-      meta = t.data.type === 'series'
-        ? `${numIssues} / ${t.data.planned_issues ?? '?'} 期 · 进行中`
-        : '进行中';
-    } else if (t.data.status === 'planning') {
-      meta = t.data.type === 'series' ? '筹备 · 多期' : '筹备 · 单期';
-    } else {
-      meta = '已完结';
-    }
-    return {
-      slug,
-      title: t.data.title,
-      theme: t.data.theme,
-      meta,
-      // 首页横向轮播也用竖版优先
-      coverImage: t.data.cover?.hero_image_portrait ?? t.data.cover?.hero_image,
-    };
-  });
-
-// 研究 · 按研究专题分组，每组带最新 3 篇
-const researchOrder: Record<string, number> = {
-  'ai-safety-boundary': 1,
-  'aix-literature': 2,
-  'aix-education-family-guide': 3,
-  'foucault-studies': 4,
-  'ai-ethics-research': 5,
-};
-const getResearchRank = (slug: string) => researchOrder[slug] ?? 99;
-
-const researchGroups: ResearchGroup[] = researchAll
-  .map(r => {
-    const slug = r.id.split('/')[0];
-    const articles = allArticles
-      .filter(a => a.id.startsWith(slug + '/'))
-      .sort((a, b) => {
-        // 优先用 order（与文件名 01/02 对齐），其次 date 倒序
-        if (a.data.order != null && b.data.order != null) return a.data.order - b.data.order;
-        return b.data.date.getTime() - a.data.date.getTime();
-      });
-    const latest = articles.slice(0, 3).map(a => {
-      const parts = a.id.split('/');
-      return {
-        href: `/research/${parts[0]}/${parts.slice(1).join('/')}/`,
-        title: a.data.title,
-        date: a.data.date,
-        type: a.data.type,
-        order: a.data.order,
-      };
-    });
-    return {
-      slug,
-      title: r.data.title,
-      subtitle: r.data.subtitle,
-      summary: r.data.summary,
-      href: `/research/${slug}/`,
-      status: r.data.status,
-      started: r.data.started,
-      // 首页研究区卡片竖版优先
-      coverImage: r.data.cover?.hero_image_portrait ?? r.data.cover?.hero_image,
-      totalArticles: articles.length,
-      latestArticles: latest,
-    } satisfies ResearchGroup;
-  })
-  .filter(g => g.latestArticles.length > 0)
-  // 手动策展顺序优先；未指定的研究回退到进行中优先 + started 降序
-  .sort((a, b) => {
-    const rankDiff = getResearchRank(a.slug) - getResearchRank(b.slug);
-    if (rankDiff !== 0) return rankDiff;
-    if (a.status !== b.status) return a.status === 'ongoing' ? -1 : 1;
-    return b.started.localeCompare(a.started);
-  });
+const ready = existsSync('public/soup/index.html');
+const share = await getImage({ src: turtle, width: 1000, format: 'jpg', quality: 86 });
 ---
-{isEmptyState ? (
-  <BaseLayout title="大大黄油" description="个人交互式学术策展空间">
-    <Header activeNav={null} />
-    <main class="empty-home">
-      <p class="empty-eyebrow">🪳 bigbutters · 外壳搭建完成 · 内容筹备中</p>
-      <h1 class="empty-title">大大黄油</h1>
-      <p class="empty-claim">
-        个人交互式日常策展空间——<br />
-      </p>
-      <p class="empty-detail">
-        每个专题挂载一位艺术家的视觉系统，同一个站点呈现完全不同的"展厅"。<br />
-      </p>
-      <div class="empty-cta">
-        <a href="/about/">↪ 关于大大黄油</a>
+<BaseLayout
+  title="海龟汤 · 大大黄油"
+  description="一碗海龟汤，一个离奇的故事。向主持人提问，从「是」「否」「无关」拼出真相。"
+  ogImage={share.src}
+  bodyClass="soup"
+  preloadReadingFonts={false}
+>
+  <Fragment slot="head">
+    <link rel="icon" type="image/svg+xml" href="/butter.svg" />
+    <link rel="preload" href="/fonts/MaShanZheng-Soup.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#fff7e5" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="og:image:alt" content="戴着王冠的海龟从蓝色汤碗里探出头，头顶飘着一个问号。" />
+  </Fragment>
+  <div class="poster">
+    <header>
+      <a class="brand" href="/"><img src="/butter.svg" alt="" width="42" height="34" />大大黄油</a>
+      <Nav />
+    </header>
+    <main>
+      <div class="lettering">
+        <p lang="en">Turtle Soup</p>
+        <h1>海<span>龟</span>汤</h1>
+        <svg viewBox="0 0 500 52" aria-hidden="true">
+          <path fill="currentColor" d="M8 17 3 10 45 9 28 6 Q312 -1 490 17L463 19 494 24 440 23 451 26Q279 13 104 30L403 33 415 40 371 39 384 44 12 38 22 32 15 31 126 18Z"/>
+          <path stroke="currentColor" stroke-width="3" fill="none" d="M12 22Q159 5 480 27M37 42 363 47M4 5 91 4"/>
+        </svg>
+      </div>
+      <Image class="turtle" src={turtle} alt="戴着王冠的海龟从蓝色汤碗里探出头，头顶飘着一个问号。"
+        widths={[420, 680, 900, 1254]} sizes="(min-aspect-ratio: 4/5) and (min-width: 760px) 49vw, 86vw"
+        quality={86} loading="eager" fetchpriority="high" />
+      <div class="play">
+        <p>读完谜面，向主持人提问。<br />从<b>「是」</b><b>「否」</b><b>「无关」</b>拼出真相。</p>
+        <div class="action">
+          {ready ? (
+            <a class="go" href="/soup/">进入游戏</a>
+          ) : (
+            <button class="go" type="button" disabled aria-describedby="status">进入游戏</button>
+          )}
+          <svg class="arrow" viewBox="0 0 122 75" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path stroke-width="5" d="M116 8C99 33 61 29 70 15 82-1 115 53 13 53M31 36 7 54 35 69"/>
+            <path stroke-width="2" d="M118 5C95 32 63 24 69 16 88-4 101 57 10 56M29 34 6 52 37 65"/>
+          </svg>
+        </div>
+        {!ready && <small id="status">游戏暂不可用</small>}
       </div>
     </main>
-    <Footer />
-  </BaseLayout>
-) : (
-  <HeckelHome
-    featured={featured!}
-    allTopics={allTopics}
-    researchGroups={researchGroups}
-  />
-)}
+  </div>
+</BaseLayout>
 
 <style>
-  .empty-home {
-    max-width: var(--content-max);
-    margin: 0 auto;
-    padding: 96px 32px;
+  @font-face {
+    font-family: 'Soup Brush';
+    src: url('/fonts/MaShanZheng-Soup.woff2') format('woff2');
+    font-display: swap;
   }
-  .empty-eyebrow {
-    font-family: 'EB Garamond', serif;
-    font-size: 11px;
-    letter-spacing: 0.4em;
+  :global(body.soup) {
+    background: #fff7e5;
+    color: #15120e;
+    font-family: var(--font-sans);
+  }
+  .poster {
+    --red: #dc2715;
+    --blue: #123da7;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    max-width: 1620px;
+    padding: 0 6vw;
+    margin: auto;
+  }
+  .poster::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .12;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='paper'%3E%3CfeTurbulence baseFrequency='.76' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23paper)' opacity='.85' d='M0 0h150v150H0z'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+  header, .brand, .action { display: flex; align-items: center; }
+  header { justify-content: space-between; padding: clamp(8px, 2svh, 24px) 0; }
+  .brand {
+    gap: 6px;
+    font: 24px 'Soup Brush', sans-serif;
+    -webkit-text-stroke: 0.6px;
+    transform: rotate(-2deg);
+  }
+  .brand img { width: 1.5em; height: auto; }
+  header :global(.site-nav) { gap: clamp(20px, 3vw, 54px); }
+  header :global(.nav-link) {
+    display: grid;
+    align-items: center;
+    min-height: 44px;
+    font: 600 clamp(15px, 1.3vw, 19px) var(--font-sans);
+    letter-spacing: .08em;
+    color: inherit;
+  }
+  header :global(.nav-link:hover), .brand:hover { color: var(--blue); }
+  main {
+    flex: 1;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    text-align: center;
+    row-gap: clamp(12px, 2.3svh, 32px);
+    padding: 8px 0 26px;
+  }
+  .lettering { transform: rotate(-5deg); font-size: min(24vw, 12svh, 140px); }
+  .lettering p {
+    font: clamp(20px, 3.4svh, 34px)/1 'Permanent Marker', cursive;
+    color: var(--blue);
     text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 24px;
+    letter-spacing: .025em;
   }
-  .empty-title {
-    font-size: clamp(56px, 9vw, 96px);
-    line-height: 1;
-    font-weight: 500;
-    margin-bottom: 32px;
-    letter-spacing: -0.01em;
+  h1 {
+    font: 1em/1.04 'Soup Brush', sans-serif;
+    letter-spacing: -.055em;
+    white-space: nowrap;
+    -webkit-text-stroke: .04em;
   }
-  .empty-claim {
-    font-size: 19px;
-    line-height: 1.7;
-    color: var(--ink);
-    margin-bottom: 16px;
+  h1 span { display: inline-block; transform: rotate(7deg) translateY(.04em); }
+  .lettering svg { width: 2.95em; max-width: none; margin-left: -1%; color: var(--red); }
+  .turtle { width: min(86vw, 41svh, 540px); height: auto; mix-blend-mode: multiply; }
+  .play p { font-size: clamp(15px, 4.1vw, 20px); font-weight: 500; line-height: 1.85; }
+  b { font-weight: 800; white-space: nowrap; }
+  .action { margin-top: clamp(16px, 3svh, 32px); position: relative; width: fit-content; margin-inline: auto; }
+  .go {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: .42em 1.15em .5em;
+    font: clamp(27px, 3.8svh, 36px)/1 'Soup Brush', sans-serif;
+    letter-spacing: .08em;
+    -webkit-text-stroke: 1px;
+    border: 3px solid currentColor;
+    border-radius: 2% 1% 3% 1% / 5% 8% 3% 7%;
+    color: #15120e;
+    background: #ffcf00;
+    opacity: 1;
+    transform: rotate(-2deg);
+    box-shadow: 5px 6px 0 currentColor;
   }
-  .empty-detail {
-    font-family: 'EB Garamond', serif;
-    font-style: italic;
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--ink-soft);
-    margin-bottom: 32px;
+  a.go:hover { background: #ffe355; transform: rotate(0) translateY(-2px); }
+  a.go:active { box-shadow: 1px 1px 0 currentColor; transform: translate(4px, 5px); }
+  .go:disabled { cursor: not-allowed; }
+  .arrow { position: absolute; left: 108%; top: 0; color: var(--red); width: min(15vw, 110px); }
+  @media (max-width: 360px) { .go { font-size: 26px; } }
+  small { display: block; margin-top: 16px; font-size: 13px; color: #635749; }
+  @media (min-width: 760px) and (min-aspect-ratio: 4/5), (min-aspect-ratio: 6/5) and (min-width: 560px) {
+    .poster { padding-inline: min(6vw, 92px); }
+    .brand { font-size: clamp(26px, 2.2vw, 36px); }
+    main {
+      grid-template-columns: 44% 56%;
+      grid-template-rows: auto auto;
+      row-gap: clamp(34px, 7svh, 80px);
+      text-align: left;
+      padding: 1svh 0 7svh;
+    }
+    .lettering { justify-self: start; align-self: end; margin-left: 6%; }
+    .lettering p { font-size: min(3.1vw, 5.5svh, 50px); margin: 0 0 .16em .3em; }
+    .lettering { font-size: min(11.8vw, 21svh, 190px); }
+    .turtle { grid-column: 2; grid-row: 1 / 3; align-self: center; justify-self: end; width: min(100%, 79svh); }
+    .play { justify-self: start; align-self: start; margin-left: 9%; }
+    .play p { font-size: clamp(15px, 1.48vw, 23px); }
+    .go { font-size: clamp(28px, 2.8vw, 42px); }
+    .action { margin: clamp(22px, 4svh, 50px) 0 0; }
+    .arrow { width: min(8vw, 128px); top: -6%; }
   }
-  .empty-cta a {
-    font-family: 'EB Garamond', serif;
-    font-size: 12px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--accent);
-    border-bottom: 1px solid var(--accent);
-    padding-bottom: 2px;
+  @media (max-height: 800px) and (orientation: portrait) {
+    header { padding-block: 6px; }
+    .play p { line-height: 1.6; }
+    .action { margin-top: 12px; }
+    small { line-height: 1.25; margin-top: 14px; }
+    .turtle { width: min(80vw, 39svh); }
+    main { row-gap: 12px; padding-block: 4px 12px; }
   }
-  @media (max-width: 640px) {
-    .empty-home { padding: 48px 24px; }
+  @media (max-height: 600px) and (orientation: portrait) {
+    .turtle { width: 35svh; }
+    .go { font-size: 25px; }
+  }
+  @media (max-height: 500px) and (orientation: landscape), (max-width: 690px) and (min-aspect-ratio: 6/5) {
+    header { padding: 0; }
+    main { row-gap: 16px; padding: 10px 0; }
+    .lettering p { font-size: 18px; }
+    .lettering { font-size: min(11vw, 19svh); }
+    .play { margin-left: 3%; }
+    .play p { font-size: 14px; line-height: 1.4; }
+    .action { margin-top: 12px; }
+    .go { font-size: 22px; }
+    .turtle { width: min(98%, 76svh); }
+    small { margin-top: 12px; line-height: 1.2; }
   }
 </style>

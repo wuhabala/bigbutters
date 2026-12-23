@@ -100,7 +100,7 @@ const {
             {items.map((it, i) => (
               <ScrollReveal client:idle delay={40 + i * 25}>
                 <article class="hk-list-card" style={`--card-i:${i}`}>
-                  <a href={it.href} class="hk-list-card-cover">
+                  <div class="hk-list-card-cover">
                     <CoverCard
                       href={it.href}
                       title={it.title}
@@ -109,11 +109,11 @@ const {
                       coverImage={it.coverImage}
                       aspectRatio="3 / 4"
                     />
-                  </a>
+                  </div>
                   <div class="hk-list-card-meta">
                     <span class="hk-list-card-num">{String(i + 1).padStart(2, '0')}</span>
                     <div class="hk-list-card-text">
-                      <h3 class="hk-list-card-title">{it.title}</h3>
+                      <h3 class="hk-list-card-title"><a href={it.href}>{it.title}</a></h3>
                       {it.subtitle && <p class="hk-list-card-sub">{it.subtitle}</p>}
                       <p class="hk-list-card-summary">{it.summary}</p>
                       <p class="hk-list-card-status">{it.meta}</p>

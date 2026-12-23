@@ -32,6 +32,8 @@
 - `TaipeiSansTCBeta-Light-Nav.woff2`：来自 `Taipei-Sans-TC-Beta-Light-2.ttf`（原文件 SHA-256 `d69a9ea6a77f694c3a1a1fb766c764aa74cb3e2c4c69f1b532edf98b3f2bb662`），以 FontTools 仅保留导航文字 `专题研究关于` 并生成 WOFF2。
 - `SourceHanSansSC-{Light,Regular}-Escher.woff2`：来自 Adobe Source Han Sans `2.005R` 官方 `09_SourceHanSansSC.zip` 中的 SC OTF（原文件 SHA-256：Light `b6dfc945aae0daf9b15019f59c2f7b18d17da3b92f00c3ec32fb5f0333696d9c`；Regular `f1d8611151880c6c336aabeac4640ef434fa13cbfbf1ffe82d0a71b2a5637256`），以 FontTools 保留当前 Escher 标题、目录、章节与站点导航可见字符并生成 WOFF2。
 
+- `MaShanZheng-Soup.woff2`：从本目录的 Ma Shan Zheng 用 FontTools 提取首页字形「海龟汤大黄油进入游戏」，沿用原许可。
+
 字符覆盖：
 - Noto Serif SC: `chinese-simplified` 子集（GB2312 常用 + 拉丁基本）
 - EB Garamond / Caveat: `latin` 子集（仅西文）

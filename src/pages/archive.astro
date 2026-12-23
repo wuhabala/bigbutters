@@ -1,0 +1,147 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Header from '@components/chrome/Header.astro';
+import Footer from '@components/chrome/Footer.astro';
+import stairs from '../assets/themes/escher/ornament-loop-stairs.webp';
+
+const [topics, research, issues, articles] = await Promise.all([
+  getCollection('topics'),
+  getCollection('research'),
+  getCollection('issues', issue => issue.data.status === 'published'),
+  getCollection('researchArticles'),
+]);
+
+// 单页互动长文没有子条目，直接指向原专题页。系列跨年时只列出当年的文章。
+const series = [...topics, ...research].map(entry => {
+  const slug = entry.id.split('/')[0];
+  const href = `/${entry.collection}/${slug}/`;
+  const single = entry.collection === 'topics' && entry.data.type === 'single';
+  const children = entry.collection === 'topics'
+    ? issues.filter(i => i.id.startsWith(slug + '/')).sort((a, b) => a.data.issue - b.data.issue)
+    : articles.filter(a => a.id.startsWith(slug + '/')).sort((a, b) =>
+        (a.data.order ?? Infinity) - (b.data.order ?? Infinity) || a.id.localeCompare(b.id));
+  const pieces = single
+    ? [{ href, title: entry.data.title, date: entry.data.started }]
+    : children.map(child => ({
+        href: `/${entry.collection}/${child.id}/`,
+        title: child.data.title,
+        date: child.data.date.toISOString().slice(0, 10),
+      }));
+  return {
+    slug, href, single, pieces,
+    title: entry.data.title,
+    subtitle: entry.data.subtitle,
+    image: entry.data.cover?.hero_image ?? stairs,
+    kind: single ? '互动长文' : entry.collection === 'topics' ? '专题' : '研究',
+  };
+});
+const all = series.flatMap(group => group.pieces);
+const years = [...new Set(all.map(piece => piece.date.slice(0, 4)))].sort().reverse();
+const archive = years.map(year => ({
+  year,
+  groups: series.map(group => ({
+    ...group,
+    pieces: group.pieces.filter(piece => piece.date.startsWith(year)),
+  })).filter(group => group.pieces.length)
+    .sort((a, b) => b.pieces[0].date.localeCompare(a.pieces[0].date) || a.slug.localeCompare(b.slug)),
+}));
+---
+<BaseLayout title="归档" description="按年份和系列查阅大大黄油的专题、研究与互动长文。">
+  <Header activeNav="archive" />
+  <main>
+    <header class="masthead" id="index">
+      <h1>归档 <i lang="en">Archive</i></h1>
+      <p>专题、研究与互动长文，共 {all.length} 篇</p>
+    </header>
+    <div class="shelves">
+      <nav aria-label="年份与系列">
+        {archive.map(({ year, groups }) => (
+          <div>
+            <a class="year" href={`#year-${year}`}>{year}</a>
+            {groups.map(group => (
+              <a href={`#${year}-${group.slug}`}>{group.title} <span>{group.pieces.length}</span></a>
+            ))}
+          </div>
+        ))}
+      </nav>
+      <div>
+        {archive.map(({ year, groups }) => (
+          <section id={`year-${year}`}>
+            <h2>{year} 年</h2>
+            {groups.map(group => (
+              <section id={`${year}-${group.slug}`} class="series">
+                <a class="overview" href={group.href}>
+                  <Image src={group.image} alt="" width={240} height={160} format="webp" />
+                  <div>
+                    <p>{group.kind} · {group.pieces.length} 篇</p>
+                    <h3>{group.title} <span aria-hidden="true">↗</span></h3>
+                    <p class="subtitle">{group.subtitle}</p>
+                  </div>
+                </a>
+                {!group.single && (
+                  <ol>
+                    {group.pieces.map(piece => (
+                      <li>
+                        <a href={piece.href}>
+                          <span>{piece.title}</span>
+                          <time datetime={piece.date}>{piece.date.slice(5).replace('-', '.')}</time>
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </section>
+            ))}
+          </section>
+        ))}
+        <a class="top" href="#index">↑ 回到索引</a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  main { max-width: 1200px; margin: auto; padding: 32px 20px; }
+  .masthead { border-bottom: 2px solid; padding-bottom: 20px; }
+  h1, h2, h3 { font-weight: 500; line-height: 1.25; }
+  h1 { font-size: clamp(44px, 6vw, 80px); }
+  i, .year, time { font-family: 'EB Garamond', serif; }
+  i { font-size: 0.86em; color: var(--accent); }
+  p, nav, .top { font-size: 14px; color: var(--ink-soft); }
+  .masthead p { margin-top: 10px; }
+  .shelves { display: grid; gap: 28px; padding-top: 20px; }
+  nav { align-self: start; display: grid; gap: 16px; }
+  nav div { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 24px; }
+  nav a { padding: 8px 0; display: flex; justify-content: space-between; border-bottom: 1px dotted var(--rule); }
+  nav span, .year, h3 span, .overview p:first-child { color: var(--accent); }
+  .year { grid-column: 1 / -1; font-size: 26px; line-height: 1; border: 0; }
+  h2 { font-size: 24px; border-bottom: 1px solid; padding: 6px 0 14px; }
+  .series { padding: 24px 0 36px; border-bottom: 1px solid var(--rule); }
+  .overview { display: flex; align-items: center; gap: 16px; }
+  img { width: 26%; height: auto; object-fit: cover; aspect-ratio: 3 / 2; }
+  h3 { font-size: clamp(20px, 3vw, 30px); margin: 4px 0; }
+  .overview p { font-size: 13px; line-height: 1.5; }
+  ol { margin-top: 16px; }
+  li a {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
+    padding: 12px 0; border-top: 1px dotted var(--rule); font-size: 16px; line-height: 1.6;
+  }
+  time { color: var(--ink-soft); white-space: nowrap; }
+  .top { display: block; padding: 16px 0; }
+  a:hover, a:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+  @media (min-width: 760px) {
+    main { padding: 56px 32px; }
+    .masthead { display: flex; align-items: baseline; justify-content: space-between; }
+    .shelves { grid-template-columns: 23% 1fr; gap: 8%; padding-top: 32px; }
+    nav { position: sticky; top: 28px; max-height: calc(100vh - 56px); overflow: auto; font-size: 16px; }
+    nav div { display: block; }
+    .year { font-size: 32px; }
+    .overview { gap: 24px; }
+    img { width: 120px; }
+    li a { font-size: 17px; }
+    .series { padding-top: 32px; }
+  }
+</style>

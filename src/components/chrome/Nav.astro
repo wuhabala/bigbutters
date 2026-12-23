@@ -1,21 +1,22 @@
 ---
 // src/components/chrome/Nav.astro
 export interface Props {
-  active?: 'topics' | 'research' | 'about' | null;
+  active?: 'archive' | 'topics' | 'research' | 'about' | null;
 }
 const { active = null } = Astro.props;
 ---
-<nav class="site-nav">
-  <a href="/topics/" class:list={['nav-link', { active: active === 'topics' }]}>专题</a>
-  <a href="/research/" class:list={['nav-link', { active: active === 'research' }]}>研究</a>
-  <a href="/about/" class:list={['nav-link', { active: active === 'about' }]}>关于</a>
+<nav class="site-nav" aria-label="主导航">
+  <a href="/archive/" class:list={['nav-link', { active: active && active !== 'about' }]}
+    aria-current={active === 'archive' ? 'page' : undefined}>归档</a>
+  <a href="/about/" class:list={['nav-link', { active: active === 'about' }]}
+    aria-current={active === 'about' ? 'page' : undefined}>关于</a>
 </nav>
 <style>
   .site-nav {
     display: flex;
     gap: 18px;
     font-family: 'EB Garamond', serif;
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: 0.3em;
     text-transform: uppercase;
   }

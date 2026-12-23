@@ -7,6 +7,19 @@ import { themeIds } from '../themes/_types';
 // Adding a new theme = update src/themes/_types.ts; this stays in sync.
 const themeEnum = z.enum(themeIds);
 
+// 只加载正式系列。目录、正文路由与归档共用这份名单，原稿仍保留在仓库中。
+const published = {
+  topics: ['aix-education', 'road-to-reality', 'inv-culture'],
+  research: ['ai-safety-boundary', 'aix-education-family-guide'],
+};
+
+function seriesLoader(section: keyof typeof published, filename: string) {
+  return glob({
+    base: `./src/content/${section}`,
+    pattern: published[section].map(slug => `${slug}/${filename}.{md,mdx}`),
+  });
+}
+
 // =================================================================
 // 专题 · topics/<slug>/index.{md,mdx}
 //
@@ -16,7 +29,7 @@ const themeEnum = z.enum(themeIds);
 const topics = defineCollection({
   // base 指到 topics/，让生成的 ID 是 <slug>/index 而非 topics/<slug>/index。
   // 这样下游 entry.id.split('/')[0] 直接拿到 slug。
-  loader: glob({ pattern: '*/index.{md,mdx}', base: './src/content/topics' }),
+  loader: seriesLoader('topics', 'index'),
   schema: ({ image }) => z.object({
     title: z.string(),
     subtitle: z.string().optional(),
@@ -31,10 +44,8 @@ const topics = defineCollection({
       /** 竖版主图——站点首页专题/研究卡片（aspect-ratio 4:5），缺省回退 hero_image */
       hero_image_portrait: image().optional(),
     }).optional(),
-    // TODO(Task 15): consider migrating to reference('research') once we confirm
-    // Astro 5 ID format for our glob loader. For now keep as string array,
-    // cross-validate manually in page templates if needed.
-    related_research: z.array(z.string()).optional(),
+    related_research: z.array(z.string()).optional()
+      .transform(ids => ids?.filter(id => published.research.includes(id))),
     started: z.string().regex(/^\d{4}-\d{2}$/, 'YYYY-MM'),
   }).superRefine((data, ctx) => {
     if (data.type === 'series' && data.planned_issues === undefined) {
@@ -59,7 +70,7 @@ const topics = defineCollection({
 // =================================================================
 const issues = defineCollection({
   // 同上：base 到 topics/，ID = <topic-slug>/<issue-slug>
-  loader: glob({ pattern: '*/!(index).{md,mdx}', base: './src/content/topics' }),
+  loader: seriesLoader('topics', '!(index)'),
   schema: ({ image }) => z.object({
     issue: z.number().int().positive(),
     /** Display marker for prologue/finale and source-defined issue numbering. */
@@ -79,7 +90,7 @@ const issues = defineCollection({
 // 研究 · research/<slug>/index.{md,mdx}
 // =================================================================
 const research = defineCollection({
-  loader: glob({ pattern: '*/index.{md,mdx}', base: './src/content/research' }),
+  loader: seriesLoader('research', 'index'),
   schema: ({ image }) => z.object({
     title: z.string(),
     subtitle: z.string().optional(),
@@ -92,8 +103,8 @@ const research = defineCollection({
       /** 竖版主图——站点首页研究卡片，缺省回退 hero_image */
       hero_image_portrait: image().optional(),
     }).optional(),
-    // TODO(Task 15): see related_research comment above re: reference() migration
-    related_topic: z.string().optional(),
+    related_topic: z.string().optional()
+      .transform(id => id && published.topics.includes(id) ? id : undefined),
     started: z.string().regex(/^\d{4}-\d{2}$/, 'YYYY-MM'),
   }),
 });
@@ -102,7 +113,7 @@ const research = defineCollection({
 // 研究文章 · research/<research-slug>/<article-slug>.{md,mdx}
 // =================================================================
 const researchArticles = defineCollection({
-  loader: glob({ pattern: '*/!(index).{md,mdx}', base: './src/content/research' }),
+  loader: seriesLoader('research', '!(index)'),
   schema: ({ image }) => z.object({
     title: z.string(),
     date: z.coerce.date(),
