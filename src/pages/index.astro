@@ -49,9 +49,15 @@ const letters = Array.from(lead.title);
             </div>
           </div>
         </div>
-        <Image class:list={['art', { overprint: lead.overprint }]} src={lead.cover} alt={lead.alt}
-          widths={[420, 680, 900, 1254]} sizes="(min-width: 760px) 49vw, 86vw"
-          quality={86} loading="eager" fetchpriority="high" />
+        <div class="art-stage">
+          <svg class="backdrop" viewBox="0 0 600 600" aria-hidden="true">
+            <path class="backdrop-echo" d="M126 122 252 98 418 108 510 176 520 356 462 496 306 516 142 486 92 350 102 204Z"/>
+            <path class="backdrop-paper" d="M104 134 176 112 246 118 338 98 432 106 496 154 514 238 504 334 518 416 456 492 362 512 258 504 162 514 96 440 86 336 98 228Z"/>
+          </svg>
+          <Image class:list={['art', { overprint: lead.overprint }]} src={lead.cover} alt={lead.alt}
+            widths={[420, 680, 900, 1254]} sizes="(min-width: 760px) 49vw, 86vw"
+            quality={86} loading="eager" fetchpriority="high" />
+        </div>
         <div class="invitation">
           <p>{lead.description}</p>
           <div class="action">
@@ -103,6 +109,7 @@ const letters = Array.from(lead.title);
     background: var(--paper);
     color: #131210;
     font-family: var(--font-sans);
+    overflow-x: clip;
   }
   .exhibit :global(a:focus-visible) { outline: 3px dashed var(--blue); outline-offset: 6px; }
   .exhibit::after {
@@ -133,7 +140,7 @@ const letters = Array.from(lead.title);
     row-gap: clamp(12px, 2.1svh, 26px);
     padding-block: 20px;
   }
-  .intro { display: grid; justify-items: center; gap: clamp(12px, 2.1svh, 26px); width: 100%; }
+  .intro { position: relative; z-index: 2; display: grid; justify-items: center; gap: clamp(12px, 2.1svh, 26px); width: 100%; }
   .label, .number, .caption, .go, .imprint { display: flex; align-items: center; }
   .label { gap: 1.3em; font-size: clamp(14px, 3.5vw, 19px); }
   .number {
@@ -151,7 +158,7 @@ const letters = Array.from(lead.title);
     width: fit-content;
     max-width: 100%;
   }
-  h2 { font: 1em/1.06 var(--brush); -webkit-text-stroke: .038em; text-wrap: balance; }
+  h2 { font: 1em/1.06 var(--brush); -webkit-text-stroke: .038em; text-wrap: balance; text-shadow: 2px 3px 0 rgba(238, 219, 174, .85); }
   h2 span { display: inline-block; white-space: pre; }
   h2 span:nth-child(3n+2) { transform: rotate(6deg) translateY(.04em); }
   .caption { gap: .09em; margin-top: .045em; }
@@ -163,12 +170,32 @@ const letters = Array.from(lead.title);
     text-transform: uppercase;
     transform: rotate(1deg);
   }
-  .art { width: min(83vw, 39svh, 540px); aspect-ratio: 1; height: auto; object-fit: contain; }
+  .art-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(83vw, 39svh, 540px);
+    aspect-ratio: 1;
+  }
+  .backdrop {
+    position: absolute;
+    inset: 2%;
+    width: 96%;
+    height: 96%;
+    z-index: 0;
+    pointer-events: none;
+    transform: rotate(-2.2deg);
+    overflow: visible;
+  }
+  .backdrop-echo { fill: #103dae; opacity: .05; transform: translate(12px, 14px) rotate(2.4deg); transform-origin: center; }
+  .backdrop-paper { fill: #f2e1b6; opacity: .76; }
+  .art { position: relative; z-index: 1; width: 100%; aspect-ratio: 1; height: auto; object-fit: contain; }
   .overprint { mix-blend-mode: multiply; }
-  .invitation { font-size: clamp(15px, 4.1vw, 20px); line-height: 1.65; font-weight: 550; }
+  .invitation { position: relative; z-index: 2; font-size: clamp(15px, 4.1vw, 20px); line-height: 1.65; font-weight: 550; color: #26221d; }
   .invitation p { white-space: pre-line; text-wrap: balance; }
   .action { position: relative; width: fit-content; max-width: 100%; margin: clamp(14px, 2.4svh, 32px) auto 0; }
   .go {
+    position: relative;
     appearance: none;
     justify-content: center;
     gap: .72em;
@@ -181,24 +208,24 @@ const letters = Array.from(lead.title);
     color: #131210;
     background: var(--highlight);
     opacity: 1;
-    transform: rotate(-2deg);
-    box-shadow: 5px 6px 0 currentColor;
+    transform: rotate(-1.6deg);
+    box-shadow: 6px 7px 0 #131210;
   }
   .go::after {
     content: '';
     position: absolute;
-    inset: 0 -3px -2px -4px;
-    border: 1.5px solid;
-    transform: rotate(1deg);
+    inset: -5px 4px 5px -5px;
+    border: 1.5px solid rgba(19, 18, 16, .28);
+    transform: rotate(.8deg);
     pointer-events: none;
   }
   .go svg { width: 1.65em; }
   a.go:is(:hover, :focus-visible) {
-    transform: rotate(.5deg) translateY(-3px);
-    box-shadow: 6px 8px 0 currentColor;
+    transform: rotate(.3deg) translate(-2px, -3px);
+    box-shadow: 8px 10px 0 #131210;
   }
   a.go:is(:hover, :focus-visible) svg { transform: translateX(.3em); }
-  a.go:active { box-shadow: 1px 1px 0 currentColor; transform: translate(4px, 5px); }
+  a.go:active { box-shadow: 1px 1px 0 #131210; transform: rotate(-1deg) translate(5px, 6px); }
   .go:disabled { cursor: not-allowed; }
   .rays { position: absolute; left: 103%; top: -42%; color: var(--red); width: min(10vw, 62px); pointer-events: none; }
   small { display: block; line-height: 1.2; margin-top: 14px; font-size: 13px; color: #635749; }
@@ -212,7 +239,7 @@ const letters = Array.from(lead.title);
   }
   @media (max-height: 795px) and (orientation: portrait) {
     main { row-gap: 12px; padding-block: 16px; }
-    .art { width: min(78vw, 36svh); }
+    .art-stage { width: min(78vw, 36svh); }
     .invitation { font-size: 15px; line-height: 1.5; }
     .action { margin-top: 12px; }
     .imprint { padding-bottom: 8px; }
@@ -222,7 +249,7 @@ const letters = Array.from(lead.title);
     .poster:has(.go:disabled) .imprint:not(:has(a)) { display: none; }
   }
   @media (max-height: 620px) and (orientation: portrait) {
-    .art { width: min(72vw, 31svh); }
+    .art-stage { width: min(72vw, 31svh); }
     .intro { gap: 11px; }
     main { padding-block: 14px; }
     .imprint { padding: 0 0 6px; }
@@ -241,14 +268,14 @@ const letters = Array.from(lead.title);
     .intro { align-self: end; justify-items: start; gap: clamp(18px, 4.4svh, 52px); }
     .label { font-size: clamp(14px, 1.38vw, 22px); margin-left: 10%; }
     .lettering { margin-left: 4%; font-size: calc(min(36vw, 53svh, 580px) / var(--columns)); }
-    .art { grid-column: 2; grid-row: 1 / 3; align-self: center; justify-self: end; width: min(100%, 72svh); }
+    .art-stage { grid-column: 2; grid-row: 1 / 3; align-self: center; justify-self: end; width: min(100%, 72svh); }
     .invitation { align-self: start; margin-left: 7%; font-size: clamp(15px, 1.5vw, 23px); }
     .go { font-size: clamp(28px, 2.7vw, 44px); }
     .action { margin: clamp(20px, 3.7svh, 42px) 0 0; }
     .rays { width: min(5vw, 70px); }
   }
   @media (max-height: 820px) and (min-aspect-ratio: 6/5) {
-    .art { width: min(100%, 69svh); }
+    .art-stage { width: min(100%, 69svh); }
     main { padding-block: 16px; }
     .imprint { padding-block: 2px 10px; }
   }
@@ -262,7 +289,7 @@ const letters = Array.from(lead.title);
     .rays { top: -12%; width: 24px; }
     .go { font-size: 20px; padding: .32em .8em .42em; }
     .action { margin-top: 10px; }
-    .art { width: min(94%, 68svh); justify-self: center; }
+    .art-stage { width: min(94%, 68svh); justify-self: center; }
     .imprint { padding: 3px 0 7px; }
     .imprint a { padding-block: 0; }
     small { line-height: 1; }

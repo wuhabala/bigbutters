@@ -33,7 +33,9 @@ for (const path of hidden) {
 }
 
 const home = JSDOM.fragment(html('/'));
-assert.match(home.querySelector('h1')?.textContent ?? '', /大大黄油\s*个人作品展/);
+const heading = home.querySelector('h1')?.textContent ?? '';
+assert.match(heading, /大大黄油/);
+assert(!heading.includes('个人作品展'), 'Masthead should not render 个人作品展 badge');
 assert(home.querySelector('#work-title'));
 assert.equal(!!home.querySelector('a[href="#more"]'), !!home.querySelector('#more'));
 assert(!home.querySelector('a[href^="/topics/"], a[href^="/research/"]'));
