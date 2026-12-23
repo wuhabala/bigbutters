@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#E8DEC8"/>
+  <!-- 5-Act color strip at bottom -->
+  <rect x="0" y="424" width="103" height="88" fill="#E8DEC8"/>
+  <rect x="103" y="424" width="102" height="88" fill="#E5AA10"/>
+  <rect x="205" y="424" width="102" height="88" fill="#131316"/>
+  <rect x="307" y="424" width="102" height="88" fill="#103A39"/>
+  <rect x="409" y="424" width="103" height="88" fill="#CFCAC0"/>
+  <line x1="0" y1="424" x2="512" y2="424" stroke="#171412" stroke-width="14"/>
+  <!-- Collage card frame -->
+  <rect x="44" y="44" width="424" height="340" fill="#F7F1E1" stroke="#171412" stroke-width="14"/>
+  <rect x="58" y="58" width="424" height="340" fill="none" stroke="#D9381E" stroke-width="6" opacity="0.5"/>
+  <!-- Basquiat 3-point raw crown -->
+  <path d="M110 290 L132 132 L212 224 L256 108 L302 224 L380 132 L402 290 Z" fill="#F2BE22" stroke="#171412" stroke-width="16" stroke-linejoin="miter"/>
+  <line x1="112" y1="318" x2="402" y2="312" stroke="#D9381E" stroke-width="14" stroke-linecap="round"/>
+  <!-- Corner graffiti copyright -->
+  <text x="392" y="110" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="900" fill="#1A428A">©</text>
+  <text x="78" y="362" font-family="ui-monospace, SFMono-Regular, monospace" font-size="34" font-weight="900" letter-spacing="4" fill="#171412">REBIRTH V</text>
+</svg>

@@ -1,0 +1,298 @@
+[
+  {
+    "id": "tal_night_owl_berserk",
+    "name": "通宵战神",
+    "rarity": "common",
+    "build": "卖血暴击",
+    "desc": "别人的凌晨三点在梦里，你的凌晨三点在改方案。每次健康受损时，额外换来 +4 资产。",
+    "hooks": { "onChoiceOutcome": { "hpLossToWlth": 4 } }
+  },
+  {
+    "id": "tal_adrenaline",
+    "name": "肾上腺素成瘾",
+    "rarity": "rare",
+    "build": "卖血暴击",
+    "desc": "越残血越清醒。当健康 < 45 时，所有掷骰检定成功率 +14%。",
+    "hooks": { "checkBonus": { "hpBelow45": 14 } }
+  },
+  {
+    "id": "tal_blood_contract",
+    "name": "透支契约",
+    "rarity": "legendary",
+    "build": "卖血暴击",
+    "unlockPoints": 0,
+    "desc": "签下这份看不清小字的协议：高风险赌局成功时资产收益翻倍，但额外消耗 4 点健康。",
+    "hooks": { "onChoiceOutcome": { "highRiskDoubleWlth": true, "highRiskExtraHpCost": 4 } }
+  },
+  {
+    "id": "tal_sick_mvp",
+    "name": "挂水拿奖状",
+    "rarity": "common",
+    "build": "卖血暴击",
+    "desc": "开局资产 +6、智识 +5、健康 -5；每次健康低于 50 进入新幕时，额外获得 +3 智识。",
+    "hooks": { "startDelta": { "wlth": 6, "int": 5, "hp": -5 }, "onTurnStart": { "lowHpIntBonus": 3 } }
+  },
+  {
+    "id": "tal_ledger_ocd",
+    "name": "记账强迫症",
+    "rarity": "common",
+    "build": "复利雪球",
+    "desc": "连两块钱停车费都要分类入账。每幕自动攒下 +2 资产，理财检定 +6%。",
+    "hooks": { "onTurnStart": { "wlth": 2 }, "checkBonus": { "domain": { "money": 6 } } }
+  },
+  {
+    "id": "tal_dca_machine",
+    "name": "定投机器",
+    "rarity": "rare",
+    "build": "复利雪球",
+    "desc": "没有感情的定投执行者。每幕开始按当前资产的 6% 产生复利收益（上限 +8）。",
+    "hooks": { "onTurnStart": { "compoundWlthPct": 0.06, "compoundCap": 8 } }
+  },
+  {
+    "id": "tal_trust_shard",
+    "name": "家族信托残片",
+    "rarity": "legendary",
+    "build": "复利雪球",
+    "unlockPoints": 0,
+    "desc": "不算顶级豪门，但起步就比别人多张底牌。开局资产 +18，附带 #复利信徒，每幕稳健滚雪球。",
+    "hooks": { "startDelta": { "wlth": 18 }, "startTags": ["tag_compound_mind"] }
+  },
+  {
+    "id": "tal_xianyu_pro",
+    "name": "闲鱼倒爷",
+    "rarity": "common",
+    "build": "复利雪球",
+    "desc": "低买高卖的天赋从中学卖球鞋就开始显露。开局资产 +8，副业与理财检定 +7%。",
+    "hooks": { "startDelta": { "wlth": 8 }, "checkBonus": { "domain": { "hustle": 7, "money": 7 } } }
+  },
+  {
+    "id": "tal_jack_all",
+    "name": "野生万事通",
+    "rarity": "common",
+    "build": "斜杠词条",
+    "desc": "什么都懂一点，关键时刻总能派上用场。每获得一个新 #词条，全属性各 +2。",
+    "hooks": { "onChoiceOutcome": { "tagGainAllBonus": 2 } }
+  },
+  {
+    "id": "tal_slash_hybrid",
+    "name": "跨界缝合怪",
+    "rarity": "rare",
+    "build": "斜杠词条",
+    "desc": "简历写不满三行不罢休。持有 ≥ 3 个 #词条 后，所有检定成功率 +12%。",
+    "hooks": { "checkBonus": { "minTags3": 12 } }
+  },
+  {
+    "id": "tal_relic_chest",
+    "name": "百宝箱收藏家",
+    "rarity": "legendary",
+    "build": "斜杠词条",
+    "unlockPoints": 2,
+    "desc": "【轮回解锁】你把人生过成了一场收集癖展览。每拥有 1 个 #词条，每幕随机一项属性 +1（上限 +5）。",
+    "hooks": { "onTurnStart": { "perTagRandomCap": 5 } }
+  },
+  {
+    "id": "tal_tool_awaken",
+    "name": "工具人觉醒",
+    "rarity": "common",
+    "build": "斜杠词条",
+    "desc": "开局自带 #一人公司，智识 +4，科技与艺术检定 +5%。",
+    "hooks": { "startDelta": { "int": 4 }, "startTags": ["tag_ai_copilot"], "checkBonus": { "domain": { "tech": 5, "art": 5 } } }
+  },
+  {
+    "id": "tal_exam_ace",
+    "name": "小镇做题家",
+    "rarity": "common",
+    "build": "卷王拼命",
+    "desc": "开局智识 +10、健康 -3；所有智识与学习检定成功率 +10%。",
+    "hooks": { "startDelta": { "int": 10, "hp": -3 }, "checkBonus": { "stat": { "int": 10 }, "domain": { "study": 8 } } }
+  },
+  {
+    "id": "tal_error_notebook",
+    "name": "错题本圣体",
+    "rarity": "rare",
+    "build": "卷王拼命",
+    "desc": "摔跤也能复盘出方法论。每次检定失败时，额外获得 +5 智识、+3 心态。",
+    "hooks": { "onChoiceOutcome": { "failToInt": 5, "failToMind": 3 } }
+  },
+  {
+    "id": "tal_academic_zeal",
+    "name": "学术狂热",
+    "rarity": "legendary",
+    "build": "卷王拼命",
+    "unlockPoints": 4,
+    "desc": "【轮回解锁】一旦进入心流就忘了时间。开局智识 +12；当智识 ≥ 75 后，每幕自动 +3 智识、+2 资产。",
+    "hooks": { "startDelta": { "int": 12 }, "onTurnStart": { "intSnowballThreshold": 75, "intSnowballInt": 3, "intSnowballWlth": 2 } }
+  },
+  {
+    "id": "tal_ddl_engine",
+    "name": "DDL 驱动器",
+    "rarity": "common",
+    "build": "卷王拼命",
+    "desc": "距离截止日期还有两小时，你的大脑开启超频模式。职场与科技检定 +9%，每幕智识 +1。",
+    "hooks": { "checkBonus": { "domain": { "career": 9, "tech": 7 } }, "onTurnStart": { "int": 1 } }
+  },
+  {
+    "id": "tal_social_butterfly",
+    "name": "天生自来熟",
+    "rarity": "common",
+    "build": "社牛人脉",
+    "desc": "坐趟高铁都能和隔壁大叔聊成拜把子。社交类事件完成后额外 +4 心态、+3 资产。",
+    "hooks": { "onChoiceOutcome": { "socialDomainBonus": { "mind": 4, "wlth": 3 } } }
+  },
+  {
+    "id": "tal_banquet_diplomat",
+    "name": "饭局外交官",
+    "rarity": "rare",
+    "build": "社牛人脉",
+    "desc": "知道什么时候敬酒、什么时候装糊涂。每幕有 35% 概率触发「贵人搭线」，随机 +5 资产或 +5 心态。",
+    "hooks": { "onTurnStart": { "socialLuckyChance": 0.35, "socialLuckyGain": 5 } }
+  },
+  {
+    "id": "tal_network_web",
+    "name": "人脉蜘蛛网",
+    "rarity": "legendary",
+    "build": "社牛人脉",
+    "unlockPoints": 0,
+    "desc": "开局自带 #靠谱人脉，心态 +6；每次社交与职场检定额外 +10%，并能把危机转化成机会。",
+    "hooks": { "startDelta": { "mind": 6 }, "startTags": ["tag_reliable_network"], "checkBonus": { "domain": { "social": 10, "career": 10 } } }
+  },
+  {
+    "id": "tal_pinned_wechat",
+    "name": "微信置顶体质",
+    "rarity": "common",
+    "build": "社牛人脉",
+    "desc": "大家有好事总第一个想到你。开局心态 +6，社交检定 +8%。",
+    "hooks": { "startDelta": { "mind": 6 }, "checkBonus": { "domain": { "social": 8 } } }
+  },
+  {
+    "id": "tal_paid_slacker",
+    "name": "带薪摸鱼宗师",
+    "rarity": "common",
+    "build": "摸鱼长寿",
+    "desc": "在工位上用最认真的表情看基金和小说。每次选择「稳健」选项时，额外 +3 健康、+2 心态。",
+    "hooks": { "onChoiceOutcome": { "steadyBonus": { "hp": 3, "mind": 2 } } }
+  },
+  {
+    "id": "tal_chill_ceiling",
+    "name": "松弛感天花板",
+    "rarity": "rare",
+    "build": "摸鱼长寿",
+    "desc": "天塌下来先睡一觉再说。当心态跌破 35 进入新幕时，自动触发「自我和解」，心态回弹 +12。",
+    "hooks": { "onTurnStart": { "lowMindBounceThreshold": 35, "lowMindBounceGain": 12 } }
+  },
+  {
+    "id": "tal_turtle_longevity",
+    "name": "乌龟养生诀",
+    "rarity": "legendary",
+    "build": "摸鱼长寿",
+    "unlockPoints": 0,
+    "desc": "保温杯里泡枸杞，十点半准时熄灯。开局健康 +10，每幕自动 +4 健康，是冲击百岁结局的核心引擎。",
+    "hooks": { "startDelta": { "hp": 10 }, "onTurnStart": { "hp": 4 } }
+  },
+  {
+    "id": "tal_no_dingtalk",
+    "name": "下班失联症",
+    "rarity": "common",
+    "build": "摸鱼长寿",
+    "desc": "晚上七点以后工作群自动变静音。每幕健康 +2、心态 +1，黑天鹅心态伤害减半。",
+    "hooks": { "onTurnStart": { "hp": 2, "mind": 1 }, "onChoiceOutcome": { "blackSwanMindHalve": true } }
+  },
+  {
+    "id": "tal_koi_luck",
+    "name": "锦鲤附体",
+    "rarity": "common",
+    "build": "赛博赌徒",
+    "desc": "抢红包永远手气最佳。所有掷骰检定基础成功率 +8%。",
+    "hooks": { "checkBonus": { "all": 8 } }
+  },
+  {
+    "id": "tal_all_in_aesthetic",
+    "name": "梭哈美学",
+    "rarity": "rare",
+    "build": "赛博赌徒",
+    "desc": "富贵险中求。每次高风险赌局成功后，额外暴击 +10 资产、+5 心态。",
+    "hooks": { "onChoiceOutcome": { "gambleWinBonus": { "wlth": 10, "mind": 5 } } }
+  },
+  {
+    "id": "tal_schrodinger_luck",
+    "name": "薛定谔的运气",
+    "rarity": "legendary",
+    "build": "赛博赌徒",
+    "unlockPoints": 6,
+    "desc": "【轮回解锁】只要没掀开盖子就不算输。任意掷骰失败时，有 38% 概率触发「逆天改命」直接翻盘为成功！",
+    "hooks": { "onChoiceOutcome": { "failFlipChance": 0.38 } }
+  },
+  {
+    "id": "tal_metaphysics_buyer",
+    "name": "玄学买单侠",
+    "rarity": "common",
+    "build": "赛博赌徒",
+    "desc": "转发过八百条好运锦鲤，真有点用。高风险赌局检定成功率 +12%。",
+    "hooks": { "checkBonus": { "gamble": 12 } }
+  },
+  {
+    "id": "tal_good_appetite",
+    "name": "天生铁胃",
+    "rarity": "common",
+    "build": "生活百态",
+    "desc": "开局获得 #铁胃干饭人 与健康 +6，无论顺逆都能吃香喝辣。",
+    "hooks": { "startDelta": { "hp": 6 }, "startTags": ["tag_iron_stomach"] }
+  },
+  {
+    "id": "tal_dry_humor",
+    "name": "冷笑话大师",
+    "rarity": "common",
+    "build": "生活百态",
+    "desc": "把尴尬场面讲成段子是你的绝技。开局心态 +8，所有心态检定 +8%。",
+    "hooks": { "startDelta": { "mind": 8 }, "checkBonus": { "stat": { "mind": 8 } } }
+  },
+  {
+    "id": "tal_minimalist_zen",
+    "name": "极简主义者",
+    "rarity": "rare",
+    "build": "生活百态",
+    "desc": "开局获得 #极简清醒，欲望变少之后钱包反而鼓了，资产损失减少 15%。",
+    "hooks": { "startDelta": { "mind": 5, "wlth": 4 }, "startTags": ["tag_minimalist"] }
+  },
+  {
+    "id": "tal_used_bookstore",
+    "name": "二手书摊常客",
+    "rarity": "common",
+    "build": "生活百态",
+    "desc": "总在十块钱三本的书堆里淘出奇思妙想。开局智识 +5、心态 +4，艺术检定 +8%。",
+    "hooks": { "startDelta": { "int": 5, "mind": 4 }, "checkBonus": { "domain": { "art": 8 } } }
+  },
+  {
+    "id": "tal_anti_scam_max",
+    "name": "防诈意识满级",
+    "rarity": "rare",
+    "build": "生活百态",
+    "desc": "开局自带 #反诈雷达，遇到黑天鹅暴雷事件时自动减免 50% 资产损失。",
+    "hooks": { "startTags": ["tag_anti_scam"], "onChoiceOutcome": { "blackSwanWlthHalve": true } }
+  },
+  {
+    "id": "tal_cat_magnet",
+    "name": "流浪猫磁场",
+    "rarity": "rare",
+    "build": "生活百态",
+    "desc": "小区里的猫见了你都会自动翻肚皮。开局心态 +5，生活与健康检定 +8%。",
+    "hooks": { "startDelta": { "mind": 5, "hp": 3 }, "checkBonus": { "domain": { "life": 8, "health": 8 } } }
+  },
+  {
+    "id": "tal_family_warmth",
+    "name": "热饭热汤体质",
+    "rarity": "common",
+    "build": "生活百态",
+    "desc": "开局自带 #人间烟火锚，每幕细水长流地修复身心。",
+    "hooks": { "startTags": ["tag_family_anchor"] }
+  },
+  {
+    "id": "tal_samo_brush",
+    "name": "巴斯奎特的蜡笔",
+    "rarity": "legendary",
+    "build": "隐藏觉者",
+    "unlockPoints": 8,
+    "desc": "【轮回解锁】开局直接获得 #旧日记本，全属性 +4，全检定 +6%，让你更容易窥见画布之外的隐藏结局。",
+    "hooks": { "startDelta": { "hp": 4, "int": 4, "wlth": 4, "mind": 4 }, "startTags": ["tag_old_diary"], "checkBonus": { "all": 6 } }
+  }
+]

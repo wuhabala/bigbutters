@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import type { ImageMetadata } from 'astro';
 import turtle from '../assets/home/turtle-soup.webp';
+import rebirth from '../assets/home/rebirth-cover.webp';
 
 export interface Project {
   order: number;
@@ -36,6 +37,21 @@ export const projects: Project[] = [
     action: '进入游戏',
     href: '/soup/',
     requiredFile: 'public/soup/index.html',
+  },
+  {
+    order: 20,
+    title: '五幕重开',
+    english: 'Five-Act Rebirth',
+    category: '人生重开文字肉鸽',
+    description: '巴斯奎特五幕变色画布 × 当代普通人重开。\n抽天赋、踩伏笔、赌时代，导出专属结算海报。',
+    cover: rebirth,
+    alt: '巴斯奎特风格五幕变色拼贴画，中央为手绘三尖皇冠、划掉的 ORDINARY 与 REBIRTH 红色章印。',
+    overprint: false,
+    paper: '#e8dec8',
+    accent: '#d9381e',
+    action: '开始重开',
+    href: '/rebirth/',
+    requiredFile: 'public/rebirth/index.html',
   },
 ];
 

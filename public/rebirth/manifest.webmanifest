@@ -1,0 +1,20 @@
+{
+  "name": "人生重开 · 五幕画布 REBIRTH",
+  "short_name": "五幕重开",
+  "description": "巴斯奎特五幕变色 × 当代人生重开文字肉鸽（离线 PWA）",
+  "start_url": "/rebirth/",
+  "scope": "/rebirth/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#E8DEC8",
+  "theme_color": "#E8DEC8",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

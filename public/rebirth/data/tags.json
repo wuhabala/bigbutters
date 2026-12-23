@@ -1,0 +1,242 @@
+[
+  {
+    "id": "tag_roommate_debt",
+    "label": "#室友欠条",
+    "category": "chain",
+    "desc": "一张用蓝黑圆珠笔写在作业本撕页上的借条，签字龙飞凤舞。",
+    "passiveDesc": "社交检定 +4%，开启「少年室友」后续伏笔",
+    "passive": { "checkBonusDomain": { "social": 4 } }
+  },
+  {
+    "id": "tag_roommate_partner",
+    "label": "#过命合伙人",
+    "category": "chain",
+    "desc": "当年那个借你生活费的家伙，如今成了你最靠谱的商业盟友。",
+    "passiveDesc": "资产收益 +10%，高风险检定 +6%",
+    "passive": { "gainMult": { "wlth": 1.1 }, "checkBonusGamble": 6 }
+  },
+  {
+    "id": "tag_rainy_cat",
+    "label": "#纸箱橘猫",
+    "category": "chain",
+    "desc": "雨夜抱回来的瘸腿小橘，如今每天在门口准点催你下班。",
+    "passiveDesc": "每幕心态 +2，开启「雨夜橘猫」长线故事",
+    "passive": { "turnDelta": { "mind": 2 } }
+  },
+  {
+    "id": "tag_cat_republic",
+    "label": "#三花与橘猫",
+    "category": "chain",
+    "desc": "你的猫成了整条街的街霸兼网红，治愈了无数失眠的打工人。",
+    "passiveDesc": "每幕健康 +1、心态 +3，解锁隐藏结局线索",
+    "passive": { "turnDelta": { "hp": 1, "mind": 3 } }
+  },
+  {
+    "id": "tag_bbs_site",
+    "label": "#独立小站",
+    "category": "chain",
+    "desc": "一台廉价云服务器跑着的个人小站，流量不大但铁粉极粘。",
+    "passiveDesc": "每幕资产 +2，科技/副业检定 +5%",
+    "passive": { "turnDelta": { "wlth": 2 }, "checkBonusDomain": { "tech": 5, "hustle": 5 } }
+  },
+  {
+    "id": "tag_saas_engine",
+    "label": "#睡后现金流",
+    "category": "chain",
+    "desc": "半夜睡觉时手机还在叮咚响着收款提示，自由的底气有了实体。",
+    "passiveDesc": "每幕资产 +5，心态 +1",
+    "passive": { "turnDelta": { "wlth": 5, "mind": 1 } }
+  },
+  {
+    "id": "tag_checkup_flag",
+    "label": "#体检加粗箭头",
+    "category": "chain",
+    "desc": "报告单上几个向上的小箭头，是你身体寄来的第一封挂号信。",
+    "passiveDesc": "提示你重视作息，将触发中年复查拐点",
+    "passive": {}
+  },
+  {
+    "id": "tag_marathon_body",
+    "label": "#逆龄心肺",
+    "category": "chain",
+    "desc": "把熬夜换成晨跑与撸铁后，体检报告绿得像春天的草坪。",
+    "passiveDesc": "每幕健康 +3，健康检定 +10%",
+    "passive": { "turnDelta": { "hp": 3 }, "checkBonusDomain": { "health": 10 } }
+  },
+  {
+    "id": "tag_mystery_usb",
+    "label": "#加密U盘",
+    "category": "chain",
+    "desc": "怪才老同学塞给你的金属U盘，里面藏着一段超前十年的原型代码。",
+    "passiveDesc": "科技检定 +7%，解锁硬核科技伏笔与隐藏结局线索",
+    "passive": { "checkBonusDomain": { "tech": 7 } }
+  },
+  {
+    "id": "tag_old_diary",
+    "label": "#旧日记本",
+    "category": "chain",
+    "desc": "牛皮纸封面，扉页用涂改液划掉了「懂事」，重写了「活得像自己」。",
+    "passiveDesc": "心态检定 +6%，解锁灵魂追问与隐藏结局线索",
+    "passive": { "checkBonusStat": { "mind": 6 } }
+  },
+  {
+    "id": "tag_wild_curator",
+    "label": "#野生策展人",
+    "category": "chain",
+    "desc": "你把普通人的废票、聊天记录和涂鸦搬进了展厅，大家都看哭了。",
+    "passiveDesc": "艺术检定 +10%，每幕心态 +2，解锁隐藏结局线索",
+    "passive": { "checkBonusDomain": { "art": 10 }, "turnDelta": { "mind": 2 } }
+  },
+  {
+    "id": "tag_grandpa_watch",
+    "label": "#外公机械表",
+    "category": "chain",
+    "desc": "上海牌老表，表盘微黄，上满发条还能走得滴答作响。",
+    "passiveDesc": "全检定 +4%，开启跨时代旧物伏笔与隐藏结局线索",
+    "passive": { "checkBonusAll": 4 }
+  },
+  {
+    "id": "tag_midnight_noodle",
+    "label": "#深夜面馆",
+    "category": "chain",
+    "desc": "城中村巷尾亮着黄灯的小面馆，老板永远多给你加一勺肉臊。",
+    "passiveDesc": "每幕健康 +1、心态 +2，人情与治愈路线关键词条",
+    "passive": { "turnDelta": { "hp": 1, "mind": 2 } }
+  },
+  {
+    "id": "tag_cold_bench",
+    "label": "#冷板凳学派",
+    "category": "chain",
+    "desc": "跟冷门导师啃了十年硬骨头，风口转回来时你成了唯一懂行的人。",
+    "passiveDesc": "智识检定 +10%，每幕智识 +2",
+    "passive": { "checkBonusStat": { "int": 10 }, "turnDelta": { "int": 2 } }
+  },
+  {
+    "id": "tag_film_camera",
+    "label": "#半坏胶片机",
+    "category": "chain",
+    "desc": "测光表不准，但漏光反而让每张照片都带着胶片电影的宿命感。",
+    "passiveDesc": "艺术与生活检定 +6%，开启独立影像伏笔",
+    "passive": { "checkBonusDomain": { "art": 6, "life": 6 } }
+  },
+  {
+    "id": "tag_indie_visual",
+    "label": "#独立影像",
+    "category": "chain",
+    "desc": "你的城市纪实摄影集在独立书店卖到加印三次。",
+    "passiveDesc": "每幕资产 +2、心态 +2，独立创作者结局加权",
+    "passive": { "turnDelta": { "wlth": 2, "mind": 2 } }
+  },
+  {
+    "id": "tag_civil_buddy",
+    "label": "#自习室搭子",
+    "category": "chain",
+    "desc": "一起啃过申论真题、分过半杯冰美式的战友，一辈子不生分。",
+    "passiveDesc": "学习与职场检定 +5%",
+    "passive": { "checkBonusDomain": { "study": 5, "career": 5 } }
+  },
+  {
+    "id": "tag_iron_bowl",
+    "label": "#上岸编制",
+    "category": "status",
+    "desc": "五险一金顶格、食堂两荤两素五块钱，父母终于在亲戚群里腰杆挺直。",
+    "passiveDesc": "每幕资产 +2、健康 +1，极大幅度降低破产风险",
+    "passive": { "turnDelta": { "wlth": 2, "hp": 1 } }
+  },
+  {
+    "id": "tag_village_yard",
+    "label": "#老家院子",
+    "category": "chain",
+    "desc": "种着石榴树和薄荷的小院，屋顶能看银河，心里永远留着一张退路票。",
+    "passiveDesc": "每幕健康 +2、心态 +2，解锁归园与隐藏结局支线",
+    "passive": { "turnDelta": { "hp": 2, "mind": 2 } }
+  },
+  {
+    "id": "tag_open_source",
+    "label": "#开源贡献者",
+    "category": "chain",
+    "desc": "你在 GitHub 留下的几百行补丁，悄悄支撑着无数人的深夜上线。",
+    "passiveDesc": "科技与智识检定 +8%，解锁全球远程机会与隐藏结局线索",
+    "passive": { "checkBonusDomain": { "tech": 8 }, "checkBonusStat": { "int": 5 } }
+  },
+  {
+    "id": "tag_street_chorus",
+    "label": "#地下副歌",
+    "category": "chain",
+    "desc": "一段在地铁通道随口哼出的旋律，替你留住了二十岁那年的晚风。",
+    "passiveDesc": "艺术检定 +8%，每幕心态 +2，解锁隐藏结局线索",
+    "passive": { "checkBonusDomain": { "art": 8 }, "turnDelta": { "mind": 2 } }
+  },
+  {
+    "id": "tag_reliable_network",
+    "label": "#靠谱人脉",
+    "category": "trait",
+    "desc": "手机里躺着十来个半夜两点能接电话、借钱不问理由的真朋友。",
+    "passiveDesc": "社交检定 +10%，危机事件可触发兜底选项",
+    "passive": { "checkBonusDomain": { "social": 10 } }
+  },
+  {
+    "id": "tag_social_face",
+    "label": "#江湖面子",
+    "category": "trait",
+    "desc": "在本地和行业圈子里，你报名字比递名片管用。",
+    "passiveDesc": "社交与商业检定 +8%，每幕资产 +2",
+    "passive": { "checkBonusDomain": { "social": 8, "money": 6 }, "turnDelta": { "wlth": 2 } }
+  },
+  {
+    "id": "tag_anti_scam",
+    "label": "#反诈雷达",
+    "category": "trait",
+    "desc": "一切承诺「稳赚不赔、内部消息、老师带单」的话术，在你耳中自动消音。",
+    "passiveDesc": "理财避坑与黑天鹅防御大幅提升",
+    "passive": { "checkBonusDomain": { "money": 8 } }
+  },
+  {
+    "id": "tag_compound_mind",
+    "label": "#复利信徒",
+    "category": "trait",
+    "desc": "不再追涨杀跌，把时间当成最耐心的合伙人。",
+    "passiveDesc": "每幕资产 +3",
+    "passive": { "turnDelta": { "wlth": 3 } }
+  },
+  {
+    "id": "tag_debt_scar",
+    "label": "#低谷疤痕",
+    "category": "status",
+    "desc": "见过银行卡只剩两位数的凌晨，往后人生反而没什么是过不去的。",
+    "passiveDesc": "高风险检定 +5%，见证逆风翻盘",
+    "passive": { "checkBonusGamble": 5 }
+  },
+  {
+    "id": "tag_minimalist",
+    "label": "#极简清醒",
+    "category": "trait",
+    "desc": "卸载了消费主义焦虑，发现真正让人快乐的东西大多不贵。",
+    "passiveDesc": "每幕心态 +2，资产损耗 -15%",
+    "passive": { "turnDelta": { "mind": 2 }, "lossMult": { "wlth": 0.85 } }
+  },
+  {
+    "id": "tag_ai_copilot",
+    "label": "#一人公司",
+    "category": "trait",
+    "desc": "写代码、做设计、剪视频、跑客服，你和几个 AI 助手组成了最小战斗单元。",
+    "passiveDesc": "每幕资产 +3、智识 +2",
+    "passive": { "turnDelta": { "wlth": 3, "int": 2 } }
+  },
+  {
+    "id": "tag_iron_stomach",
+    "label": "#铁胃干饭人",
+    "category": "trait",
+    "desc": "不管人生怎么颠簸，你总能找到附近最好吃的一碗盖浇饭。",
+    "passiveDesc": "每幕健康 +2",
+    "passive": { "turnDelta": { "hp": 2 } }
+  },
+  {
+    "id": "tag_family_anchor",
+    "label": "#人间烟火锚",
+    "category": "trait",
+    "desc": "回家有盏灯、桌上有一盘热炒青菜，这是抵御虚无的终极护盾。",
+    "passiveDesc": "每幕心态 +2、健康 +1",
+    "passive": { "turnDelta": { "mind": 2, "hp": 1 } }
+  }
+]

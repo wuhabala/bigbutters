@@ -1,0 +1,460 @@
+[
+  {
+    "id": "evt_a5_c02",
+    "title": "橘猫共和国的街坊剪彩",
+    "act": 5,
+    "domain": "life",
+    "weight": 22,
+    "chainId": "chain_rainy_cat",
+    "chainStep": 3,
+    "req": { "tags": ["tag_cat_republic"] },
+    "text": "七十岁这年，社区把闲置传达室批给了你们做公益猫咖与流浪猫绝育驿站。当年雨夜那只小橘的后代圆滚滚地趴在你膝头打呼噜，年轻邻居们笑着推你当「荣誉主席」。",
+    "choices": [
+      {
+        "id": "accept_cat_chair",
+        "label": "笑眯眯接过手绘纸板皇冠，宣布今日全街猫条管够",
+        "type": "steady",
+        "hint": "终幕回收 · 隐藏线索",
+        "success": {
+          "text": "夕阳照在满屋子毛茸茸的背影上，连血压计都为你打出了满分。人生哪有什么标准答案，被一群小生命信任就是最高的勋章。",
+          "delta": { "hp": 12, "mind": 18 },
+          "logTag": "七十岁加冕橘猫共和国名誉主席"
+        }
+      },
+      {
+        "id": "cat_photo_book",
+        "label": "把二十年拍的街猫故事印成画册义卖，给社区留下长久基金",
+        "type": "steady",
+        "hint": "终幕回收",
+        "success": {
+          "text": "温柔是可以复利的，你留下的这方小天地还会继续温暖下一代打工人。",
+          "delta": { "hp": 8, "mind": 16, "wlth": 8 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a5_c05",
+    "title": "沉默协议的迟来回响",
+    "act": 5,
+    "domain": "tech",
+    "weight": 22,
+    "chainId": "chain_mystery_classmate",
+    "chainStep": 3,
+    "req": { "tags": ["tag_mystery_usb"] },
+    "text": "白发苍苍的你收到一封来自瑞士加密节点的自动定时邮件——当年那个送你 U 盘的怪才同桌在退隐前，把底层协议生态的一笔巨额沉默分红按当年密钥自动释放给了你。",
+    "choices": [
+      {
+        "id": "archive_protocol",
+        "label": "签收并把核心算法史料无偿捐给全球开源档案馆",
+        "type": "steady",
+        "hint": "终幕回收 · 幽灵传说",
+        "success": {
+          "text": "没人知道现实里遛弯买菜的你，竟是改写互联网底座的沉默架构师之一。",
+          "delta": { "wlth": 25, "int": 14, "mind": 12 },
+          "logTag": "少年U盘终极兑现，书写幽灵传说"
+        }
+      },
+      {
+        "id": "fund_kids_code",
+        "label": "把这笔钱全部投进偏远县城中学的计算机实验室",
+        "type": "steady",
+        "hint": "终幕回收",
+        "success": {
+          "text": "也许下一个拆收音机的怪才少年，就在你捐的机房里敲下第一行代码。",
+          "delta": { "wlth": 12, "int": 12, "mind": 18 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a5_c06",
+    "title": "重读十七岁的牛皮纸日记",
+    "act": 5,
+    "domain": "art",
+    "weight": 22,
+    "chainId": "chain_old_diary",
+    "chainStep": 3,
+    "req": { "tags": ["tag_old_diary"] },
+    "text": "七十二岁的一个午后，阳光落在书桌角落那本边角起毛的旧日记本上。你戴上老花镜，看见五十多年前那句「不想活成 PPT 里的一行字」，下面留着大片空白。",
+    "choices": [
+      {
+        "id": "sign_samo_page",
+        "label": "拿起黑色记号笔划掉所有社会标签，在最后一页签下自己的名字",
+        "type": "steady",
+        "hint": "终幕回收 · 觉者",
+        "success": {
+          "text": "你终于笑着合上本子：十七岁的你，别担心，这一生我们没有活成任何人的模板。",
+          "delta": { "mind": 20, "int": 6, "hp": 4 },
+          "logTag": "七十二岁在旧日记终页亲手签下自由"
+        }
+      },
+      {
+        "id": "publish_memoir",
+        "label": "把这本跨越半世纪的涂鸦与日记整理成一本《普通人画册》",
+        "type": "steady",
+        "hint": "终幕回收",
+        "success": {
+          "text": "画册在独立书店成了长销奇书，每个翻开的年轻人都觉得撞见了另一个自己。",
+          "delta": { "mind": 16, "wlth": 10, "int": 6 },
+          "addTags": ["tag_wild_curator"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a5_c10",
+    "title": "美术馆里的漏光旧城回望",
+    "act": 5,
+    "domain": "art",
+    "weight": 22,
+    "chainId": "chain_film_camera",
+    "chainStep": 3,
+    "req": { "tags": ["tag_indie_visual"] },
+    "text": "市当代美术馆举办《半世纪中国城市记忆》大展，整整一面主墙挂着你用当年两百块漏光胶片机拍下的老巷子与普通人笑脸。",
+    "choices": [
+      {
+        "id": "walk_in_crowd",
+        "label": "戴着鸭舌帽混在年轻观众里，安静听他们赞叹那些旧光影",
+        "type": "steady",
+        "hint": "终幕回收 · 作品永存",
+        "success": {
+          "text": "一个姑娘在照片前轻声说「好温暖啊」。你知道，自己看过的世界已经被永远留住了。",
+          "delta": { "mind": 18, "wlth": 10, "hp": 4 },
+          "logTag": "漏光胶片原作入藏当代美术馆"
+        }
+      },
+      {
+        "id": "give_camera_away",
+        "label": "把那台还能咔哒作响的老胶片机送给现场最爱拍照的大学生",
+        "type": "steady",
+        "hint": "终幕回收",
+        "success": {
+          "text": "快门声在新一代手里重新响起，你的目光继续替你看着往后五十年的街角。",
+          "delta": { "mind": 16, "int": 6, "hp": 5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a5_c14",
+    "title": "六十八岁的音乐节返场嘉宾",
+    "act": 5,
+    "domain": "art",
+    "weight": 22,
+    "chainId": "chain_street_band",
+    "chainStep": 3,
+    "req": { "tags": ["tag_street_chorus"] },
+    "text": "当年地铁通道的吉他手如今要办告别巡演，他在三万人的露天音乐节舞台上突然喊出你的名字，请你上去一起再唱一遍四十年前那段地下副歌！",
+    "choices": [
+      {
+        "id": "sing_encore",
+        "label": "踩着帆布鞋走上舞台，迎着三万盏手机星海放声大唱",
+        "type": "steady",
+        "hint": "终幕回收 · 少年不老",
+        "success": {
+          "text": "全场三万个年轻人跟着你一起嘶吼那段副歌！那一晚，你永远定格在了二十岁。",
+          "delta": { "mind": 22, "hp": 6 },
+          "logTag": "68岁登三万人音乐节唱响地下副歌"
+        }
+      },
+      {
+        "id": "cheer_below",
+        "label": "坐在台下 VIP 区举着啤酒杯大笑鼓掌，把聚光灯留给老友",
+        "type": "steady",
+        "hint": "终幕回收",
+        "success": {
+          "text": "老友在台上朝你比了个敬礼手势，晚风吹得人微醺又畅快。",
+          "delta": { "mind": 16, "hp": 8 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a5_01",
+    "title": "公园单杠上的硬核大爷/大妈",
+    "act": 5,
+    "domain": "health",
+    "weight": 12,
+    "text": "清晨七点的社区公园，你在单杠边热身，旁边晨跑的 00 后小伙惊呆了——你这身板看起来完全不像快七十的人。",
+    "choices": [
+      {
+        "id": "show_pullups",
+        "label": "气定神闲拉五个标准引体向上，深藏功与名",
+        "type": "check",
+        "hint": "健康检定",
+        "check": { "stat": "hp", "baseChance": 58, "statScale": 0.45, "domain": "health" },
+        "success": {
+          "text": "小伙拍视频发网上了五百万播放，标题叫《你大爷还是你大爷》！体能与心情双巅峰。",
+          "delta": { "hp": 12, "mind": 10 }
+        },
+        "fail": {
+          "text": "拉到第三个胳膊微微发抖，笑着落地摆摆手：「留点劲回家吃早茶！」",
+          "delta": { "hp": 6, "mind": 7 }
+        }
+      },
+      {
+        "id": "morning_tea",
+        "label": "拉完拉伸就去巷口老茶楼点一笼虾饺看早报",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "一盅两件慢悠悠吃到十点，这就是人类文明的最高享受。",
+          "delta": { "hp": 8, "mind": 9 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a5_02",
+    "title": "晚年的数字世界与新玩具",
+    "act": 5,
+    "domain": "tech",
+    "weight": 11,
+    "text": "脑机接口外设、家用陪伴机器人、全息影像走进了千家万户。身边的老伙伴都说看不懂，你的好奇心却又蠢蠢欲动。",
+    "choices": [
+      {
+        "id": "play_future",
+        "label": "第一时间买来尝鲜，甚至自己动手调教家用 AI 管家",
+        "type": "check",
+        "hint": "智识检定",
+        "check": { "stat": "int", "baseChance": 60, "statScale": 0.45, "domain": "tech" },
+        "success": {
+          "text": "你的机器人被调教得妙语连珠还会下象棋，成了整栋楼最受欢迎的打卡点！",
+          "delta": { "int": 10, "mind": 10, "hp": 4 }
+        },
+        "fail": {
+          "text": "折腾半天把扫地机器人卡进了沙发底，笑着喊孙辈来救场，倒添了不少乐趣。",
+          "delta": { "int": 4, "mind": 7 }
+        }
+      },
+      {
+        "id": "analog_life",
+        "label": "关掉所有屏幕，泡茶、写毛笔字、晒太阳",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "纸墨茶香里时间流得很慢，心境澄明如水。",
+          "delta": { "hp": 9, "mind": 10 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a5_03",
+    "title": "七十五岁的海边落日账单",
+    "act": 5,
+    "domain": "money",
+    "weight": 11,
+    "text": "你看着退休账户和几十年攒下的积蓄，算了算大概怎么花都花不完了。余生还想把财富换成什么形状？",
+    "choices": [
+      {
+        "id": "enjoy_all",
+        "label": "升级头等舱、住看海大窗房、请老伙计们吃遍全国美食",
+        "type": "steady",
+        "hint": "稳健 · 享受",
+        "success": {
+          "text": "钱只有花在热爱与陪伴上才算真正属于你！你把晚年过成了五星级假期。",
+          "delta": { "hp": 10, "mind": 14, "wlth": -4 }
+        }
+      },
+      {
+        "id": "scholarship",
+        "label": "在老家中学设个「不问成绩只问好奇心」的小额奖学金",
+        "type": "steady",
+        "hint": "稳健 · 留痕",
+        "success": {
+          "text": "每年秋天都能收到几封字迹歪扭却热气腾腾的感谢信，你觉得人生圆满极了。",
+          "delta": { "mind": 16, "int": 5, "wlth": -3 },
+          "logTag": "晚年在母校设立好奇心奖学金"
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a5_04",
+    "title": "老友圈的最后一场大聚会",
+    "act": 5,
+    "domain": "social",
+    "weight": 10,
+    "text": "七十多岁还能凑齐一桌当年同窗与同事已是奇迹。有人柱着拐杖，有人耳背得靠吼，但一提起年轻时做过的蠢事，大家瞬间笑成十八岁。",
+    "choices": [
+      {
+        "id": "toast_youth",
+        "label": "举起热茶敬这荒诞又滚烫的一生，约好下辈子继续同班",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "笑声震得茶杯都在晃。有这一桌见证过你全部狼狈与高光的老友，此生无憾。",
+          "delta": { "mind": 14, "hp": 6 }
+        }
+      },
+      {
+        "id": "record_oral_history",
+        "label": "架起录音笔把大家的时代记忆录成一套民间口述史",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "普通人的历史同样值得被刻在石头上。这套音频后来成了珍贵的家族宝藏。",
+          "delta": { "int": 8, "mind": 12 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a5_05",
+    "title": "医生惊叹的长寿秘诀采访",
+    "act": 5,
+    "domain": "health",
+    "weight": 10,
+    "text": "年度大体检结果出炉，各项核心指标稳得像教科书。社区电视台小记者跑来采访你：「请问您有什么长寿秘诀？」",
+    "choices": [
+      {
+        "id": "no_overthinking",
+        "label": "对着镜头比划三个字：「少生气、多睡觉、别攀比」",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "金句登上本地热搜！你乐呵呵地买了一斤大樱桃回家庆祝。",
+          "delta": { "hp": 11, "mind": 10 }
+        }
+      },
+      {
+        "id": "exclusive_high_hp",
+        "label": "凭硬核体魄现场示范一套丝滑太极+深蹲",
+        "type": "exclusive",
+        "hint": "属性解锁 HP≥80",
+        "req": { "minStats": { "hp": 80 } },
+        "success": {
+          "text": "全场鼓掌！医生笑着说照你这状态，冲刺百岁寿星完全不是梦！",
+          "delta": { "hp": 14, "mind": 12 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a5_06",
+    "title": "写给自己的一句话墓志铭",
+    "act": 5,
+    "domain": "life",
+    "weight": 12,
+    "text": "八十岁前后的某个晴朗傍晚，晚霞把客厅地板染成暖金色。你翻完了一生的相册与账本，决定在人生画布的右下角，亲手落款告别。",
+    "choices": [
+      {
+        "id": "sign_peace",
+        "label": "写下：「认真活过、爱过、折腾过，不虚此行。」",
+        "type": "steady",
+        "hint": "终幕落款",
+        "success": {
+          "text": "笔尖落下，五幕人生的颜色在你眼前缓缓重叠成一幅浓烈而温柔的杰作。",
+          "delta": { "mind": 12, "hp": 6 }
+        }
+      },
+      {
+        "id": "sign_rebel",
+        "label": "画一顶歪斜的三尖皇冠，旁边写：「下把还敢开高难度！」",
+        "type": "steady",
+        "hint": "终幕落款 · 巴斯奎特",
+        "success": {
+          "text": "就算白发苍苍，你心里那个拿着蜡笔在墙上涂鸦的少年依然没有投降！",
+          "delta": { "mind": 15, "int": 4 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a5_07",
+    "title": "整理一生藏书与旧物清单",
+    "act": 5,
+    "domain": "study",
+    "weight": 9,
+    "text": "书架上塞满了几十年攒下的旧书、票根、工牌和手写笔记。你决定做一次温柔的「生前整理」。",
+    "choices": [
+      {
+        "id": "gift_books",
+        "label": "每本书扉页写句赠言，分送给最对胃口的小辈和社区书屋",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "物件流转去了新主人手里，你的房间空明透亮，心里满当当的。",
+          "delta": { "mind": 12, "int": 6 }
+        }
+      },
+      {
+        "id": "scan_archive",
+        "label": "把全部笔记扫描做成个人数字博物馆，永远留在云端",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "哪怕百年之后，依然会有人顺着你的脚注看见这个滚烫的时代。",
+          "delta": { "int": 9, "mind": 10 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a5_08",
+    "title": "晚年的一场意外灵感",
+    "act": 5,
+    "domain": "art",
+    "weight": 9,
+    "text": "雨后阳台的积水倒映出整片霓虹城市。快八十岁的你忽然灵感大爆发，忍不住想做完人生最后一件小作品。",
+    "choices": [
+      {
+        "id": "paint_canvas",
+        "label": "铺开大幅帆布，把五个时代的色彩全泼上去",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "画得肆意张扬，来访的家人看呆了，直接把它挂在了客厅最显眼的 C 位。",
+          "delta": { "mind": 14, "hp": 4 }
+        }
+      },
+      {
+        "id": "write_letter",
+        "label": "给二十岁时焦虑失眠的自己写一封跨越六十年的回信",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "信里只有一句核心剧透：「别怕，你后来过得比想象中精彩得多。」",
+          "delta": { "mind": 16, "hp": 3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a5_09",
+    "title": "冬日暖阳里的最后一盘残局",
+    "act": 5,
+    "domain": "life",
+    "weight": 9,
+    "text": "八十多岁的冬日中午，公园石桌旁阳光晒得后背发暖。老棋友摆出一盘下了一辈子也没分出高下的象棋残局。",
+    "choices": [
+      {
+        "id": "bold_sacrifice",
+        "label": "哈哈一笑弃车保帅，走一步谁也没想到的险招",
+        "type": "check",
+        "hint": "智识检定",
+        "check": { "stat": "int", "baseChance": 60, "statScale": 0.45, "domain": "study" },
+        "success": {
+          "text": "绝杀！围观大爷们集体叫好，老棋友拍着大腿说下辈子必须赢回来。",
+          "delta": { "int": 8, "mind": 12, "hp": 5 }
+        },
+        "fail": {
+          "text": "惜败半子，但你俩笑得像赢了世界杯，约好明天继续喝茶复盘。",
+          "delta": { "mind": 10, "hp": 6 }
+        }
+      },
+      {
+        "id": "draw_and_tea",
+        "label": "提议和棋收官，端起保温杯晒太阳聊闲天",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "输赢早就不重要了，此刻阳光正好，茶还是热的。",
+          "delta": { "hp": 10, "mind": 11 }
+        }
+      }
+    ]
+  }
+]

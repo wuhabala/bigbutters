@@ -1,0 +1,100 @@
+[
+  {
+    "id": "era_golden_web",
+    "name": "互联网黄金十年",
+    "en": "GOLDEN WEB DECADE",
+    "crossedOut": "按部就班",
+    "badge": "风口红利",
+    "summary": "移动支付扫遍煎饼摊，PPT 也能融到千万。只要你敢熬夜上船，风口真能把猪吹上天——前提是发际线和体检报告撑得住。",
+    "effectDesc": "科技/副业检定 +8%，资产收益 ×1.15，健康损耗 ×1.15",
+    "startDelta": { "wlth": 4, "int": 4, "hp": -2, "mind": 0 },
+    "modifiers": {
+      "checkBonusByDomain": { "tech": 8, "hustle": 8 },
+      "gainMult": { "wlth": 1.15 },
+      "lossMult": { "hp": 1.15 },
+      "eventDomainWeights": { "tech": 1.6, "hustle": 1.4, "career": 1.25 }
+    }
+  },
+  {
+    "id": "era_ai_surge",
+    "name": "AI 狂飙纪元",
+    "en": "AI SINGULARITY WAVE",
+    "crossedOut": "铁饭碗",
+    "badge": "算力洗牌",
+    "summary": "大模型每三个月刷新一次世界观。传统岗位随时被一键替代，但会提问、会拼装工具的超级个体，一个人就能干出一个小公司的产值。",
+    "effectDesc": "智识与科技检定 +9%，智识收益 ×1.15，职场黑天鹅更频繁",
+    "startDelta": { "wlth": 0, "int": 7, "hp": 0, "mind": -2 },
+    "modifiers": {
+      "checkBonusByDomain": { "tech": 10, "study": 8, "art": 5 },
+      "gainMult": { "int": 1.15 },
+      "lossMult": { "mind": 1.1 },
+      "blackSwanRate": 0.24,
+      "eventDomainWeights": { "tech": 1.7, "study": 1.3, "art": 1.3 }
+    }
+  },
+  {
+    "id": "era_slow_cycle",
+    "name": "稳健慢周期",
+    "en": "SLOW CASHFLOW ERA",
+    "crossedOut": "一夜暴富",
+    "badge": "现金为王",
+    "summary": "暴富神话退潮，大伙儿突然发现睡够八小时、手里留点活钱、少加杠杆，居然就跑赢了八成同龄人。",
+    "effectDesc": "健康与心态恢复 ×1.18，资产损失 ×0.85，理财检定 +6%",
+    "startDelta": { "wlth": 3, "int": 0, "hp": 4, "mind": 4 },
+    "modifiers": {
+      "checkBonusByDomain": { "money": 6, "health": 8 },
+      "gainMult": { "hp": 1.18, "mind": 1.18 },
+      "lossMult": { "wlth": 0.85 },
+      "eventDomainWeights": { "money": 1.4, "health": 1.4, "life": 1.3 }
+    }
+  },
+  {
+    "id": "era_involution",
+    "name": "消费降级与内卷",
+    "en": "9.9 COFFEE & INVOLUTION",
+    "crossedOut": "松弛感",
+    "badge": "高压考编",
+    "summary": "九块九咖啡续命，图书馆早上六点排长队。人人都在算性价比，体制、现金流与强心脏成了最硬的通货。",
+    "effectDesc": "学习与体制路径收益提升，心态损耗 ×1.15，稳健选项额外 +2 心态",
+    "startDelta": { "wlth": -2, "int": 5, "hp": -1, "mind": -3 },
+    "modifiers": {
+      "checkBonusByDomain": { "study": 8, "career": 6 },
+      "gainMult": { "int": 1.1 },
+      "lossMult": { "mind": 1.15 },
+      "steadyMindBonus": 2,
+      "eventDomainWeights": { "career": 1.6, "study": 1.4, "money": 1.3 }
+    }
+  },
+  {
+    "id": "era_creator_wave",
+    "name": "个人创作红利期",
+    "en": "CREATOR RENAISSANCE",
+    "crossedOut": "标准答案",
+    "badge": "审美溢价",
+    "summary": "算法把麦克风递给了每个怪咖。写冷门影评、拍老城巷子、做独立小工具都能养活自己，当然，评论区也随时可能起火。",
+    "effectDesc": "艺术/副业/社交检定 +8%，心态收益 ×1.15，每持有 1 个词条额外提高资产获取",
+    "startDelta": { "wlth": 0, "int": 2, "hp": 1, "mind": 6 },
+    "modifiers": {
+      "checkBonusByDomain": { "art": 10, "hustle": 8, "social": 6 },
+      "gainMult": { "mind": 1.15 },
+      "tagWlthBonus": 1,
+      "eventDomainWeights": { "art": 1.7, "hustle": 1.5, "social": 1.3 }
+    }
+  },
+  {
+    "id": "era_silver_frontier",
+    "name": "县城逆向迁徙潮",
+    "en": "COUNTER-URBAN DRIFT",
+    "crossedOut": "北上广深",
+    "badge": "低成本套利",
+    "summary": "一线房租劝退一批年轻人，高铁把小城连成大客厅。远程挣一线工资、在县城吃五块钱米粉，活成了另一种降维打击。",
+    "effectDesc": "生活与社交检定 +8%，健康损耗 ×0.85，副业与人脉事件更易出现",
+    "startDelta": { "wlth": 2, "int": 0, "hp": 5, "mind": 4 },
+    "modifiers": {
+      "checkBonusByDomain": { "social": 8, "life": 8, "health": 6 },
+      "gainMult": { "hp": 1.12 },
+      "lossMult": { "hp": 0.85, "wlth": 0.9 },
+      "eventDomainWeights": { "life": 1.6, "social": 1.5, "health": 1.3 }
+    }
+  }
+]

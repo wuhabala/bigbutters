@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-palette="act1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>人生重开 · 五幕画布 | REBIRTH</title>
+  <meta name="description" content="巴斯奎特五幕变色 × 当代人生重开文字肉鸽（手机优先离线 PWA）" />
+  <meta name="theme-color" content="#E8DEC8" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Top Bar -->
+    <header class="topbar" role="banner">
+      <button type="button" class="topbar-brand" id="btn-home" aria-label="返回首页标题">
+        <svg class="brand-crown" viewBox="0 0 64 50" aria-hidden="true">
+          <path d="M6 42 L10 10 L24 28 L32 5 L40 28 L54 10 L58 42 Z" fill="var(--accent-3)" stroke="var(--border)" stroke-width="4.5" stroke-linejoin="miter"/>
+          <line x1="6" y1="47" x2="58" y2="45" stroke="var(--accent-1)" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-title-wrap">
+          <span class="brand-title">五幕重开 ©</span>
+          <span class="brand-sub" id="topbar-sub">REBIRTH · 5 ACTS</span>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn" id="btn-chronicle" title="本世编年史" style="display:none;">
+          <span>📜</span><span>编年史</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-codex" title="结局图鉴与轮回点数">
+          <span>👑</span><span id="codex-counter">0/24</span>
+        </button>
+        <button type="button" class="icon-btn palette-btn" id="btn-palette" aria-haspopup="true" aria-expanded="false" title="切换五幕色板">
+          <span class="palette-swatch-dot" aria-hidden="true"></span>
+          <span id="palette-btn-label">自动</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Palette Switcher Popover -->
+    <div class="palette-menu hidden" id="palette-menu" role="menu" aria-label="色板模式切换">
+      <div class="palette-menu-head">
+        <span>PALETTE // 色板控制</span>
+        <button type="button" id="btn-palette-close" style="background:none;border:none;font-weight:900;min-width:28px;min-height:28px;">✕</button>
+      </div>
+      <button type="button" class="palette-opt" data-mode="auto">
+        <span>自动随人生变色（默认）</span>
+        <span class="swatch-row">
+          <span class="swatch-chip" style="background:#E8DEC8"></span>
+          <span class="swatch-chip" style="background:#E5AA10"></span>
+          <span class="swatch-chip" style="background:#131316"></span>
+          <span class="swatch-chip" style="background:#103A39"></span>
+          <span class="swatch-chip" style="background:#CFCAC0"></span>
+        </span>
+      </button>
+      <button type="button" class="palette-opt" data-mode="act1">
+        <span>ACT I · 启蒙画布</span>
+        <span class="swatch-row">
+          <span class="swatch-chip" style="background:#E8DEC8"></span>
+          <span class="swatch-chip" style="background:#D9381E"></span>
+          <span class="swatch-chip" style="background:#1A428A"></span>
+        </span>
+      </button>
+      <button type="button" class="palette-opt" data-mode="act2">
+        <span>ACT II · 野蛮生长</span>
+        <span class="swatch-row">
+          <span class="swatch-chip" style="background:#E5AA10"></span>
+          <span class="swatch-chip" style="background:#D92365"></span>
+          <span class="swatch-chip" style="background:#004FE0"></span>
+        </span>
+      </button>
+      <button type="button" class="palette-opt" data-mode="act3">
+        <span>ACT III · 深水孤勇</span>
+        <span class="swatch-row">
+          <span class="swatch-chip" style="background:#131316"></span>
+          <span class="swatch-chip" style="background:#E6322E"></span>
+          <span class="swatch-chip" style="background:#FFD21F"></span>
+        </span>
+      </button>
+      <button type="button" class="palette-opt" data-mode="act4">
+        <span>ACT IV · 沉潜回响</span>
+        <span class="swatch-row">
+          <span class="swatch-chip" style="background:#103A39"></span>
+          <span class="swatch-chip" style="background:#FF5733"></span>
+          <span class="swatch-chip" style="background:#27B89C"></span>
+        </span>
+      </button>
+      <button type="button" class="palette-opt" data-mode="act5">
+        <span>ACT V · 归档加冕</span>
+        <span class="swatch-row">
+          <span class="swatch-chip" style="background:#CFCAC0"></span>
+          <span class="swatch-chip" style="background:#FF3B7F"></span>
+          <span class="swatch-chip" style="background:#C5F000"></span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Act Transition Stamp Banner (转幕章印条) -->
+    <div class="act-banner" id="act-banner" role="status" aria-live="polite">
+      <div class="act-banner-main">
+        <span class="act-banner-roman" id="act-banner-roman">ACT I · 0–17 岁</span>
+        <span class="act-banner-title" id="act-banner-title">启蒙画布</span>
+        <span class="act-banner-sub" id="act-banner-sub">生帆布上的第一笔蜡笔涂鸦</span>
+      </div>
+      <span class="strike-word" id="act-banner-strike" style="color:inherit;">标准答案</span>
+    </div>
+
+    <!-- Main Dynamic View Root -->
+    <main id="app-main" aria-live="polite">
+      <section class="b-card" style="text-align:center;padding:36px 16px;">
+        <p style="margin:0;font-weight:900;">正在铺开人生五幕画布…</p>
+      </section>
+    </main>
+
+    <footer class="footer-back-link">
+      <a href="/">← 返回大大黄油首页 bigbutters.top</a> · 零外部依赖离线 PWA
+    </footer>
+  </div>
+
+  <!-- Universal Bottom Sheet Modal (Chronicle / Codex / Poster Preview) -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="modal-title">窗口</h2>
+        <button type="button" class="icon-btn" id="btn-modal-close" aria-label="关闭弹窗">✕ 关闭</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

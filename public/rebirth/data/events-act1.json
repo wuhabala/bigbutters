@@ -1,0 +1,954 @@
+[
+  {
+    "id": "evt_a1_c01",
+    "title": "作业本撕页上的借条",
+    "act": 1,
+    "domain": "social",
+    "weight": 15,
+    "chainId": "chain_roommate_loan",
+    "chainStep": 1,
+    "text": "高一晚自习后，家里做小生意赔光了的同桌红着眼眶找你，想借你攒了两年的压岁钱去买二手电脑主板，说以后一定十倍还你。",
+    "choices": [
+      {
+        "id": "lend_all",
+        "label": "把压岁钱全借给他，让他写张借条",
+        "type": "steady",
+        "hint": "伏笔 · 义气",
+        "success": {
+          "text": "他用蓝黑圆珠笔在作业本撕页上认真签了名。你啃了一个月馒头，但心里滚烫。",
+          "delta": { "wlth": -7, "mind": 6 },
+          "addTags": ["tag_roommate_debt"],
+          "logTag": "借压岁钱给同桌"
+        }
+      },
+      {
+        "id": "lend_half",
+        "label": "只借一半，顺便帮他在电脑城砍价",
+        "type": "check",
+        "hint": "社交检定",
+        "check": { "stat": "mind", "baseChance": 60, "statScale": 0.45, "domain": "social" },
+        "success": {
+          "text": "你们俩在华强北式电脑城和摊主斗智斗勇，省出一半钱还抱回一台神机。",
+          "delta": { "wlth": -3, "int": 4, "mind": 5 },
+          "addTags": ["tag_roommate_debt"],
+          "logTag": "帮同桌电脑城淘货"
+        },
+        "fail": {
+          "text": "摊主嘴太溜，差点买到翻新货。好歹保住了本金，俩人蹲路边喝了瓶汽水。",
+          "delta": { "wlth": -4, "mind": 2 },
+          "addTags": ["tag_roommate_debt"]
+        }
+      },
+      {
+        "id": "refuse",
+        "label": "婉拒，把压岁钱存进定期",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "你客气地拒绝了。亲兄弟明算账，从小你就懂得守住自己的现金流。",
+          "delta": { "wlth": 5, "mind": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_c03",
+    "title": "学校机房里的地下小站",
+    "act": 1,
+    "domain": "tech",
+    "weight": 15,
+    "chainId": "chain_bbs_sidehustle",
+    "chainStep": 1,
+    "text": "微机课上别人在偷偷打《红警》，你琢磨着把全校的期末真题、冷门漫画和软件破解链接整理成一个简陋网页。",
+    "choices": [
+      {
+        "id": "build_site",
+        "label": "花零花钱租最便宜的虚拟主机上线",
+        "type": "check",
+        "hint": "智识检定 · 伏笔",
+        "check": { "stat": "int", "baseChance": 58, "statScale": 0.5, "domain": "tech" },
+        "success": {
+          "text": "小站一夜之间在年级 QQ 群刷屏，挂的小广告居然赚回了你的第一顿肯德基。",
+          "delta": { "int": 7, "wlth": 5, "hp": -2 },
+          "addTags": ["tag_bbs_site"],
+          "logTag": "搭起人生第一个独立小站"
+        },
+        "fail": {
+          "text": "服务器被同学刷崩了三次，但你硬是熬夜修好了配置，留下了小站的火种。",
+          "delta": { "int": 4, "hp": -3 },
+          "addTags": ["tag_bbs_site"]
+        }
+      },
+      {
+        "id": "just_play",
+        "label": "拉上死党局域网联机打通宵",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "快乐是当场兑现的！虽然微机老师拔了网线，但你们笑了一整周。",
+          "delta": { "mind": 7, "hp": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_c05",
+    "title": "怪才同桌的加密 U 盘",
+    "act": 1,
+    "domain": "tech",
+    "weight": 15,
+    "chainId": "chain_mystery_classmate",
+    "chainStep": 1,
+    "text": "总坐在教室最后一排拆收音机、写汇编代码的怪才同学要随父母出国了。临走前他塞给你一个磨损的金属 U 盘：「以后你看得懂时再打开。」",
+    "choices": [
+      {
+        "id": "keep_usb",
+        "label": "郑重收好，顺便请教他留下的谜题",
+        "type": "steady",
+        "hint": "伏笔 · 科技",
+        "success": {
+          "text": "他在你草稿纸上画了个古怪的拓扑图。虽然现在像天书，但你把 U 盘锁进了铁盒。",
+          "delta": { "int": 6, "mind": 3 },
+          "addTags": ["tag_mystery_usb"],
+          "logTag": "收下怪才同桌的加密U盘"
+        }
+      },
+      {
+        "id": "crack_now",
+        "label": "当晚回家就尝试暴力破解看看",
+        "type": "check",
+        "hint": "智识检定",
+        "check": { "stat": "int", "baseChance": 48, "statScale": 0.55, "domain": "tech" },
+        "success": {
+          "text": "你没破开核心区，却顺手学会了加密原理，还发现表层藏着一份超前的算法笔记。",
+          "delta": { "int": 11, "hp": -3 },
+          "addTags": ["tag_mystery_usb"],
+          "logTag": "半夜研究加密U盘开窍"
+        },
+        "fail": {
+          "text": "把家里台式机搞蓝屏了，被老爸拎着拖鞋追了两条街。好在 U 盘完好无损。",
+          "delta": { "int": 3, "mind": -2, "hp": -1 },
+          "addTags": ["tag_mystery_usb"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_c06",
+    "title": "晚自习停电与旧日记本",
+    "act": 1,
+    "domain": "art",
+    "weight": 16,
+    "chainId": "chain_old_diary",
+    "chainStep": 1,
+    "text": "十七岁夏夜教学楼突然停电，全班欢呼着折纸飞机。借着应急灯微弱的绿光，你翻开空白牛皮纸本，盯着卷子上「标准答案」四个字出了神。",
+    "choices": [
+      {
+        "id": "write_manifesto",
+        "label": "用涂改液划掉「懂事」，写下自己的疯狂清单",
+        "type": "steady",
+        "hint": "伏笔 · 觉者",
+        "success": {
+          "text": "你在扉页歪歪扭扭写下：「不想活成 PPT 里的一行字。」那一晚的风像自由的味道。",
+          "delta": { "mind": 8, "int": 2 },
+          "addTags": ["tag_old_diary"],
+          "logTag": "在停电夜写下旧日记本"
+        }
+      },
+      {
+        "id": "draw_graffiti",
+        "label": "在课桌和本子上狂涂一顶三尖皇冠",
+        "type": "check",
+        "hint": "艺术检定",
+        "check": { "stat": "mind", "baseChance": 60, "statScale": 0.45, "domain": "art" },
+        "success": {
+          "text": "停电结束灯光亮起，前排女生回头说你画得像纽约街头艺术家。你把这页纸好好夹进了日记本。",
+          "delta": { "mind": 10, "int": 3 },
+          "addTags": ["tag_old_diary"],
+          "logTag": "在停电夜画出三尖皇冠"
+        },
+        "fail": {
+          "text": "刚画完就被巡堂教导主任逮了个正着，罚写八百字检讨，但本子被你藏进了书包夹层。",
+          "delta": { "mind": 3, "int": 2 },
+          "addTags": ["tag_old_diary"]
+        }
+      },
+      {
+        "id": "memorize_words",
+        "label": "掏出小手电继续背高考高频词",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "别人浪漫你在提分，停电二十分钟你硬生生啃下了四十个单词。",
+          "delta": { "int": 7, "hp": -2, "mind": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_c07",
+    "title": "外公的老上海机械表",
+    "act": 1,
+    "domain": "life",
+    "weight": 15,
+    "chainId": "chain_grandpa_watch",
+    "chainStep": 1,
+    "text": "外公收拾老屋樟木箱，取出一块表蒙子发黄的上海牌机械表递给你：「别嫌老气，发条上紧了，它比手机走得稳。」",
+    "choices": [
+      {
+        "id": "keep_watch",
+        "label": "郑重接过，学会每天给它上发条",
+        "type": "steady",
+        "hint": "伏笔 · 传家",
+        "success": {
+          "text": "你听见表芯里细密笃定的滴答声，仿佛握住了跨越几十年的时间锚点。",
+          "delta": { "mind": 6, "hp": 3 },
+          "addTags": ["tag_grandpa_watch"],
+          "logTag": "继承外公的老机械表"
+        }
+      },
+      {
+        "id": "ask_story",
+        "label": "缠着外公讲完这块表当年的故事",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "外公眯着眼讲了一下午七十年代的厂区旧事，你记下了表背那串神秘编号。",
+          "delta": { "mind": 8, "int": 4 },
+          "addTags": ["tag_grandpa_watch"],
+          "logTag": "记下外公机械表的编号"
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_01",
+    "title": "奥数班与街机厅的周六",
+    "act": 1,
+    "domain": "study",
+    "weight": 10,
+    "text": "周六早上八点，书包里装着厚厚的《举一反三》，巷口游戏厅传出《拳皇 97》的搓招音效，口袋里正好有五块钱早餐钱。",
+    "choices": [
+      {
+        "id": "math_class",
+        "label": "咬牙走进奥数班，死磕鸡兔同笼",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "虽然听得太阳穴突突跳，但下学期摸底考你顺手拿了全班第一。",
+          "delta": { "int": 8, "mind": -2, "hp": -1 }
+        }
+      },
+      {
+        "id": "arcade_king",
+        "label": "花两块钱买币，用八神庵一币通关",
+        "type": "check",
+        "hint": "心态检定",
+        "check": { "stat": "mind", "baseChance": 55, "statScale": 0.45, "domain": "social" },
+        "success": {
+          "text": "围观小学生奉你为巷口战神，你的反应速度和抗压心态同时拉满。",
+          "delta": { "mind": 9, "hp": 2, "wlth": -1 }
+        },
+        "fail": {
+          "text": "刚搓出大招就被路过的大姨认了出来，回家喜提一顿竹笋炒肉。",
+          "delta": { "hp": -3, "mind": -2, "int": 2 }
+        }
+      },
+      {
+        "id": "sell_guides",
+        "label": "手抄出招表，五毛一张卖给同学",
+        "type": "gamble",
+        "hint": "高风险",
+        "check": { "stat": "wlth", "baseChance": 50, "statScale": 0.45, "domain": "hustle" },
+        "success": {
+          "text": "半小时卖光二十份！你发现了人生第一条商业定律：卖铲子比挖矿稳。",
+          "delta": { "wlth": 9, "int": 3, "mind": 3 },
+          "logTag": "小学卖手抄出招表赚第一桶金"
+        },
+        "fail": {
+          "text": "班主任没收了全部库存，还在家长会上点名表扬了你的「商业头脑」。",
+          "delta": { "wlth": -2, "mind": -4, "int": 2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_02",
+    "title": "家长会前的试卷签字",
+    "act": 1,
+    "domain": "study",
+    "weight": 10,
+    "text": "期中数学考了个尴尬的 68 分，红色叉号像一片案发现场。明早就要交家长签字，老爸正哼着小曲在客厅泡茶。",
+    "choices": [
+      {
+        "id": "confess",
+        "label": "坦白从宽，附上一份手写错题复盘",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "老爸愣了两秒，没发火，反而给你切了盘苹果。你学会了用方案代替狡辩。",
+          "delta": { "int": 6, "mind": 4 }
+        }
+      },
+      {
+        "id": "forge_sign",
+        "label": "苦练老爸狂草签名，搏一把蒙混过关",
+        "type": "gamble",
+        "hint": "高风险",
+        "check": { "stat": "int", "baseChance": 48, "statScale": 0.4, "domain": "art" },
+        "success": {
+          "text": "笔锋凌厉到连老爸本人看了都要迟疑三秒。你不仅过关，书法水平还莫名提升了。",
+          "delta": { "mind": 6, "int": 4 }
+        },
+        "fail": {
+          "text": "把老爸的名字写错了一个偏旁。那晚客厅的空气冷得像西伯利亚。",
+          "delta": { "hp": -3, "mind": -5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_03",
+    "title": "小卖部的干脆面集卡热",
+    "act": 1,
+    "domain": "money",
+    "weight": 10,
+    "text": "全校疯抢水浒英雄卡，一张闪卡「林冲」在操场角落已经炒到了二十块。你手里正好攒着三十块零花钱。",
+    "choices": [
+      {
+        "id": "arbitrage",
+        "label": "低价收普卡凑整套，高价卖给土豪同学",
+        "type": "check",
+        "hint": "理财检定",
+        "check": { "stat": "wlth", "baseChance": 56, "statScale": 0.5, "domain": "money" },
+        "success": {
+          "text": "你靠做市商差价净赚翻倍，提前二十年领悟了流动性溢价。",
+          "delta": { "wlth": 10, "int": 3 },
+          "addTags": ["tag_compound_mind"]
+        },
+        "fail": {
+          "text": "刚囤满抽屉，学校宣布禁止带卡入校。你吃了一整个月干脆面渣。",
+          "delta": { "wlth": -4, "hp": -2, "int": 3 }
+        }
+      },
+      {
+        "id": "open_packs",
+        "label": "全买干脆面，当场暴力拆包搏闪卡",
+        "type": "gamble",
+        "hint": "高风险",
+        "check": { "stat": "mind", "baseChance": 42, "statScale": 0.35, "domain": "hustle" },
+        "success": {
+          "text": "最后一包金光闪现！全操场围过来尖叫，你第一次尝到了欧皇的眩晕感。",
+          "delta": { "wlth": 12, "mind": 8 }
+        },
+        "fail": {
+          "text": "开了三十包全是大路货，晚上吃面吃到上火流鼻血。",
+          "delta": { "wlth": -5, "hp": -3, "mind": -3 }
+        }
+      },
+      {
+        "id": "save_money",
+        "label": "不凑热闹，去新华书店看一整天白嫖漫画",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "空调免费、书也免费，你在书店地板上读完了三大套名著和科幻。",
+          "delta": { "int": 6, "mind": 4, "wlth": 2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_04",
+    "title": "体育课一千米体测",
+    "act": 1,
+    "domain": "health",
+    "weight": 10,
+    "text": "烈日当空，体育老师掐着秒表吹哨。全班哀嚎遍野，你的肺像拉风箱一样发出预警。",
+    "choices": [
+      {
+        "id": "pace_run",
+        "label": "匀速调整呼吸，咬牙跑进满分线",
+        "type": "check",
+        "hint": "健康检定",
+        "check": { "stat": "hp", "baseChance": 56, "statScale": 0.5, "domain": "health" },
+        "success": {
+          "text": "最后两百米你竟然冲出了顺风感，自此养成了定期出汗的习惯。",
+          "delta": { "hp": 9, "mind": 4 }
+        },
+        "fail": {
+          "text": "跑完直接蹲在草坪上怀疑人生，但底子到底还是练出来一点。",
+          "delta": { "hp": 3, "mind": -1 }
+        }
+      },
+      {
+        "id": "pretend_stomach",
+        "label": "捂住肚子申请去医务室吹风扇",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "校医一眼看穿你的演技，顺手塞给你两颗维C片让你躺够半节课。",
+          "delta": { "mind": 5, "hp": 1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_05",
+    "title": "初三的文理分科表",
+    "act": 1,
+    "domain": "study",
+    "weight": 11,
+    "text": "手里捏着薄薄一张分科志愿表。爸妈说「学好数理化走遍天下」，班主任夸你作文灵气逼人，你站在走廊吹着晚风。",
+    "choices": [
+      {
+        "id": "pick_stem",
+        "label": "勾理科，拥抱硬核公式与代码世界",
+        "type": "steady",
+        "hint": "稳健 · 智识",
+        "success": {
+          "text": "虽然电磁学让人头秃，但严密的逻辑训练给了你一把拆解世界的扳手。",
+          "delta": { "int": 9, "hp": -2 }
+        }
+      },
+      {
+        "id": "pick_arts",
+        "label": "勾文科，把好奇心留给历史、艺术与人心",
+        "type": "steady",
+        "hint": "稳健 · 心态",
+        "success": {
+          "text": "你读懂了社会结构的纹理，也练就了一手写什么都能让人共情的笔杆子。",
+          "delta": { "mind": 8, "int": 4 }
+        }
+      },
+      {
+        "id": "pick_competition",
+        "label": "冲信息学/物理竞赛，博一个降分通道",
+        "type": "gamble",
+        "hint": "高风险",
+        "check": { "stat": "int", "baseChance": 48, "statScale": 0.5, "domain": "study" },
+        "success": {
+          "text": "省一等奖证书到手！全校贴红榜那天，你觉得自己脚下带风。",
+          "delta": { "int": 14, "mind": 6, "hp": -4 },
+          "logTag": "高中学科竞赛斩获省一"
+        },
+        "fail": {
+          "text": "差两分无缘省奖，回去补文化课补到凌晨两点，但抗压能力大涨。",
+          "delta": { "int": 5, "hp": -4, "mind": -3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_06",
+    "title": "亲戚桌上的灵魂拷问",
+    "act": 1,
+    "domain": "social",
+    "weight": 10,
+    "text": "年夜饭转盘刚转到糖醋排骨，二舅端着白酒开口了：「期末年级第几呀？听说你表姐已经保送名校了。」",
+    "choices": [
+      {
+        "id": "reverse_ask",
+        "label": "微笑反问二舅去年买的基金回本没",
+        "type": "check",
+        "hint": "社交检定",
+        "check": { "stat": "mind", "baseChance": 55, "statScale": 0.45, "domain": "social" },
+        "success": {
+          "text": "餐桌瞬间安静三秒后爆笑，二舅尴尬地给你夹了块大排骨。边界感大胜！",
+          "delta": { "mind": 10, "wlth": 3 }
+        },
+        "fail": {
+          "text": "二舅脸色铁青，老妈在桌下狠狠踩了你一脚，红包直接缩水一半。",
+          "delta": { "mind": 2, "wlth": -3 }
+        }
+      },
+      {
+        "id": "eat_quietly",
+        "label": "嘴里塞满排骨含糊点头，闷声收红包",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "你深谙「只要我不尴尬就能多拿红包」的生存智慧，实打实落袋为安。",
+          "delta": { "wlth": 6, "hp": 3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_07",
+    "title": "夏夜天台与第一份悸动",
+    "act": 1,
+    "domain": "life",
+    "weight": 10,
+    "text": "高二暑假补课结束，你和一直互相借笔记的同桌坐在天台分着一瓶冰镇橘子汽水，晚霞把云烧成巴斯奎特式的朱红色。",
+    "choices": [
+      {
+        "id": "confess_feelings",
+        "label": "趁晚风正好，把藏了半年的话讲出口",
+        "type": "check",
+        "hint": "心态检定",
+        "check": { "stat": "mind", "baseChance": 56, "statScale": 0.4, "domain": "social" },
+        "success": {
+          "text": "对方耳尖通红，轻轻说「其实我也是」。约定一起考去同一个城市，整个夏天都闪闪发光。",
+          "delta": { "mind": 11, "int": 4 },
+          "logTag": "十七岁天台收到双向奔赴"
+        },
+        "fail": {
+          "text": "收到一张温柔的「好人卡」，虽然酸涩了半个月，但你反而学会了坦荡面对遗憾。",
+          "delta": { "mind": 3, "int": 3 }
+        }
+      },
+      {
+        "id": "keep_friendship",
+        "label": "碰一下汽水瓶，约定当一辈子好朋友",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "有些克制反而让情谊走得更远。后来很多年，你们仍是彼此通讯录里的安全感。",
+          "delta": { "mind": 6 },
+          "addTags": ["tag_reliable_network"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_08",
+    "title": "街头二手书摊的奇遇",
+    "act": 1,
+    "domain": "art",
+    "weight": 9,
+    "text": "放学绕路经过拆迁前的老巷子，一个摆满发黄画册、科幻杂志和旧磁带的书摊正准备收摊，十块钱随便挑三本。",
+    "choices": [
+      {
+        "id": "buy_artbooks",
+        "label": "掏出十块钱抱走冷门画册与科普杂志",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "书页间夹着陌生人的批注和一张老票根，审美的种子悄悄在你心里发了芽。",
+          "delta": { "int": 5, "mind": 6, "wlth": -1 }
+        }
+      },
+      {
+        "id": "exclusive_diary",
+        "label": "把书摊里淘到的剪报贴进你的旧日记本",
+        "type": "exclusive",
+        "hint": "词条解锁",
+        "req": { "tags": ["tag_old_diary"] },
+        "success": {
+          "text": "拼贴感瞬间爆发！你的日记本变成了一本地下艺术手工书，审美与心态双双飙升。",
+          "delta": { "mind": 11, "int": 6 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_09",
+    "title": "县城网吧的防骗第一课",
+    "act": 1,
+    "domain": "money",
+    "weight": 9,
+    "text": "玩网游打出一把稀有装备，频道里有个「GM 客服」私聊你说要高价回收，发来一个长得很像官网的钓鱼链接。",
+    "choices": [
+      {
+        "id": "spot_scam",
+        "label": "仔细核对域名拼写，反手举报拉黑",
+        "type": "check",
+        "hint": "智识检定",
+        "check": { "stat": "int", "baseChance": 62, "statScale": 0.45, "domain": "money" },
+        "success": {
+          "text": "你一眼识破了把 `l` 换成 `1` 的假域名，还把装备在正规平台卖了零花钱。",
+          "delta": { "wlth": 6, "int": 4 },
+          "addTags": ["tag_anti_scam"]
+        },
+        "fail": {
+          "text": "还是手滑点进了假页面，装备被洗劫一空。你气得拍桌子，但从此对骗局终身免疫！",
+          "delta": { "wlth": -3, "mind": -2, "int": 3 },
+          "addTags": ["tag_anti_scam"]
+        }
+      },
+      {
+        "id": "ignore_play",
+        "label": "懒得交易，留着装备自己爽刷副本",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "不贪便宜就不会上当，你带着神装在网吧称霸了一个下午。",
+          "delta": { "mind": 6, "hp": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_10",
+    "title": "食堂抢菜与营养觉醒",
+    "act": 1,
+    "domain": "health",
+    "weight": 9,
+    "text": "高中食堂三楼新开了轻食窗口，二楼是油香四溢的炸鸡排，而操场后门还有每天只煮两锅的阿姨牛肉粉。",
+    "choices": [
+      {
+        "id": "eat_balanced",
+        "label": "荤素搭配坚持吃早餐，顺便拉同学打球",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "整个高中你几乎没请过病假，体格底子打得结结实实。",
+          "delta": { "hp": 8, "mind": 3 }
+        }
+      },
+      {
+        "id": "junk_food",
+        "label": "炸鸡配冰可乐，快乐比体检表重要",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "碳水与油脂精准抚平了模拟考的创伤，就是体重秤开始微微抗议。",
+          "delta": { "mind": 8, "hp": -2, "wlth": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_11",
+    "title": "高考志愿填报之夜",
+    "act": 1,
+    "domain": "study",
+    "weight": 14,
+    "text": "分数出来了，不大不小刚好卡在「冲一冲名校冷门专业」还是「稳一稳热门工科/大城市」的十字路口。客厅桌上摊着三本厚厚的报考指南。",
+    "choices": [
+      {
+        "id": "pick_big_city",
+        "label": "死磕一线城市热门专业，提前见世面",
+        "type": "check",
+        "hint": "智识检定",
+        "check": { "stat": "int", "baseChance": 58, "statScale": 0.45, "domain": "study" },
+        "success": {
+          "text": "压线滑档边缘惊险录取！你背着行李箱买好了开往大城市的绿皮车票。",
+          "delta": { "int": 8, "wlth": 4, "mind": 4 },
+          "logTag": "压线考入一线城市热门专业"
+        },
+        "fail": {
+          "text": "被调剂到了一个名字像天书的专业，但大城市的实习机会依然向你敞开。",
+          "delta": { "int": 4, "mind": 2, "wlth": 2 }
+        }
+      },
+      {
+        "id": "pick_steady_school",
+        "label": "稳妥选省内王牌专业，顺便拿新生奖学金",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "高分录取直接拿了三千元新生奖学金，爸妈乐得在老家办了三桌升学宴。",
+          "delta": { "wlth": 7, "mind": 5, "hp": 2 },
+          "logTag": "稳妥拿下王牌专业与奖学金"
+        }
+      },
+      {
+        "id": "exclusive_high_int",
+        "label": "凭硬核分数直接冲击顶尖名校实验班",
+        "type": "exclusive",
+        "hint": "属性解锁 INT≥65",
+        "req": { "minStats": { "int": 65 } },
+        "success": {
+          "text": "录取通知书烫金的校徽在阳光下闪耀。你的起步视野一下跃升了一个维度！",
+          "delta": { "int": 12, "wlth": 6, "mind": 6 },
+          "logTag": "高分考入顶尖名校实验班"
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_12",
+    "title": "家庭客厅的深夜谈话",
+    "act": 1,
+    "domain": "life",
+    "weight": 9,
+    "text": "临出发上大学前一晚，很少煽情的父母偷偷往你银行卡里转了一笔攒了很久的钱，说「不够就讲，别委屈自己」。",
+    "choices": [
+      {
+        "id": "accept_warmth",
+        "label": "给爸妈做一顿晚饭，把这份底气记在心里",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "番茄炒蛋有点咸，但爸妈吃得干干净净。你带着满满的爱推开了成年世界的大门。",
+          "delta": { "wlth": 6, "mind": 7, "hp": 2 },
+          "addTags": ["tag_family_anchor"]
+        }
+      },
+      {
+        "id": "promise_independent",
+        "label": "只收学费，发誓大一起就自己挣生活费",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "少年意气风发，这份独立让你比同龄人更早摸清了社会运转的规则。",
+          "delta": { "int": 5, "mind": 5, "wlth": 2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_13",
+    "title": "班级元旦晚会救场",
+    "act": 1,
+    "domain": "social",
+    "weight": 9,
+    "text": "距离登台还有十分钟，原定演小品的同学吃坏肚子进医务室了，班长急得满头大汗，把麦克风塞进了你手里。",
+    "choices": [
+      {
+        "id": "improv_comedy",
+        "label": "硬着头皮上台讲了五分钟校园脱口秀",
+        "type": "check",
+        "hint": "社交检定",
+        "check": { "stat": "mind", "baseChance": 56, "statScale": 0.45, "domain": "social" },
+        "success": {
+          "text": "模仿班主任口头禅那段直接炸场！台下掌声雷动，你发现自己完全不怵大场面。",
+          "delta": { "mind": 9, "int": 3 },
+          "addTags": ["tag_reliable_network"]
+        },
+        "fail": {
+          "text": "中间冷场了十秒，你尴尬地鞠了一躬。但社死过一次后，往后脸皮厚如城墙。",
+          "delta": { "mind": 4 }
+        }
+      },
+      {
+        "id": "backstage_ops",
+        "label": "迅速调整节目单并客串灯光音响师",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "晚会丝滑落幕，老师夸你沉得住气，有大将之风。",
+          "delta": { "int": 5, "mind": 4 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_14",
+    "title": "暑假工的第一个千块钱",
+    "act": 1,
+    "domain": "hustle",
+    "weight": 10,
+    "text": "高中毕业那个漫长暑假，奶茶店招兼职每小时十五块，旁边教培机构也在招助教。你决定提前体验一把打工人的滋味。",
+    "choices": [
+      {
+        "id": "milk_tea_shift",
+        "label": "去奶茶店摇珍珠，体验真实服务业",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "站了一整个月脚底发酸，但拿到人生第一笔纯靠劳动换来的工资时，腰杆格外直。",
+          "delta": { "wlth": 7, "hp": -1, "mind": 4 }
+        }
+      },
+      {
+        "id": "tutor_gig",
+        "label": "应聘初中数学一对一，赚更高时薪",
+        "type": "check",
+        "hint": "智识检定",
+        "check": { "stat": "int", "baseChance": 58, "statScale": 0.45, "domain": "study" },
+        "success": {
+          "text": "学生成绩涨了二十分，家长直接给你包了个大红包，还介绍了两个新客户！",
+          "delta": { "wlth": 11, "int": 4, "mind": 3 }
+        },
+        "fail": {
+          "text": "熊孩子太难管，讲题讲到声音沙哑，赚了份辛苦钱顺便治好了当老师的冲动。",
+          "delta": { "wlth": 5, "mind": -2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_15",
+    "title": "老城拆迁前的全家福",
+    "act": 1,
+    "domain": "life",
+    "weight": 8,
+    "text": "住了十五年的老筒子楼画上了巨大的红圈「拆」字。巷口照相馆老爷爷说关门前给大家免费拍最后一张合影。",
+    "choices": [
+      {
+        "id": "take_photo",
+        "label": "喊齐左邻右舍拍大合照，记下每个人的笑脸",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "快门咔嚓一声，旧时光被封存进相纸。你心里多了份踏实的归属感。",
+          "delta": { "mind": 7, "hp": 3 }
+        }
+      },
+      {
+        "id": "ask_compensation",
+        "label": "认真旁听大人讨论拆迁安置与地段规划",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "你懵懵懂懂听懂了什么叫「城市化红利」，顺手记住了地段与现金流的关系。",
+          "delta": { "wlth": 6, "int": 5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_16",
+    "title": "物理老师的神奇演示",
+    "act": 1,
+    "domain": "study",
+    "weight": 8,
+    "text": "物理课上老师用一截铜线和磁铁讲起麦克斯韦方程组，窗外正好下起雷阵雨，闪电劈亮了黑板上的粉笔字。",
+    "choices": [
+      {
+        "id": "dive_science",
+        "label": "放学去图书馆借来科普名著，彻底入迷",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "世界在你眼里第一次显露出底层秩序的优雅，你的求知欲被彻底点燃。",
+          "delta": { "int": 9, "mind": 3 }
+        }
+      },
+      {
+        "id": "nap_thunder",
+        "label": "听着雨声趴桌补觉，养精蓄锐",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "睡得香甜无比，醒来时发现窗外挂出一道双彩虹。",
+          "delta": { "hp": 6, "mind": 4 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_17",
+    "title": "第一次坐绿皮火车出远门",
+    "act": 1,
+    "domain": "life",
+    "weight": 8,
+    "text": "硬座车厢里飘着泡面和橘子皮的香气。对面坐着走南闯北的小商品批发商和背着画板的艺考生，大家天南海北聊了一宿。",
+    "choices": [
+      {
+        "id": "chat_all_night",
+        "label": "捧着热水听他们讲江湖见闻与生意经",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "一夜车程胜读半学期书。你第一次意识到，课本之外的世界宽广得吓人。",
+          "delta": { "mind": 6, "int": 4, "wlth": 2 }
+        }
+      },
+      {
+        "id": "help_luggage",
+        "label": "帮邻座大叔扛行李，换来一路水果投喂",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "大叔硬塞给你一大袋甜梨和联系方式，说去他城市随时找他吃饭。",
+          "delta": { "hp": 5, "mind": 5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_18",
+    "title": "校园广播站招新",
+    "act": 1,
+    "domain": "art",
+    "weight": 8,
+    "text": "中学广播站招播音员和选曲编辑，每天下午放学有二十分钟可以决定全校听什么歌。",
+    "choices": [
+      {
+        "id": "join_radio",
+        "label": "报名选曲编辑，偷偷放自己爱的独立摇滚",
+        "type": "check",
+        "hint": "艺术检定",
+        "check": { "stat": "mind", "baseChance": 60, "statScale": 0.4, "domain": "art" },
+        "success": {
+          "text": "你在全校收获了一票同好，每天五点半成了校园里最被期待的时刻。",
+          "delta": { "mind": 9, "int": 2 }
+        },
+        "fail": {
+          "text": "摇滚前奏太猛被政教处叫停，但你成了全年级传说中的「摇滚DJ」。",
+          "delta": { "mind": 5 }
+        }
+      },
+      {
+        "id": "focus_books",
+        "label": "谢绝社团，专注刷完五三真题",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "心无旁骛换来实打实的分数上涨。",
+          "delta": { "int": 7, "hp": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_19",
+    "title": "老爸的旧自行车",
+    "act": 1,
+    "domain": "health",
+    "weight": 8,
+    "text": "家里的老式二八大杠链条生锈了。修车铺说换新的要两百，但隔壁修车大爷说自己买瓶机油和扳手也能搞定。",
+    "choices": [
+      {
+        "id": "diy_fix",
+        "label": "满手黑油自己拆装除锈，顺便骑车上学",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "链条重新咔哒顺滑转动那一刻，你体会到了亲手解决物理世界问题的快感。",
+          "delta": { "hp": 6, "int": 4, "wlth": 3 }
+        }
+      },
+      {
+        "id": "bus_pass",
+        "label": "办张公交卡，路上背单词听播客",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "通勤时间变成了你的流动自习室。",
+          "delta": { "int": 6, "mind": 3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a1_20",
+    "title": "少年时的第一个「不」",
+    "act": 1,
+    "domain": "social",
+    "weight": 8,
+    "text": "班里起哄嘲笑一个口吃的转学生，连平时和你玩得不错的几个人也跟着起哄，眼神示意你加入。",
+    "choices": [
+      {
+        "id": "stand_up",
+        "label": "走过去帮转学生捡起课本，冷冷盯住起哄的人",
+        "type": "steady",
+        "hint": "稳健 · 骨气",
+        "success": {
+          "text": "教室瞬间安静。后来很多年你才明白，那一刻你给自己立住了人生的底线。",
+          "delta": { "mind": 9, "hp": 2 },
+          "addTags": ["tag_reliable_network"]
+        }
+      },
+      {
+        "id": "defuse_joke",
+        "label": "用一句自嘲冷笑话把尴尬气氛岔开",
+        "type": "check",
+        "hint": "社交检定",
+        "check": { "stat": "mind", "baseChance": 58, "statScale": 0.45, "domain": "social" },
+        "success": {
+          "text": "大家笑成一团，转学生悄悄松了口气，给你塞了颗水果糖。",
+          "delta": { "mind": 8, "int": 3 }
+        },
+        "fail": {
+          "text": "笑话有点冷，但好歹打断了起哄，你和转学生成了午饭搭子。",
+          "delta": { "mind": 5 }
+        }
+      }
+    ]
+  }
+]

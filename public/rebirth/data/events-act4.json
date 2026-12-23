@@ -1,0 +1,705 @@
+[
+  {
+    "id": "evt_a4_c01",
+    "title": "过命合伙人的终极分红",
+    "act": 4,
+    "domain": "money",
+    "weight": 20,
+    "chainId": "chain_roommate_loan",
+    "chainStep": 3,
+    "req": { "tags": ["tag_roommate_partner"] },
+    "text": "五十出头这年，你和当年借你压岁钱的老同桌一起耕耘的供应链企业被行业巨头溢价并购。签字室里，他把那张发黄的作业本借条装裱进了画框递给你。",
+    "choices": [
+      {
+        "id": "cash_out_legend",
+        "label": "落袋为安分走大额现金，哥俩去吃当年校门口的炒粉",
+        "type": "steady",
+        "hint": "回收 · 巨额回报",
+        "success": {
+          "text": "两碗十块钱的炒粉吃得热泪盈眶。那张少年时写下的借条，最终兑现成了一生的情义与自由。",
+          "delta": { "wlth": 28, "mind": 14, "hp": 3 },
+          "logTag": "少年借条终局套现，情义与财富双丰收"
+        }
+      },
+      {
+        "id": "seed_fund",
+        "label": "拿一半现金设个「少年创业微基金」，专投不看履历的怪才",
+        "type": "steady",
+        "hint": "回收 · 传承",
+        "success": {
+          "text": "十年后你资助的三个寒门少年都闯出了名堂，每次聚会他们都叫你一声「摆渡人」。",
+          "delta": { "wlth": 18, "mind": 18, "int": 6 },
+          "logTag": "设立少年创业微基金反哺下一代"
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_c03",
+    "title": "睡后现金流的自由算术",
+    "act": 4,
+    "domain": "tech",
+    "weight": 20,
+    "chainId": "chain_bbs_sidehustle",
+    "chainStep": 3,
+    "req": { "tags": ["tag_saas_engine"] },
+    "text": "你那套从小站长出来的小而美 SaaS 已经默默跑了十五年，零融资、零裁员，订阅费每个月准时打进账，远超全家体面开销。",
+    "choices": [
+      {
+        "id": "declare_fire",
+        "label": "干脆利落宣布提前半退休，每天只花两小时维护产品",
+        "type": "steady",
+        "hint": "回收 · FIRE",
+        "success": {
+          "text": "清晨喝完手冲咖啡、顺手回两封老用户邮件，下午就去海边发呆。你把人生写成了最优雅的代码。",
+          "delta": { "wlth": 16, "mind": 15, "hp": 10 },
+          "logTag": "凭小而美SaaS提前实现FIRE自由"
+        }
+      },
+      {
+        "id": "expand_global",
+        "label": "乘势推出多语言国际版，收割全球小微团队订阅",
+        "type": "check",
+        "hint": "科技检定 · 回收",
+        "check": { "stat": "int", "baseChance": 64, "statScale": 0.45, "domain": "tech" },
+        "success": {
+          "text": "美元、欧元、日元叮咚入账！一个小而美工具活成了全球独立开发者的教科书神话。",
+          "delta": { "wlth": 28, "int": 8, "mind": 10 }
+        },
+        "fail": {
+          "text": "海外客服和税务折腾了一通，还是收回来服务老用户最舒心，照样稳赚。",
+          "delta": { "wlth": 14, "mind": 6 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_c04",
+    "title": "五十三岁的半程马拉松终点线",
+    "act": 4,
+    "domain": "health",
+    "weight": 20,
+    "chainId": "chain_checkup_warning",
+    "chainStep": 3,
+    "req": { "tags": ["tag_marathon_body"] },
+    "text": "距离当年那份满屏箭头的体检报告已经过去二十多年。今天你站在滨海半程马拉松的起跑线上，身边全是二十出头的年轻人。",
+    "choices": [
+      {
+        "id": "finish_pb",
+        "label": "稳住配速冲过终点，刷新个人最好成绩",
+        "type": "steady",
+        "hint": "回收 · 逆龄",
+        "success": {
+          "text": "挂上完赛奖牌那一刻，你给二十六岁熬夜的自己比了个耶：老哥，我把身体替你救回来了！",
+          "delta": { "hp": 18, "mind": 12 },
+          "logTag": "53岁刷新半马成绩，彻底逆龄"
+        }
+      },
+      {
+        "id": "lead_club",
+        "label": "顺手在社区组建中老年慢跑团，拉着老伙计们一起动起来",
+        "type": "steady",
+        "hint": "回收 · 社交",
+        "success": {
+          "text": "一帮五十多岁的人清晨五点半在江边浩浩荡荡跑步喝豆浆，成了全城最硬核的风景线。",
+          "delta": { "hp": 14, "mind": 14 },
+          "addTags": ["tag_reliable_network"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_c07",
+    "title": "收藏家对老机械表的高价竞拍",
+    "act": 4,
+    "domain": "life",
+    "weight": 19,
+    "chainId": "chain_grandpa_watch",
+    "chainStep": 3,
+    "req": { "tags": ["tag_grandpa_watch"] },
+    "text": "一位专门研究中国工业史的海外华侨藏家辗转联系到你，愿出六位数高价收购外公留下的那块试制版老上海机械表。",
+    "choices": [
+      {
+        "id": "keep_heirloom",
+        "label": "婉拒高价，把外公的故事和老表郑重传给下一代",
+        "type": "steady",
+        "hint": "回收 · 传家",
+        "success": {
+          "text": "有些东西的价格不在拍卖行里。发条重新上紧，三代人的时间在同一枚齿轮里咬合。",
+          "delta": { "mind": 16, "hp": 5 },
+          "logTag": "拒绝高价，守护外公机械表传承"
+        }
+      },
+      {
+        "id": "sell_for_charity",
+        "label": "高价成交，把大半款项捐建老家社区图书角并刻上外公名字",
+        "type": "steady",
+        "hint": "回收 · 善举",
+        "success": {
+          "text": "藏家感动得额外加了价。外公的名字如今印在孩子们借阅的每一本书扉页上。",
+          "delta": { "wlth": 18, "mind": 14 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_c08",
+    "title": "深夜面馆二十周年老友夜",
+    "act": 4,
+    "domain": "social",
+    "weight": 19,
+    "chainId": "chain_midnight_noodle",
+    "chainStep": 3,
+    "req": { "tags": ["tag_midnight_noodle"] },
+    "text": "那家亮着黄灯的小面馆居然开到了第二十年，从城中村搬进老街，依然保留着「深夜一碗热面」的规矩。周年庆当晚，满屋子都是不同年代被它接住过的食客。",
+    "choices": [
+      {
+        "id": "buy_rounds",
+        "label": "今天全场免单记你账上，和大家一起嗦面聊人生",
+        "type": "steady",
+        "hint": "回收 · 烟火",
+        "success": {
+          "text": "热气熏模糊了眼镜，整条街的晚风里都是肉臊与笑声。你觉得此生在人间扎下了很深的根。",
+          "delta": { "wlth": -4, "mind": 16, "hp": 8 },
+          "addTags": ["tag_family_anchor"],
+          "logTag": "深夜面馆二十年包场请老友吃面"
+        }
+      },
+      {
+        "id": "brand_chain",
+        "label": "帮老板娘的女儿把面馆做成标准化社区食堂连锁",
+        "type": "check",
+        "hint": "商业检定 · 回收",
+        "check": { "stat": "wlth", "baseChance": 62, "statScale": 0.4, "domain": "money" },
+        "success": {
+          "text": "开了六家温馨社区分店，平价干净不预制，既赚了口碑又赚了源源不断的现金流！",
+          "delta": { "wlth": 20, "mind": 11, "hp": 4 }
+        },
+        "fail": {
+          "text": "扩张两家后发现品控太费神，果断缩回一家老店，味道和人情照旧满分。",
+          "delta": { "wlth": 6, "mind": 10, "hp": 4 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_c09",
+    "title": "接过冷板凳实验室的钥匙",
+    "act": 4,
+    "domain": "study",
+    "weight": 20,
+    "chainId": "chain_mentor_paper",
+    "chainStep": 3,
+    "req": { "tags": ["tag_cold_bench"] },
+    "text": "当年带你入行的白发老教授正式荣休，他把满柜手写推导笔记本和实验室钥匙交到你手里，笑着说：「下面轮到你给年轻人撑一把不急着发水文的伞了。」",
+    "choices": [
+      {
+        "id": "mentor_next_gen",
+        "label": "接过接力棒，设立十年不考核短平快的基础研究小组",
+        "type": "steady",
+        "hint": "回收 · 学术",
+        "success": {
+          "text": "你的门下走出了一批真正敢啃硬骨头的学者，学术界提起你的名字都会肃然起敬。",
+          "delta": { "int": 18, "mind": 14, "wlth": 8 },
+          "logTag": "接棒冷板凳学派，桃李满天下"
+        }
+      },
+      {
+        "id": "open_lectures",
+        "label": "把全部硬核课程录成免费公开课放上网，惠及寒门学子",
+        "type": "steady",
+        "hint": "回收 · 开源教育",
+        "success": {
+          "text": "全网播放破千万！无数偏远地区学生留言说「原来顶尖知识离我们这么近」。",
+          "delta": { "int": 15, "mind": 16, "wlth": 6 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_c12",
+    "title": "石榴树小院的远程基地与果园",
+    "act": 4,
+    "domain": "life",
+    "weight": 20,
+    "chainId": "chain_village_land",
+    "chainStep": 2,
+    "req": { "tags": ["tag_village_yard"] },
+    "text": "五十多岁看透了大城市的喧嚣，你拉上千兆光纤回到当年翻新保住的老家小院。院里的石榴树已经枝繁叶茂，隔壁荒废果园也正便宜转租。",
+    "choices": [
+      {
+        "id": "courtyard_sanctuary",
+        "label": "把小院改成「远程书房+周末茶室」，彻底过上田园极客生活",
+        "type": "steady",
+        "hint": "回收 · 归园",
+        "success": {
+          "text": "上午给大城市客户开远程顾问会，下午摘石榴浇菜，睡眠和血压指标好得让医生惊叹！",
+          "delta": { "hp": 14, "mind": 16, "wlth": 10 },
+          "logTag": "定居石榴树小院开启田园远程生活"
+        }
+      },
+      {
+        "id": "eco_orchard",
+        "label": "包下隔壁果园做精品生态果品直发老友圈，顺便带动乡邻就业",
+        "type": "check",
+        "hint": "商业检定 · 回收",
+        "check": { "stat": "mind", "baseChance": 62, "statScale": 0.4, "domain": "social" },
+        "success": {
+          "text": "每到秋天石榴和柑橘还没熟就被老朋友们预订一空，既挣了养老钱又活成了全村红人！",
+          "delta": { "wlth": 18, "hp": 10, "mind": 12 }
+        },
+        "fail": {
+          "text": "遇上一场倒春寒减产了大半，不过院子本身照样给你提供了无价的松弛感。",
+          "delta": { "wlth": 2, "hp": 9, "mind": 10 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_c13",
+    "title": "开源基金会的终身顾问席",
+    "act": 4,
+    "domain": "tech",
+    "weight": 20,
+    "chainId": "chain_open_source",
+    "chainStep": 3,
+    "req": { "tags": ["tag_open_source"] },
+    "text": "你年轻时随手修的一个开源内存泄漏，如今演变出的生态已支撑起全球数百万台服务器。国际开源基金会向你发出终身荣誉技术委员邀请。",
+    "choices": [
+      {
+        "id": "accept_fellow",
+        "label": "接受荣誉席位，继续低调写代码、评审真正优雅的提案",
+        "type": "steady",
+        "hint": "回收 · 宗师",
+        "success": {
+          "text": "不争虚名只看代码质量，全世界的年轻工程师都在 Commit 记录里仰望你的 ID。",
+          "delta": { "int": 16, "wlth": 18, "mind": 12 },
+          "logTag": "获聘国际开源基金会终身技术委员"
+        }
+      },
+      {
+        "id": "mentor_china_oss",
+        "label": "在国内高校发起开源夏令营，培养下一代独立开发者",
+        "type": "steady",
+        "hint": "回收 · 传承",
+        "success": {
+          "text": "一届又一届少年因为你的课爱上了开放协作的精神，你觉得这比升官发财爽多了。",
+          "delta": { "int": 14, "mind": 16, "wlth": 10 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_01",
+    "title": "五十岁的「去杠杆」与安全垫",
+    "act": 4,
+    "domain": "money",
+    "weight": 12,
+    "text": "步入知天命之年，赚钱的冲动渐渐让位于「绝不能晚节不保」。你摊开家庭全部资产表，决定重新配置下半生的压舱石。",
+    "choices": [
+      {
+        "id": "barbell_strategy",
+        "label": "80% 稳健高息资产+国债，20% 留给长期股权与好玩的尝试",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "进退有据的杠铃配置让你彻底免疫了市场暴跌，每年分红稳稳托住品质生活。",
+          "delta": { "wlth": 14, "mind": 8, "hp": 3 },
+          "addTags": ["tag_compound_mind"]
+        }
+      },
+      {
+        "id": "angel_invest",
+        "label": "拿出闲钱给两个有灵气的年轻人当早期天使投资人",
+        "type": "gamble",
+        "hint": "高风险",
+        "check": { "stat": "int", "baseChance": 48, "statScale": 0.45, "domain": "money" },
+        "success": {
+          "text": "其中一个硬科技项目居然跑成了细分冠军！回报直接翻了十倍！",
+          "delta": { "wlth": 30, "mind": 10, "int": 4 },
+          "logTag": "50岁做天使投资投中细分冠军"
+        },
+        "fail": {
+          "text": "两个项目先后折戟，好在用的是纯闲钱不伤筋骨，就当买了一张观察年轻世界的门票。",
+          "delta": { "wlth": -10, "mind": 2, "int": 4 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_02",
+    "title": "职场退居二线的体面转身",
+    "act": 4,
+    "domain": "career",
+    "weight": 12,
+    "text": "公司里 00 后甚至 05 后已经开始当总监了，他们口中的新黑话你偶尔要查一下才懂。组织找你谈话，问你愿不愿意转任资深顾问或提前内退。",
+    "choices": [
+      {
+        "id": "graceful_advisor",
+        "label": "爽快交出管理实权，每周只上两天班做高薪战略顾问",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "不抢年轻人风头，只在关键坑位拉一把。老板敬重你，年轻人也真心爱找你聊！",
+          "delta": { "wlth": 12, "hp": 8, "mind": 10 },
+          "addTags": ["tag_social_face"]
+        }
+      },
+      {
+        "id": "exclusive_iron_bowl",
+        "label": "稳坐 #上岸编制 资深专家席，带徒弟、喝好茶、准点退休",
+        "type": "exclusive",
+        "hint": "词条解锁",
+        "req": { "tags": ["tag_iron_bowl"] },
+        "success": {
+          "text": "单位把你当定海神针供着，退休待遇顶格，你气定神闲地泡起一壶老白茶。",
+          "delta": { "wlth": 12, "hp": 10, "mind": 10 }
+        }
+      },
+      {
+        "id": "relearn_new",
+        "label": "不服老！跑去和 00 后一起上新工具实战班，反向破圈",
+        "type": "check",
+        "hint": "智识检定",
+        "check": { "stat": "int", "baseChance": 58, "statScale": 0.45, "domain": "tech" },
+        "success": {
+          "text": "老江湖的判断力配上新世代工具，你一举成了圈里最酷的「银发极客」！",
+          "delta": { "int": 11, "wlth": 12, "mind": 9 }
+        },
+        "fail": {
+          "text": "学得慢了点差点被快捷键绕晕，但那股不服输的少年气赢得了全场掌声。",
+          "delta": { "int": 5, "mind": 6 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_03",
+    "title": "老友的告别与生命账本",
+    "act": 4,
+    "domain": "life",
+    "weight": 10,
+    "text": "手机里收到一条令人沉默的消息：一位当年一起加班喝酒的老朋友因突发心梗走了，才五十四岁。灵堂外下着细雨。",
+    "choices": [
+      {
+        "id": "health_vow",
+        "label": "立刻做一次全面深度体检，把「活着看风景」排到第一位",
+        "type": "steady",
+        "hint": "稳健 · 醒悟",
+        "success": {
+          "text": "查出一个早期小息肉顺手切掉了。你突然彻底放下了所有没必要的胜负欲。",
+          "delta": { "hp": 12, "mind": 8, "wlth": -3 }
+        }
+      },
+      {
+        "id": "cherish_living",
+        "label": "给通讯录里所有还在联系的挚友发去邀约，趁走得动聚一聚",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "那一晚大家没聊股票和头衔，只聊青春和身体。你感觉心底既酸楚又温暖。",
+          "delta": { "mind": 11, "hp": 4 },
+          "addTags": ["tag_reliable_network"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_04",
+    "title": "五十五岁的环球/国内慢旅行",
+    "act": 4,
+    "domain": "life",
+    "weight": 10,
+    "text": "手里有闲钱、腿脚还利索，你盯着世界地图和中国铁路图，想起二十岁穷游时许下的宏愿。",
+    "choices": [
+      {
+        "id": "slow_train_trip",
+        "label": "不跟打卡团，坐绿皮车和邮轮花两个月慢慢逛完河山",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "在西北戈壁看银河、在江南早市喝豆浆，你把半辈子的疲惫都吹散在了风里。",
+          "delta": { "hp": 9, "mind": 14, "wlth": -6 },
+          "logTag": "55岁花两个月慢游山河圆梦"
+        }
+      },
+      {
+        "id": "travel_essay",
+        "label": "一路拍照写深度游记，顺手结集出了一本小众旅行书",
+        "type": "check",
+        "hint": "艺术检定",
+        "check": { "stat": "mind", "baseChance": 60, "statScale": 0.45, "domain": "art" },
+        "success": {
+          "text": "游记居然火了！版税把旅费全报销了还有盈余，出版社催着你继续写第二本。",
+          "delta": { "wlth": 10, "mind": 14, "hp": 6 }
+        },
+        "fail": {
+          "text": "没大卖，但印出来的几百本精装书成了亲友们最珍爱的纪念品。",
+          "delta": { "mind": 11, "hp": 5, "wlth": -3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_05",
+    "title": "中老年保健品局的精准围猎",
+    "act": 4,
+    "domain": "money",
+    "weight": 10,
+    "text": "小区门口新开一家「免费测血压送鸡蛋」的养生馆，嘴甜的销售小哥每天喊你哥/姐，今天神秘兮兮推销起两万八一台的「量子磁疗床垫」。",
+    "choices": [
+      {
+        "id": "free_eggs_leave",
+        "label": "白嫖完两斤鸡蛋微笑撤退，顺手科普给小区大爷大妈",
+        "type": "check",
+        "hint": "智识检定",
+        "check": { "stat": "int", "baseChance": 65, "statScale": 0.45, "domain": "money" },
+        "success": {
+          "text": "你三句话把「量子床垫」问得哑口无言，成了整个小区最受尊敬的反诈顾问！",
+          "delta": { "wlth": 4, "mind": 9, "int": 3 },
+          "addTags": ["tag_anti_scam"]
+        },
+        "fail": {
+          "text": "没买床垫，但实在抹不开面子花了八百块买了两盒益生菌当交际费。",
+          "delta": { "wlth": -4, "mind": 2 }
+        }
+      },
+      {
+        "id": "exclusive_anti_scam_a4",
+        "label": "启动 #反诈雷达，直接联系市场监管端掉黑窝点",
+        "type": "exclusive",
+        "hint": "词条解锁",
+        "req": { "tags": ["tag_anti_scam"] },
+        "success": {
+          "text": "替小区几十位老人守住了上百万养老钱！居委会给你送了面大红锦旗。",
+          "delta": { "mind": 14, "wlth": 4, "hp": 4 },
+          "addTags": ["tag_social_face"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_06",
+    "title": "写给年轻人的行业回忆录",
+    "act": 4,
+    "domain": "study",
+    "weight": 9,
+    "text": "一家播客和母校校友会同时邀请你去做一场两小时深度访谈，聊聊普通人怎么在时代大周期里活出自己的节奏。",
+    "choices": [
+      {
+        "id": "honest_podcast",
+        "label": "不讲成功学鸡汤，坦诚聊自己踩过的坑和撞过的大运",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "评论区刷满了「听哭了，这才是活人说的话」。你的真诚治愈了无数迷茫的年轻人。",
+          "delta": { "mind": 12, "int": 6, "wlth": 5 }
+        }
+      },
+      {
+        "id": "paid_consulting",
+        "label": "借着口碑顺势开通限量高价一对一咨询，只接聊得来的客户",
+        "type": "check",
+        "hint": "商业检定",
+        "check": { "stat": "int", "baseChance": 62, "statScale": 0.45, "domain": "social" },
+        "success": {
+          "text": "一个月只聊四场喝茶局，轻松赚足一整月的惬意零花钱。",
+          "delta": { "wlth": 14, "mind": 7, "int": 4 }
+        },
+        "fail": {
+          "text": "遇到个只想听暴富密码的奇葩客户，聊完果断退款，还是图个耳根清净。",
+          "delta": { "mind": 3, "wlth": 2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_07",
+    "title": "五十八岁的烹饪与烟火修行",
+    "act": 4,
+    "domain": "health",
+    "weight": 9,
+    "text": "不再赶早高峰之后，你第一次发现早上七点的菜市场比任何奢侈品店都鲜活：带露水的空心菜、刚出锅的豆腐脑、活蹦乱跳的河虾。",
+    "choices": [
+      {
+        "id": "master_chef",
+        "label": "认真钻研家常好菜，把一日三餐做成健康艺术",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "少油少盐照样香掉眉毛！肠胃和睡眠指标全面飘绿，全家天天抢着回家吃饭。",
+          "delta": { "hp": 11, "mind": 9 },
+          "addTags": ["tag_iron_stomach"]
+        }
+      },
+      {
+        "id": "weekend_feast",
+        "label": "每月在家里办一次老友私房菜局，靠手艺维系半城情义",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "你家的红烧肉和清蒸鱼成了老友圈公认的「米其林非官方三星」。",
+          "delta": { "hp": 7, "mind": 12, "wlth": -1 },
+          "addTags": ["tag_family_anchor"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_08",
+    "title": "重拾少年时的跨界怪癖",
+    "act": 4,
+    "domain": "art",
+    "weight": 9,
+    "text": "临近六十岁，你突然手痒想学一件和以前饭碗八竿子打不着的新技能：木工、版画、爵士鼓，或者用最新 AI 做一款怪诞独立小游戏。",
+    "choices": [
+      {
+        "id": "learn_craft",
+        "label": "报名社区木工/版画工坊，像小学生一样从零折腾",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "满身木屑和油墨却开心得像十岁小孩！大脑神经突触重新活跃了起来。",
+          "delta": { "mind": 12, "int": 6, "hp": 4, "wlth": -2 }
+        }
+      },
+      {
+        "id": "indie_game_dev",
+        "label": "用 AI 辅助把自己的半生见闻做成一款独立文字肉鸽网页",
+        "type": "check",
+        "hint": "科技检定",
+        "check": { "stat": "int", "baseChance": 60, "statScale": 0.45, "domain": "art" },
+        "success": {
+          "text": "放到网上居然成了小众爆款！年轻人根本猜不到作者是个快六十岁的老顽童。",
+          "delta": { "mind": 14, "int": 8, "wlth": 8 },
+          "addTags": ["tag_wild_curator"],
+          "logTag": "近六十岁做出爆款独立文字游戏"
+        },
+        "fail": {
+          "text": "调 CSS 调到老花眼抗议，好歹跑通了第一版，发朋友圈收获两百个赞。",
+          "delta": { "mind": 8, "int": 5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_09",
+    "title": "家族资产的平稳代际沟通",
+    "act": 4,
+    "domain": "money",
+    "weight": 9,
+    "text": "六十出头，看着年轻一辈在新时代的浪潮里起起伏伏，你琢磨着该给他们兜底到什么程度、又该给自己留足多少体面养老钱。",
+    "choices": [
+      {
+        "id": "clear_boundary",
+        "label": "留足自己终老的医疗与旅行金，其余资助只给一次性启动礼",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "边界清晰反倒家庭最和睦：你不委屈自己，年轻人也长出了独立飞翔的翅膀。",
+          "delta": { "wlth": 10, "mind": 9, "hp": 4 }
+        }
+      },
+      {
+        "id": "family_trust",
+        "label": "请专业律师把稳健资产做好信托/遗嘱安排，彻底杜绝纠纷",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "把身前身后事都理得明明白白，心里一块大石彻底落地。",
+          "delta": { "wlth": 8, "mind": 10, "int": 4 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_10",
+    "title": "六十岁的牙医与颈椎保卫战",
+    "act": 4,
+    "domain": "health",
+    "weight": 9,
+    "text": "年轻时啃硬骨头和低头看手机的账单，到了六十岁准时寄到了口腔科和康复科。",
+    "choices": [
+      {
+        "id": "full_rehab",
+        "label": "绝不省医药费！找靠谱三甲彻底做好牙齿维护与康复理疗",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "花了一笔钱，换来往后二十年还能啃排骨、睡安稳觉的硬核生活质量。",
+          "delta": { "hp": 13, "mind": 5, "wlth": -5 }
+        }
+      },
+      {
+        "id": "daily_stretch",
+        "label": "坚持每天游泳加八段锦，把康复练成日常习惯",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "游了一整个春夏，肩颈彻底松开，整个人精气神足得像刚退休的体育老师。",
+          "delta": { "hp": 11, "mind": 7 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_11",
+    "title": "老城旧居的最后一次回访",
+    "act": 4,
+    "domain": "life",
+    "weight": 8,
+    "text": "六十出头的一个秋日，你独自走回少年时代读书的街区。老校门翻新了，但巷口卖烤红薯的老味道竟然还在。",
+    "choices": [
+      {
+        "id": "buy_sweet_potato",
+        "label": "买个烫手烤红薯坐在操场边看中学生放学，静静发呆",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "风吹过梧桐叶的沙沙声和四十年前一模一样。你笑着和过去所有的遗憾握了手。",
+          "delta": { "mind": 13, "hp": 5 }
+        }
+      },
+      {
+        "id": "donate_books",
+        "label": "匿名给母校图书馆寄去一箱你最爱的书和一张鼓励小纸条",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "也许某个停电的晚自习，会有另一个少年翻开你留下的书页。",
+          "delta": { "mind": 14, "int": 4, "wlth": -2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_a4_12",
+    "title": "退休证拿到手的那天下午",
+    "act": 4,
+    "domain": "life",
+    "weight": 11,
+    "text": "盖着红章的退休证到手了！没有盛大仪式，下午三点的阳光正好斜照在街道上，你突然意识到：接下来所有时间，100% 归你自己支配。",
+    "choices": [
+      {
+        "id": "celebrate_freedom",
+        "label": "去吃一顿平时要排队两小时的网红美食，宣布正式进入自由纪元",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "不用请年假、不用看工作群，工作日两点半喝冰茶的感觉实在太妙了！",
+          "delta": { "mind": 12, "hp": 6, "wlth": 4 }
+        }
+      },
+      {
+        "id": "second_career",
+        "label": "退而不休，把最爱做的事当成不设 KPI 的终生游戏",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "没有考核之后的专注力反而惊人，你带着笑意跨入人生终幕。",
+          "delta": { "int": 7, "wlth": 8, "mind": 8 }
+        }
+      }
+    ]
+  }
+]

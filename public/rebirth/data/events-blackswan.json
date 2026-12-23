@@ -1,0 +1,484 @@
+[
+  {
+    "id": "evt_bs_01",
+    "title": "【黑天鹅】全行业突然裁员潮",
+    "act": 0,
+    "acts": [2, 3],
+    "blackSwan": true,
+    "domain": "career",
+    "weight": 12,
+    "text": "周一早上十点，全员突然收到「组织架构升级」邮件，你的门禁卡在刷咖啡机前五分钟毫无征兆地失效了。",
+    "choices": [
+      {
+        "id": "negotiate_comp",
+        "label": "冷静收集考勤与业绩证据，寸步不让谈满法定赔偿",
+        "type": "check",
+        "hint": "智识检定",
+        "check": { "stat": "int", "baseChance": 60, "statScale": 0.45, "domain": "career" },
+        "success": {
+          "text": "HR 见你条理滴水不漏，爽快签下 N+2！你顺带享受了一个带薪长假。",
+          "delta": { "wlth": 10, "mind": 3, "hp": 3 }
+        },
+        "fail": {
+          "text": "拉扯了两周只拿到基础赔偿，但空窗期里你反而理清了下一站方向。",
+          "delta": { "wlth": -4, "mind": -6, "hp": -1 }
+        }
+      },
+      {
+        "id": "exclusive_iron_immune",
+        "label": "摸摸 #上岸编制 的工作证，淡定泡了杯枸杞茶看新闻",
+        "type": "exclusive",
+        "hint": "词条解锁",
+        "req": { "tags": ["tag_iron_bowl"] },
+        "success": {
+          "text": "裁员风暴从窗外呼啸而过，你的茶杯连涟漪都没起一丝。",
+          "delta": { "mind": 8, "hp": 4, "wlth": 2 }
+        }
+      },
+      {
+        "id": "pivot_immediately",
+        "label": "不纠结情绪，当天下午就开始投简历加接私活过渡",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "超强执行力救了现金流，虽然累了一圈但没让存款见底。",
+          "delta": { "wlth": -2, "hp": -4, "mind": -2, "int": 3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_bs_02",
+    "title": "【黑天鹅】理财产品突发暴雷",
+    "act": 0,
+    "acts": [2, 3, 4],
+    "blackSwan": true,
+    "domain": "money",
+    "weight": 11,
+    "text": "号称「稳健保本年化 8%」的某明星理财机构昨晚突然停止兑付，维权群里瞬间涌进五百人，你的部分闲钱也在里面。",
+    "choices": [
+      {
+        "id": "fast_exit",
+        "label": "第一时间联系法律渠道冻结保全，争取抢回本金",
+        "type": "check",
+        "hint": "理财检定",
+        "check": { "stat": "int", "baseChance": 54, "statScale": 0.45, "domain": "money" },
+        "success": {
+          "text": "动作够快赶在资金转移前追回了八成本金！惊出一身冷汗但保住了元气。",
+          "delta": { "wlth": -4, "mind": -2, "int": 4 }
+        },
+        "fail": {
+          "text": "踩了大雷损失惨重，你把「你看中利息，别人看中本金」抄了十遍贴在墙上。",
+          "delta": { "wlth": -18, "mind": -7 },
+          "addTags": ["tag_debt_scar"]
+        }
+      },
+      {
+        "id": "exclusive_scam_shield",
+        "label": "早就被 #反诈雷达 劝退，你一分钱都没投进去！",
+        "type": "exclusive",
+        "hint": "词条解锁",
+        "req": { "tags": ["tag_anti_scam"] },
+        "success": {
+          "text": "半年前你就看穿了它的资金池漏洞并提前撤出，完美躲过一劫还收获了极高威望！",
+          "delta": { "wlth": 6, "mind": 9 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_bs_03",
+    "title": "【黑天鹅】凌晨两点突发急诊",
+    "act": 0,
+    "acts": [2, 3, 4],
+    "blackSwan": true,
+    "domain": "health",
+    "weight": 11,
+    "text": "连续透支几周后，半夜一阵剧烈腹痛/眩晕把你直接送进了急诊大厅。输液杆在白炽灯下晃得让人发慌。",
+    "choices": [
+      {
+        "id": "proper_recovery",
+        "label": "乖乖住院听医嘱，请假休养两周彻底养好",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "破财消灾，鬼门关门口逛了一圈回来，你终于学会把身体当回事了。",
+          "delta": { "wlth": -8, "hp": -4, "mind": -1 }
+        }
+      },
+      {
+        "id": "tough_it_out",
+        "label": "打完止痛针拔了针头就回家继续开早会",
+        "type": "gamble",
+        "hint": "高风险",
+        "check": { "stat": "hp", "baseChance": 42, "statScale": 0.45, "domain": "health" },
+        "success": {
+          "text": "居然硬扛过来了，客户被你的拼命打动签了大单，但医生把你拉进了黑名单。",
+          "delta": { "wlth": 12, "hp": -12, "mind": -3 }
+        },
+        "fail": {
+          "text": "第二天直接二进宫，住院费翻倍、健康暴跌，教训惨痛至极！",
+          "delta": { "wlth": -12, "hp": -18, "mind": -7 }
+        }
+      },
+      {
+        "id": "exclusive_marathon_save",
+        "label": "全靠平时练出的 #逆龄心肺，只是虚惊一场的普通肠胃炎",
+        "type": "exclusive",
+        "hint": "词条解锁",
+        "req": { "tags": ["tag_marathon_body"] },
+        "success": {
+          "text": "急诊医生看了你的心电图直夸底子真好，开了两盒药就放你回家安睡了。",
+          "delta": { "hp": 2, "mind": 6, "wlth": -1 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_bs_04",
+    "title": "【黑天鹅】一条随手发帖意外全网爆火",
+    "act": 0,
+    "acts": [2, 3, 4],
+    "blackSwan": true,
+    "domain": "art",
+    "weight": 11,
+    "text": "你昨晚随手发的一条吐槽/干货贴醒来突然飙到五百万浏览，私信炸了：有品牌方来谈商单，也有杠精在评论区逐字挑刺。",
+    "choices": [
+      {
+        "id": "monetize_calmly",
+        "label": "挑两家靠谱品牌接商单，无视评论区喷子立刻关通知",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "泼天流量稳稳接住！白捡一笔意外横财，还不让杠精消耗自己一秒钟。",
+          "delta": { "wlth": 14, "mind": 6 }
+        }
+      },
+      {
+        "id": "argue_online",
+        "label": "忍不住和评论区大 V 激情对线三天三夜",
+        "type": "gamble",
+        "hint": "高风险",
+        "check": { "stat": "mind", "baseChance": 45, "statScale": 0.45, "domain": "social" },
+        "success": {
+          "text": "你金句频出把对方辩得删帖道歉！粉丝暴涨十万，商业价值翻倍。",
+          "delta": { "wlth": 18, "mind": 8, "hp": -3 }
+        },
+        "fail": {
+          "text": "被恶意断章取义挂上热搜骂了三天，气得血压飙升，发誓以后再也不上网吵架。",
+          "delta": { "mind": -12, "hp": -5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_bs_05",
+    "title": "【黑天鹅】老物件意外升值风潮",
+    "act": 0,
+    "acts": [3, 4, 5],
+    "blackSwan": true,
+    "domain": "money",
+    "weight": 10,
+    "text": "复古怀旧潮突然席卷全网，你多年前压箱底留着的一批绝版卡片/黑胶/老域名居然在拍卖圈被炒出了天价！",
+    "choices": [
+      {
+        "id": "sell_peak",
+        "label": "趁泡沫最热果断出货变现，不吃最后一口鱼尾",
+        "type": "steady",
+        "hint": "稳健 · 横财",
+        "success": {
+          "text": "凭空多出一大笔意外之财！你请全家吃了一顿顶级海鲜大餐。",
+          "delta": { "wlth": 16, "mind": 8, "hp": 2 }
+        }
+      },
+      {
+        "id": "hold_longer",
+        "label": "留着等它继续翻倍，赌它成为传世藏品",
+        "type": "gamble",
+        "hint": "高风险",
+        "check": { "stat": "wlth", "baseChance": 44, "statScale": 0.35, "domain": "money" },
+        "success": {
+          "text": "居然真的又涨了一倍！拍卖行敲锤那一刻你简直不敢相信自己的运气。",
+          "delta": { "wlth": 26, "mind": 8 }
+        },
+        "fail": {
+          "text": "三个月后热潮退去价格腰斩，好在原本就是压箱底的零成本旧物，就当留个纪念。",
+          "delta": { "wlth": 2, "mind": -2 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_bs_06",
+    "title": "【黑天鹅】精准 AI 换脸电信诈骗局",
+    "act": 0,
+    "acts": [2, 3, 4, 5],
+    "blackSwan": true,
+    "domain": "money",
+    "weight": 10,
+    "text": "手机打来一段视频通话，屏幕里「老板/老友」的声音和脸一模一样，急匆匆说在机场出事急需你立刻转账应急。",
+    "choices": [
+      {
+        "id": "verify_secret",
+        "label": "挂断视频，直接用原通讯录电话核实并问一句只有你俩懂的暗号",
+        "type": "check",
+        "hint": "智识检定",
+        "check": { "stat": "int", "baseChance": 65, "statScale": 0.45, "domain": "money" },
+        "success": {
+          "text": "瞬间识破 AI 换脸骗局！你还顺手录屏举报帮警方端了一个窝点。",
+          "delta": { "mind": 7, "int": 4 },
+          "addTags": ["tag_anti_scam"]
+        },
+        "fail": {
+          "text": "一时情急转出去一笔钱才反应过来，虽然报警冻结回了一部分，但心疼得睡不着。",
+          "delta": { "wlth": -15, "mind": -8 }
+        }
+      },
+      {
+        "id": "exclusive_radar_scam",
+        "label": "触发 #反诈雷达，故意逗骗子聊了十分钟顺手反拍科普视频",
+        "type": "exclusive",
+        "hint": "词条解锁",
+        "req": { "tags": ["tag_anti_scam"] },
+        "success": {
+          "text": "科普视频播放破百万，警察叔叔还给你点赞留言！",
+          "delta": { "wlth": 7, "mind": 10 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_bs_07",
+    "title": "【黑天鹅】暴雨困在高铁站的奇妙夜",
+    "act": 0,
+    "acts": [2, 3, 4],
+    "blackSwan": true,
+    "domain": "social",
+    "weight": 10,
+    "text": "特大暴雨导致全线高铁停运，你在候车厅和几百个陌生人滞留了一整夜。旁边充电插座旁坐着一位气质非凡的行业大拿，也正啃着八宝粥。",
+    "choices": [
+      {
+        "id": "share_charger",
+        "label": "把充电宝和热茶分他一半，席地聊了一宿行业与人生",
+        "type": "check",
+        "hint": "社交检定",
+        "check": { "stat": "mind", "baseChance": 62, "statScale": 0.4, "domain": "social" },
+        "success": {
+          "text": "天亮雨停互换微信，他居然是一家大平台的决策者，一个月后直接给了你关键机会！",
+          "delta": { "wlth": 14, "mind": 9, "int": 4 },
+          "addTags": ["tag_reliable_network"]
+        },
+        "fail": {
+          "text": "聊得挺投机但天亮后各自奔忙再没联系，不过至少那一夜过得一点也不难熬。",
+          "delta": { "mind": 6, "hp": -1 }
+        }
+      },
+      {
+        "id": "rest_quietly",
+        "label": "戴上眼罩在候车椅上硬睡一觉，天塌下来先养精蓄锐",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "别人焦虑刷退票时你稳稳补足了觉，第二天精力满满赶上首班车。",
+          "delta": { "hp": 4, "mind": 5 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_bs_08",
+    "title": "【黑天鹅】突发行业超级红利窗口",
+    "act": 0,
+    "acts": [2, 3, 4],
+    "blackSwan": true,
+    "domain": "hustle",
+    "weight": 11,
+    "text": "一项全新政策与技术组合一夜引爆市场需求，朋友圈所有人都在找懂行的人救急，黄金窗口期可能只有短短半年。",
+    "choices": [
+      {
+        "id": "sprint_window",
+        "label": "连轴转三个月全力吃下这波红利，大干一票！",
+        "type": "gamble",
+        "hint": "高风险",
+        "check": { "stat": "int", "baseChance": 54, "statScale": 0.45, "domain": "hustle" },
+        "success": {
+          "text": "风口真的把你吹上了天！短短半年赚到了平时三年的净结余。",
+          "delta": { "wlth": 24, "int": 6, "hp": -7, "mind": 5 },
+          "logTag": "抓住半年红利窗口狠赚一笔"
+        },
+        "fail": {
+          "text": "竞争对手疯狂打价格战，忙活一通没赚大钱反而把自己累进理疗馆。",
+          "delta": { "wlth": 2, "hp": -7, "mind": -5 }
+        }
+      },
+      {
+        "id": "sell_shovels",
+        "label": "不下场肉搏，做培训资料和工具模板稳赚卖铲子钱",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "不管淘金客谁赢谁输，卖铲子的你稳稳赚了一笔干净利落的快钱。",
+          "delta": { "wlth": 12, "int": 4, "hp": -1, "mind": 4 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_bs_09",
+    "title": "【黑天鹅】主力平台算法大改与封号风波",
+    "act": 0,
+    "acts": [2, 3, 4],
+    "blackSwan": true,
+    "domain": "tech",
+    "weight": 10,
+    "text": "你辛苦运营的账号/渠道因为平台一次莫名其妙的规则调整流量腰斩，申诉按钮点下去像石沉大海。",
+    "choices": [
+      {
+        "id": "build_own_base",
+        "label": "痛定思痛把用户迁移到自有邮件列表、微信群和独立站",
+        "type": "check",
+        "hint": "科技检定",
+        "check": { "stat": "int", "baseChance": 60, "statScale": 0.45, "domain": "tech" },
+        "success": {
+          "text": "塞翁失马！摆脱算法绑架后，你的私域粘性和转化率反而比以前高了一倍。",
+          "delta": { "wlth": 10, "int": 6, "mind": 5 },
+          "addTags": ["tag_bbs_site"]
+        },
+        "fail": {
+          "text": "迁移折损了大半流量，元气受损，但至少保住了最铁杆的一小撮种子用户。",
+          "delta": { "wlth": -6, "mind": -5, "int": 3 }
+        }
+      },
+      {
+        "id": "touch_grass",
+        "label": "干脆停更两周出门晒太阳，拒绝被平台数据绑架心情",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "停更期间居然想通了全新内容方向，心态恢复得干干净净。",
+          "delta": { "hp": 5, "mind": 7, "wlth": -3 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_bs_10",
+    "title": "【黑天鹅】老家旧宅意外划入城市更新",
+    "act": 0,
+    "acts": [3, 4],
+    "blackSwan": true,
+    "domain": "money",
+    "weight": 9,
+    "text": "一纸城市更新规划贴在老家街道口，家里早年不起眼的一处老破小/老铺面意外拿到了相当体面的货币补偿方案。",
+    "choices": [
+      {
+        "id": "steady_deposit",
+        "label": "低调签字不张扬，把补偿款老老实实做稳健配置",
+        "type": "steady",
+        "hint": "稳健 · 惊喜",
+        "success": {
+          "text": "人生的容错率突然凭空翻倍！你依然穿着百元 T 恤吃米粉，但心里底气十足。",
+          "delta": { "wlth": 18, "mind": 8, "hp": 3 },
+          "logTag": "低调签收城市更新补偿款"
+        }
+      },
+      {
+        "id": "reinvest_bold",
+        "label": "拿这笔意外筹码去撬动更大的创业/投资版图",
+        "type": "gamble",
+        "hint": "高风险",
+        "check": { "stat": "wlth", "baseChance": 48, "statScale": 0.42, "domain": "money" },
+        "success": {
+          "text": "筹码滚成了雪球！一次精准出手让你直接迈入财富自由梯队。",
+          "delta": { "wlth": 30, "mind": 6 }
+        },
+        "fail": {
+          "text": "步子迈太大把一半补偿款交了市场学费，好在还剩一半够安稳度日。",
+          "delta": { "wlth": 4, "mind": -6 }
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_bs_11",
+    "title": "【黑天鹅】深夜贵人打来的急电",
+    "act": 0,
+    "acts": [3, 4],
+    "blackSwan": true,
+    "domain": "social",
+    "weight": 10,
+    "text": "晚上十一点，多年前你随手帮过一个小忙的前辈突然来电，说手里有个极优质的核心项目缺一位信得过的合伙人/顾问，第一个想到了你。",
+    "choices": [
+      {
+        "id": "seize_call",
+        "label": "连夜看清资料果断接盘，用专业回报这份信任",
+        "type": "check",
+        "hint": "职场检定",
+        "check": { "stat": "int", "baseChance": 62, "statScale": 0.45, "domain": "career" },
+        "success": {
+          "text": "合作丝滑得像老搭档！不仅赚了丰厚报酬，你的江湖口碑再上一个台阶。",
+          "delta": { "wlth": 18, "mind": 8, "int": 4 },
+          "addTags": ["tag_social_face"]
+        },
+        "fail": {
+          "text": "项目执行期比想象更坎坷，累掉半层皮才勉强交差，但情分是实打实立住了。",
+          "delta": { "wlth": 8, "hp": -4, "mind": 2 }
+        }
+      },
+      {
+        "id": "refer_friend",
+        "label": "评估自己精力有限，坦诚推荐了一位更合适的铁哥们",
+        "type": "steady",
+        "hint": "稳健",
+        "success": {
+          "text": "两边都对你感恩戴德！你没熬一夜，反而收获了双倍人情与介绍礼。",
+          "delta": { "wlth": 6, "mind": 9, "hp": 3 },
+          "addTags": ["tag_reliable_network"]
+        }
+      }
+    ]
+  },
+  {
+    "id": "evt_bs_12",
+    "title": "【黑天鹅】毫无征兆的精神倦怠周",
+    "act": 0,
+    "acts": [2, 3, 4],
+    "blackSwan": true,
+    "domain": "health",
+    "weight": 10,
+    "text": "明明没发生什么具体的坏事，但这一周你看着电脑屏幕只想发呆，外卖点开又关掉，整个人像一块充不进电的旧电池。",
+    "choices": [
+      {
+        "id": "mental_reset",
+        "label": "果断请两天病假去晒太阳、做心理咨询、睡到自然醒",
+        "type": "steady",
+        "hint": "稳健 · 自救",
+        "success": {
+          "text": "允许自己短暂「废掉」两天后，电量条神奇地重新变绿了。",
+          "delta": { "mind": 9, "hp": 5, "wlth": -3 }
+        }
+      },
+      {
+        "id": "push_through",
+        "label": "猛灌两杯浓缩硬撑着打卡，绝不请假扣全勤",
+        "type": "steady",
+        "hint": "硬扛",
+        "success": {
+          "text": "保住了全勤奖，但心里的疲惫感像滚雪球一样沉了一截。",
+          "delta": { "wlth": 4, "mind": -9, "hp": -6 }
+        }
+      },
+      {
+        "id": "exclusive_cat_heal",
+        "label": "把脸埋进 #纸箱橘猫 的肚皮里狂吸十分钟",
+        "type": "exclusive",
+        "hint": "词条解锁",
+        "req": { "tags": ["tag_rainy_cat"] },
+        "success": {
+          "text": "呼噜声就是宇宙最强精神充电桩！焦虑在三分钟内彻底清零。",
+          "delta": { "mind": 12, "hp": 4 }
+        }
+      }
+    ]
+  }
+]
