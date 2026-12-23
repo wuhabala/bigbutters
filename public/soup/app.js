@@ -49,6 +49,12 @@
     return raw;
   }
 
+  function formatCrowns(crowns) {
+    const n = Number(crowns);
+    if (!Number.isFinite(n) || n < 1) return '';
+    return '👑'.repeat(Math.min(3, Math.round(n)));
+  }
+
   // Color tokens per badge for vivid neo-expressionist color-coding
   const ACCENT_MAP = {
     student: {
@@ -79,6 +85,7 @@
   // Catalog drawer ephemeral filter state
   let catalogOpen = false;
   let catalogStatus = 'all'; // 'all' | 'unplayed' | 'favorite'
+  let catalogCrowns = 'all'; // 'all' | '3' | '2' | '1'
   let catalogModel = 'ALL';
 
   // Recess timer ephemeral state (student edition)
@@ -104,6 +111,7 @@
   const elCard = $('soup-card');
   const elCardTier = $('card-tier');
   const elCardModel = $('card-model');
+  const elCardCrowns = $('card-crowns');
   const elTimerGroup = $('timer-group');
   const elBtnTimer = $('btn-timer');
   const elTimerDisplay = $('timer-display');
@@ -170,6 +178,7 @@
   const elBtnCatalogClose = $('btn-catalog-close');
   const elCatalogStatusFilters = $('catalog-status-filters');
   const elCatalogDifficultyFilters = $('catalog-difficulty-filters');
+  const elCatalogCrownFilters = $('catalog-crown-filters');
   const elCatalogModelFilters = $('catalog-model-filters');
   const elCatalogList = $('catalog-list');
 
@@ -405,11 +414,27 @@
 
     // Model badge (shortened display name; hidden in blind mode until revealed)
     if (state.blindMode) {
-      elCardModel.textContent = '??? 盲测中';
+      elCardModel.textContent = '???';
+      elCardModel.setAttribute('aria-label', '盲测中，作者模型已隐藏');
+      elCardModel.title = '盲测中';
       elCardModel.classList.add('is-blind');
     } else {
       elCardModel.textContent = formatModelShort(soup.model);
+      elCardModel.removeAttribute('aria-label');
+      elCardModel.removeAttribute('title');
       elCardModel.classList.remove('is-blind');
+    }
+
+    // Crown quality rating badge (always shown beside model badge, including in blind mode)
+    const crownGlyphs = formatCrowns(soup.crowns);
+    if (crownGlyphs) {
+      elCardCrowns.hidden = false;
+      elCardCrowns.textContent = crownGlyphs;
+      elCardCrowns.dataset.crowns = String(soup.crowns);
+      elCardCrowns.setAttribute('aria-label', `品质评级 ${soup.crowns} 皇冠`);
+      elCardCrowns.title = `品质评级 ${soup.crowns} 皇冠`;
+    } else {
+      elCardCrowns.hidden = true;
     }
 
     // Student-only recess countdown visibility
@@ -932,6 +957,11 @@
       btn.setAttribute('aria-pressed', String(btn.dataset.diff === activeDiff));
     });
 
+    // Crown quality pills
+    elCatalogCrownFilters.querySelectorAll('.cat-pill').forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(btn.dataset.crowns === catalogCrowns));
+    });
+
     // Model pills (strictly hidden when blindMode is ON; abbreviated display)
     if (state.blindMode) {
       elCatalogModelFilters.hidden = true;
@@ -970,6 +1000,7 @@
       if (catalogStatus === 'unplayed' && isPlayed(s.id)) return false;
       if (catalogStatus === 'favorite' && !isFavorite(s.id)) return false;
       if (!matchesDifficulty(s, activeDiff)) return false;
+      if (catalogCrowns !== 'all' && String(s.crowns || '') !== catalogCrowns) return false;
       if (!state.blindMode && catalogModel !== 'ALL' && s.model !== catalogModel) return false;
       return true;
     });
@@ -1013,6 +1044,16 @@
       const diff = document.createElement('span');
       diff.textContent = '★'.repeat(soup.difficulty);
       meta.append(tier, diff);
+
+      const crownGlyphs = formatCrowns(soup.crowns);
+      if (crownGlyphs) {
+        const crownTag = document.createElement('span');
+        crownTag.className = 'cat-crown-badge';
+        crownTag.dataset.crowns = String(soup.crowns);
+        crownTag.textContent = crownGlyphs;
+        crownTag.setAttribute('aria-label', `${soup.crowns} 皇冠`);
+        meta.appendChild(crownTag);
+      }
 
       if (!state.blindMode) {
         const modelTag = document.createElement('span');
@@ -1223,6 +1264,12 @@
       const btn = e.target.closest('.cat-pill');
       if (!btn || !btn.dataset.diff) return;
       setDifficultyFilter(btn.dataset.diff, false);
+    });
+    elCatalogCrownFilters.addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-pill');
+      if (!btn || !btn.dataset.crowns) return;
+      catalogCrowns = btn.dataset.crowns;
+      renderCatalog();
     });
 
     // Keyboard shortcuts

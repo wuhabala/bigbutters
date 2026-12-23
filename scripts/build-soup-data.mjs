@@ -94,6 +94,20 @@ function normalizeMinutes(val) {
   return Math.round(n);
 }
 
+function clampCrowns(val) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return null;
+  const rounded = Math.round(n);
+  if (rounded < 1 || rounded > 3) return null;
+  return rounded;
+}
+
+function normalizeReviewScore(val) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return null;
+  return Math.round(n * 10) / 10;
+}
+
 function normalizeSoup(item, edition, fallbackModel, index, sourceFile) {
   if (!item || typeof item !== 'object') return null;
   const title = String(item.title ?? '').trim();
@@ -118,6 +132,8 @@ function normalizeSoup(item, edition, fallbackModel, index, sourceFile) {
     age_tier: edition === 'student' ? normalizeAgeTier(item.age_tier) : normalizeAgeTier(item.age_tier),
     tags: normalizeStringArray(item.tags),
     difficulty: clampDifficulty(item.difficulty),
+    crowns: clampCrowns(item.crowns),
+    review_score: normalizeReviewScore(item.review_score),
     estimated_minutes: normalizeMinutes(item.estimated_minutes),
     surface,
     truth,
@@ -257,6 +273,7 @@ function main() {
     },
     by_age_tier: {},
     by_category: {},
+    by_crowns: {},
   };
 
   for (const s of allSoups) {
@@ -269,6 +286,9 @@ function main() {
     }
     if (s.category) {
       counts.by_category[s.category] = (counts.by_category[s.category] || 0) + 1;
+    }
+    if (s.crowns) {
+      counts.by_crowns[String(s.crowns)] = (counts.by_crowns[String(s.crowns)] || 0) + 1;
     }
   }
 
@@ -287,6 +307,7 @@ function main() {
     `[build-soup-data] Total: ${counts.total} (student: ${counts.by_edition.student}, general: ${counts.by_edition.general})`
   );
   console.log(`[build-soup-data] By model:`, counts.by_model);
+  console.log(`[build-soup-data] By crowns:`, counts.by_crowns);
   if (skippedFiles.length > 0) {
     console.log(`[build-soup-data] Skipped files:`, skippedFiles);
   }

@@ -87,6 +87,7 @@
             <div class="meta-stickers">
               <span class="sticker-tier" id="card-tier">12岁</span>
               <span class="sticker-model" id="card-model">Opus 5.5</span>
+              <span class="sticker-crowns" id="card-crowns" data-crowns="3" aria-label="品质评级 3 皇冠" hidden>👑👑👑</span>
             </div>
 
             <div class="meta-right">
@@ -299,6 +300,13 @@
           <button type="button" class="cat-pill" data-diff="easy" aria-pressed="false">★1-2</button>
           <button type="button" class="cat-pill" data-diff="medium" aria-pressed="false">★3</button>
           <button type="button" class="cat-pill" data-diff="hard" aria-pressed="false">★4-5</button>
+        </div>
+
+        <div class="catalog-filter-row" id="catalog-crown-filters" role="group" aria-label="皇冠品质筛选">
+          <button type="button" class="cat-pill" data-crowns="all" aria-pressed="true">全部评级</button>
+          <button type="button" class="cat-pill cat-pill-crown" data-crowns="3" aria-pressed="false">👑👑👑</button>
+          <button type="button" class="cat-pill cat-pill-crown" data-crowns="2" aria-pressed="false">👑👑</button>
+          <button type="button" class="cat-pill cat-pill-crown" data-crowns="1" aria-pressed="false">👑</button>
         </div>
 
         <div class="catalog-filter-row" id="catalog-model-filters" role="group" aria-label="模型筛选"></div>
