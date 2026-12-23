@@ -1,0 +1,20 @@
+{
+  "name": "海龟汤 · SOUP",
+  "short_name": "海龟汤",
+  "description": "手机优先的离线海龟汤游戏应用（学生版 / 普通版双主题）",
+  "start_url": "/soup/",
+  "scope": "/soup/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4EDE0",
+  "theme_color": "#F4EDE0",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
