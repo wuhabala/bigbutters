@@ -7,7 +7,11 @@
     "weight": 20,
     "chainId": "chain_roommate_loan",
     "chainStep": 2,
-    "req": { "tags": ["tag_roommate_debt"] },
+    "req": {
+      "tags": [
+        "tag_roommate_debt"
+      ]
+    },
     "text": "手机突然弹出好友验证，头像正是当年那张作业本借条的照片！当年借走你压岁钱的同桌如今在深圳把硬件代工做成了小巨人，专程飞来找你兑现「十倍还钱」并邀你入伙。",
     "choices": [
       {
@@ -15,17 +19,32 @@
         "label": "笑着撕掉旧借条，拿这笔钱换他公司的原始干股",
         "type": "check",
         "hint": "商业检定 · 回收",
-        "check": { "stat": "wlth", "baseChance": 65, "statScale": 0.4, "domain": "money" },
+        "check": {
+          "stat": "wlth",
+          "baseChance": 65,
+          "statScale": 0.4,
+          "domain": "money"
+        },
         "success": {
           "text": "你们在夜宵摊碰杯到凌晨，这份跨越十年的信任成了你中年最硬的商业护城河！",
-          "delta": { "wlth": 18, "mind": 10 },
-          "addTags": ["tag_roommate_partner"],
+          "delta": {
+            "wlth": 18,
+            "mind": 10
+          },
+          "addTags": [
+            "tag_roommate_partner"
+          ],
           "logTag": "少年借条回收，成过命合伙人"
         },
         "fail": {
           "text": "第一单合作遇上供应链波折没大赚，但他二话不说自己兜了底，情义反而更铁了。",
-          "delta": { "wlth": 10, "mind": 8 },
-          "addTags": ["tag_roommate_partner"]
+          "delta": {
+            "wlth": 10,
+            "mind": 8
+          },
+          "addTags": [
+            "tag_roommate_partner"
+          ]
         }
       },
       {
@@ -35,8 +54,89 @@
         "hint": "稳健 · 回收",
         "success": {
           "text": "银行卡叮咚到账一大笔钱，你们大吃一顿烤鱼，君子之交淡如水。",
-          "delta": { "wlth": 16, "mind": 7 },
-          "addTags": ["tag_reliable_network"]
+          "delta": {
+            "wlth": 16,
+            "mind": 7
+          },
+          "addTags": [
+            "tag_reliable_network"
+          ]
+        }
+      },
+      {
+        "id": "gamble_allin_factory",
+        "label": "🔥 不止换干股！再掏自己一半存款加码入股，赌三年干到主板上市！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 回收",
+        "check": {
+          "stat": "wlth",
+          "baseChance": 44,
+          "statScale": 0.45,
+          "domain": "money"
+        },
+        "success": {
+          "text": "三年后工厂拿下新能源大厂核心配套订单！身家暴涨，当年那张借条值了千万！",
+          "delta": {
+            "wlth": 34,
+            "mind": 12,
+            "hp": -3
+          },
+          "addTags": [
+            "tag_roommate_partner"
+          ],
+          "logTag": "重仓老同桌供应链赌中大单翻身"
+        },
+        "fail": {
+          "text": "扩产遇上行业寒冬差点现金流断裂，哥俩咬牙扛过最难一年，虽亏了本金情义更硬！",
+          "delta": {
+            "wlth": -14,
+            "mind": -2,
+            "hp": -4
+          },
+          "addTags": [
+            "tag_roommate_partner",
+            "tag_debt_scar"
+          ]
+        }
+      },
+      {
+        "id": "desp_broke_lifeline",
+        "label": "⚡ 穷疯了！坦诚自己正缺现金周转，请老同桌先给笔救急预付款兼做销售总监",
+        "type": "desperate",
+        "hint": "绝境破局 · WLTH≤24",
+        "req": {
+          "maxStats": {
+            "wlth": 24
+          }
+        },
+        "check": {
+          "stat": "mind",
+          "baseChance": 64,
+          "statScale": 0.4,
+          "domain": "social"
+        },
+        "success": {
+          "text": "老同桌二话不说先打一笔安家费，拉你一起拼市场！少年义气在你最难时托住了底！",
+          "delta": {
+            "wlth": 26,
+            "mind": 14
+          },
+          "addTags": [
+            "tag_roommate_partner"
+          ],
+          "removeTags": [
+            "tag_overdraft_chain"
+          ]
+        },
+        "fail": {
+          "text": "他痛快先把十倍欠款结给你救急，虽没立刻入伙但也让你渡过了死关。",
+          "delta": {
+            "wlth": 14,
+            "mind": 8
+          },
+          "addTags": [
+            "tag_roommate_partner"
+          ]
         }
       }
     ]
@@ -49,7 +149,11 @@
     "weight": 20,
     "chainId": "chain_rainy_cat",
     "chainStep": 2,
-    "req": { "tags": ["tag_rainy_cat"] },
+    "req": {
+      "tags": [
+        "tag_rainy_cat"
+      ]
+    },
     "text": "35 岁遭遇项目被砍的雨夜，你抱着膝盖坐在地毯上发呆。当年救回来的瘸腿小橘猫已经胖成煤气罐，摇摇晃晃叼来一颗猫粮放在你拖鞋上。你随手拍下的 15 秒视频一夜破了百万点赞。",
     "choices": [
       {
@@ -59,8 +163,14 @@
         "hint": "稳健 · 回收",
         "success": {
           "text": "猫主子不仅治愈了你的焦虑，还靠颜值把猫粮钱和你的房贷一块赚了回来！",
-          "delta": { "wlth": 14, "mind": 12, "hp": 4 },
-          "addTags": ["tag_cat_republic"],
+          "delta": {
+            "wlth": 14,
+            "mind": 12,
+            "hp": 4
+          },
+          "addTags": [
+            "tag_cat_republic"
+          ],
           "logTag": "雨夜橘猫爆红，开启治愈副业"
         }
       },
@@ -71,9 +181,83 @@
         "hint": "稳健 · 治愈",
         "success": {
           "text": "你不拿猫当流量工具，但邻里口碑反而让你们成了整条街最温暖的传说。",
-          "delta": { "mind": 14, "hp": 6, "wlth": 5 },
-          "addTags": ["tag_cat_republic"],
+          "delta": {
+            "mind": 14,
+            "hp": 6,
+            "wlth": 5
+          },
+          "addTags": [
+            "tag_cat_republic"
+          ],
           "logTag": "拒绝MCN，建起社区橘猫驿站"
+        }
+      },
+      {
+        "id": "gamble_cat_brand",
+        "label": "🔥 趁百万流量立刻注册橘猫 IP 联名卖猫粮和周边，赌做成猫界泡泡玛特！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 回收",
+        "check": {
+          "stat": "wlth",
+          "baseChance": 44,
+          "statScale": 0.45,
+          "domain": "hustle"
+        },
+        "success": {
+          "text": "首款「胖橘煤气罐」盲盒十分钟售罄！猫主子正式带你实现半财富自由！",
+          "delta": {
+            "wlth": 28,
+            "mind": 12,
+            "hp": 2
+          },
+          "addTags": [
+            "tag_cat_republic"
+          ]
+        },
+        "fail": {
+          "text": "代工厂发错一批歪嘴猫玩偶被粉丝吐槽，退货赔了一笔，幸好橘猫依旧天天等你回家。",
+          "delta": {
+            "wlth": -10,
+            "mind": -2,
+            "hp": 2
+          },
+          "addTags": [
+            "tag_cat_republic"
+          ]
+        }
+      },
+      {
+        "id": "check_collab_shelter",
+        "label": "联合本地宠物医院办周末领养日，用流量换来稳定公益基金和人脉",
+        "type": "check",
+        "hint": "社交检定 · 回收",
+        "check": {
+          "stat": "mind",
+          "baseChance": 62,
+          "statScale": 0.42,
+          "domain": "social"
+        },
+        "success": {
+          "text": "一个周末送出二十只流浪猫！媒体报道让你在本地攒下极佳口碑与温暖圈子。",
+          "delta": {
+            "mind": 14,
+            "hp": 5,
+            "wlth": 6
+          },
+          "addTags": [
+            "tag_cat_republic",
+            "tag_reliable_network"
+          ]
+        },
+        "fail": {
+          "text": "现场太热闹差点把猫吓跑两只，手忙脚乱但最终全平安回家，满头大汗却笑得开心。",
+          "delta": {
+            "mind": 9,
+            "hp": 2
+          },
+          "addTags": [
+            "tag_cat_republic"
+          ]
         }
       }
     ]
@@ -86,7 +270,11 @@
     "weight": 20,
     "chainId": "chain_bbs_sidehustle",
     "chainStep": 2,
-    "req": { "tags": ["tag_bbs_site"] },
+    "req": {
+      "tags": [
+        "tag_bbs_site"
+      ]
+    },
     "text": "中学在机房搭起来的那个独立小站，居然默默活到了第十年。一家垂直赛道公司突然发来邮件，开出一笔相当诱人的全资收购价。",
     "choices": [
       {
@@ -94,17 +282,33 @@
         "label": "拒绝卖掉，改造成会员订阅制小而美 SaaS",
         "type": "check",
         "hint": "科技检定 · 回收",
-        "check": { "stat": "int", "baseChance": 62, "statScale": 0.45, "domain": "tech" },
+        "check": {
+          "stat": "int",
+          "baseChance": 62,
+          "statScale": 0.45,
+          "domain": "tech"
+        },
         "success": {
           "text": "老用户二话不说集体续费！你拥有了人生第一台真正意义上的「睡后现金流引擎」。",
-          "delta": { "wlth": 16, "int": 6, "mind": 8 },
-          "addTags": ["tag_saas_engine"],
+          "delta": {
+            "wlth": 16,
+            "int": 6,
+            "mind": 8
+          },
+          "addTags": [
+            "tag_saas_engine"
+          ],
           "logTag": "少年小站升级成睡后SaaS引擎"
         },
         "fail": {
           "text": "付费转化比预期慢，但稳稳覆盖了日常开支，还保留着属于自己的自留地。",
-          "delta": { "wlth": 8, "mind": 5 },
-          "addTags": ["tag_saas_engine"]
+          "delta": {
+            "wlth": 8,
+            "mind": 5
+          },
+          "addTags": [
+            "tag_saas_engine"
+          ]
         }
       },
       {
@@ -114,8 +318,60 @@
         "hint": "稳健 · 套现",
         "success": {
           "text": "账户进账那一刻，你给中学微机房里的自己敬了一杯冰可乐。",
-          "delta": { "wlth": 24, "mind": 6, "hp": 3 },
+          "delta": {
+            "wlth": 24,
+            "mind": 6,
+            "hp": 3
+          },
           "logTag": "高价售出少年独立小站套现"
+        }
+      },
+      {
+        "id": "gamble_bidding_war",
+        "label": "🔥 故意把收购报价透给对方最大竞对，赌引发两家巨头竞价翻倍！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 回收",
+        "check": {
+          "stat": "mind",
+          "baseChance": 44,
+          "statScale": 0.46,
+          "domain": "money"
+        },
+        "success": {
+          "text": "两家公司真在会议室抢疯了！成交价直接抬高 80%，你笑纳人生最大一笔套现！",
+          "delta": {
+            "wlth": 38,
+            "mind": 10,
+            "int": 4
+          },
+          "logTag": "引巨头竞价高价卖出十年独立小站"
+        },
+        "fail": {
+          "text": "两家一通气发现你在两头抬价双双撤回报价！收购泡汤，只能老老实实自己继续运维。",
+          "delta": {
+            "wlth": 2,
+            "mind": -8,
+            "int": 4
+          },
+          "addTags": [
+            "tag_saas_engine"
+          ]
+        }
+      },
+      {
+        "id": "steady_open_community",
+        "label": "只卖掉一半商业股权，保留社区主编话语权兼拿每年分红",
+        "type": "steady",
+        "hint": "稳健 · 两全",
+        "success": {
+          "text": "既落袋了第一桶大钱，又没丢掉十年的精神自留地。",
+          "delta": {
+            "wlth": 15,
+            "mind": 8
+          },
+          "addTags": [
+            "tag_saas_engine"
+          ]
         }
       }
     ]
@@ -128,7 +384,11 @@
     "weight": 20,
     "chainId": "chain_checkup_warning",
     "chainStep": 2,
-    "req": { "tags": ["tag_checkup_flag"] },
+    "req": {
+      "tags": [
+        "tag_checkup_flag"
+      ]
+    },
     "text": "十年前体检报告上的加粗箭头又回来了，这次主任医师摘下眼镜直视你：「再这么靠咖啡和外卖续命，下次就是住院部见了。」",
     "choices": [
       {
@@ -136,16 +396,31 @@
         "label": "彻底改命：请私教、十一点断网、每天早起跑五公里",
         "type": "check",
         "hint": "健康检定 · 回收",
-        "check": { "stat": "hp", "baseChance": 58, "statScale": 0.48, "domain": "health" },
+        "check": {
+          "stat": "hp",
+          "baseChance": 58,
+          "statScale": 0.48,
+          "domain": "health"
+        },
         "success": {
           "text": "坚持一年后复查，所有箭头全部消失！体脂降了八个点，精力回到二十岁。",
-          "delta": { "hp": 16, "mind": 8, "wlth": -4 },
-          "addTags": ["tag_marathon_body"],
+          "delta": {
+            "hp": 16,
+            "mind": 8,
+            "wlth": -4
+          },
+          "addTags": [
+            "tag_marathon_body"
+          ],
           "logTag": "37岁逆转体检红灯炼出逆龄心肺"
         },
         "fail": {
           "text": "中间偷懒反弹过两次，但到底改掉了熬夜习惯，指标稳住了没恶化。",
-          "delta": { "hp": 8, "mind": 3, "wlth": -3 }
+          "delta": {
+            "hp": 8,
+            "mind": 3,
+            "wlth": -3
+          }
         }
       },
       {
@@ -155,7 +430,82 @@
         "hint": "卖血",
         "success": {
           "text": "多挣了一笔项目奖金，但胸口隐隐发闷成了你的新常态。",
-          "delta": { "wlth": 14, "hp": -11, "mind": -4 }
+          "delta": {
+            "wlth": 14,
+            "hp": -11,
+            "mind": -4
+          }
+        }
+      },
+      {
+        "id": "gamble_blood_sprint",
+        "label": "🔥 签下最后一年高压冲刺军令状：拿命拼完这笔期权解锁就立刻彻底休养！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 卖血",
+        "check": {
+          "stat": "hp",
+          "baseChance": 42,
+          "statScale": 0.45,
+          "domain": "career"
+        },
+        "success": {
+          "text": "硬扛着熬完最后一年把巨额期权变现，随后立刻请长假去海边疗养！险中求胜！",
+          "delta": {
+            "wlth": 28,
+            "hp": -12,
+            "mind": 5
+          }
+        },
+        "fail": {
+          "text": "还没熬到解锁就在地铁站晕倒进了急诊！期权泡汤还搭进去一大笔医药费！",
+          "delta": {
+            "wlth": -10,
+            "hp": -18,
+            "mind": -8
+          },
+          "addTags": [
+            "tag_subhealth_alarm"
+          ]
+        }
+      },
+      {
+        "id": "desp_subhealth_rehab",
+        "label": "⚡ 早就亚健康爆表！索性请三个月停薪留职进山中医调理加彻底戒咖啡",
+        "type": "desperate",
+        "hint": "绝境破局 · HP≤45",
+        "req": {
+          "maxStats": {
+            "hp": 45
+          }
+        },
+        "check": {
+          "stat": "mind",
+          "baseChance": 62,
+          "statScale": 0.4,
+          "domain": "health"
+        },
+        "success": {
+          "text": "三个月清淡早睡加八段锦居然把一身红灯全压回了绿区！捡回半条命！",
+          "delta": {
+            "hp": 22,
+            "mind": 12,
+            "wlth": -6
+          },
+          "addTags": [
+            "tag_marathon_body"
+          ],
+          "removeTags": [
+            "tag_subhealth_alarm",
+            "tag_insomnia_curse"
+          ]
+        },
+        "fail": {
+          "text": "花了不少调理费，虽然没彻底逆龄但也稳住了血条不再下跌。",
+          "delta": {
+            "hp": 12,
+            "wlth": -8,
+            "mind": 4
+          }
         }
       }
     ]
@@ -168,7 +518,11 @@
     "weight": 20,
     "chainId": "chain_mystery_classmate",
     "chainStep": 2,
-    "req": { "tags": ["tag_mystery_usb"] },
+    "req": {
+      "tags": [
+        "tag_mystery_usb"
+      ]
+    },
     "text": "你无意间在一篇轰动全球的底层协议白皮书末尾，看到了高中怪才同桌的专属签名！翻出铁盒里那个旧 U 盘插上电脑，竟与最新开源算法严丝合缝地解开了。",
     "choices": [
       {
@@ -176,15 +530,28 @@
         "label": "熬夜读懂全部源码并向他发去验证签名，入局核心层",
         "type": "check",
         "hint": "科技检定 · 回收",
-        "check": { "stat": "int", "baseChance": 58, "statScale": 0.5, "domain": "tech" },
+        "check": {
+          "stat": "int",
+          "baseChance": 58,
+          "statScale": 0.5,
+          "domain": "tech"
+        },
         "success": {
           "text": "他秒回了一句「终于等到你」。你拿到早期协议贡献者份额，技术视野与身家一起起飞！",
-          "delta": { "int": 14, "wlth": 18, "mind": 7 },
+          "delta": {
+            "int": 14,
+            "wlth": 18,
+            "mind": 7
+          },
           "logTag": "解开加密U盘入局底层核心协议"
         },
         "fail": {
           "text": "只啃懂了一半核心逻辑，但光靠这半份洞见就让你在行业里降维打击了三年。",
-          "delta": { "int": 10, "wlth": 9, "mind": 4 }
+          "delta": {
+            "int": 10,
+            "wlth": 9,
+            "mind": 4
+          }
         }
       },
       {
@@ -194,7 +561,70 @@
         "hint": "稳健",
         "success": {
           "text": "文章在极客圈封神，多家顶尖实验室向你抛来橄榄枝。",
-          "delta": { "int": 12, "mind": 8, "wlth": 6 }
+          "delta": {
+            "int": 12,
+            "mind": 8,
+            "wlth": 6
+          }
+        }
+      },
+      {
+        "id": "gamble_build_killer_app",
+        "label": "🔥 拿这层绝密协议自己押注开发首个商业应用，赌成为生态第一独角兽！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 回收",
+        "check": {
+          "stat": "int",
+          "baseChance": 42,
+          "statScale": 0.5,
+          "domain": "tech"
+        },
+        "success": {
+          "text": "你的原型一夜被全球开发者刷屏！风投连夜飞来签投资协议，资产与智识双炸！",
+          "delta": {
+            "wlth": 32,
+            "int": 14,
+            "mind": 9,
+            "hp": -5
+          },
+          "logTag": "基于加密U盘协议做出全球爆款应用"
+        },
+        "fail": {
+          "text": "协议早期接口大改把你产品冲得七零八落，烧掉一笔研发费但技术段位跃升！",
+          "delta": {
+            "wlth": -12,
+            "int": 9,
+            "mind": -5,
+            "hp": -4
+          }
+        }
+      },
+      {
+        "id": "check_invite_reunion",
+        "label": "先飞去海外见老同学一面喝顿大酒，摸清生态底牌再稳妥布局",
+        "type": "check",
+        "hint": "社交检定",
+        "check": {
+          "stat": "mind",
+          "baseChance": 60,
+          "statScale": 0.45,
+          "domain": "social"
+        },
+        "success": {
+          "text": "两位当年坐教室最后一排的少年彻夜长谈，他直接送了你一笔稳健顾问份额！",
+          "delta": {
+            "wlth": 16,
+            "mind": 12,
+            "int": 6
+          }
+        },
+        "fail": {
+          "text": "时差倒得头晕脑胀，不过叙完旧拿到了几份珍贵内部白皮书。",
+          "delta": {
+            "int": 7,
+            "mind": 6,
+            "hp": -2
+          }
         }
       }
     ]
@@ -207,7 +637,11 @@
     "weight": 20,
     "chainId": "chain_old_diary",
     "chainStep": 2,
-    "req": { "tags": ["tag_old_diary"] },
+    "req": {
+      "tags": [
+        "tag_old_diary"
+      ]
+    },
     "text": "38 岁换房打包时，你从床底翻出那本牛皮纸旧日记。扉页上歪扭写着「不想活成 PPT 里的一行字」，旁边恰好摆着你昨晚写到两点的周报。",
     "choices": [
       {
@@ -215,17 +649,34 @@
         "label": "把十年废票、聊天截图和涂鸦做成一场《普通人档案馆》野生展",
         "type": "check",
         "hint": "艺术检定 · 回收",
-        "check": { "stat": "mind", "baseChance": 60, "statScale": 0.45, "domain": "art" },
+        "check": {
+          "stat": "mind",
+          "baseChance": 60,
+          "statScale": 0.45,
+          "domain": "art"
+        },
         "success": {
           "text": "一个周末涌进两千个素不相识的打工人，好多人在你的废票墙前看红了眼眶。",
-          "delta": { "mind": 14, "wlth": 8, "int": 5 },
-          "addTags": ["tag_wild_curator"],
+          "delta": {
+            "mind": 14,
+            "wlth": 8,
+            "int": 5
+          },
+          "addTags": [
+            "tag_wild_curator"
+          ],
           "logTag": "举办《普通人档案馆》野生个展"
         },
         "fail": {
           "text": "场地小众只来了几十个人，但每个来过的人都说那是今年最治愈的下午。",
-          "delta": { "mind": 10, "int": 3, "wlth": -2 },
-          "addTags": ["tag_wild_curator"]
+          "delta": {
+            "mind": 10,
+            "int": 3,
+            "wlth": -2
+          },
+          "addTags": [
+            "tag_wild_curator"
+          ]
         }
       },
       {
@@ -235,7 +686,59 @@
         "hint": "稳健",
         "success": {
           "text": "你不再和十七岁的自己较劲了，而是轻声说了句「辛苦了，我们继续」。",
-          "delta": { "mind": 11, "hp": 3 }
+          "delta": {
+            "mind": 11,
+            "hp": 3
+          }
+        }
+      },
+      {
+        "id": "gamble_quit_art_allin",
+        "label": "🔥 当场撕掉凌晨两点的周报，用半年积蓄租下废弃厂房办大型巡展！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 回收",
+        "check": {
+          "stat": "mind",
+          "baseChance": 44,
+          "statScale": 0.48,
+          "domain": "art"
+        },
+        "success": {
+          "text": "《普通人档案馆》火成年度城市文化现象！门票文创赚回三倍成本，彻底活出自我！",
+          "delta": {
+            "wlth": 22,
+            "mind": 18,
+            "int": 6
+          },
+          "addTags": [
+            "tag_wild_curator"
+          ],
+          "logTag": "辞职在废弃厂房办展成年度现象"
+        },
+        "fail": {
+          "text": "场地租金加消防审批差点把你拖垮，亏掉一大笔钱但留下了一辈子忘不掉的记忆。",
+          "delta": {
+            "wlth": -14,
+            "mind": 4,
+            "hp": -4
+          },
+          "addTags": [
+            "tag_wild_curator",
+            "tag_debt_scar"
+          ]
+        }
+      },
+      {
+        "id": "steady_online_zine",
+        "label": "把旧日记扫描做成极简静态网页发网上，零成本寻找同频灵魂",
+        "type": "steady",
+        "hint": "稳健 · 共鸣",
+        "success": {
+          "text": "每天都有陌生人在留言板写下自己的故事，你收获了一片安静发光的电子花园。",
+          "delta": {
+            "mind": 10,
+            "int": 5
+          }
         }
       }
     ]
@@ -248,7 +751,11 @@
     "weight": 19,
     "chainId": "chain_grandpa_watch",
     "chainStep": 2,
-    "req": { "tags": ["tag_grandpa_watch"] },
+    "req": {
+      "tags": [
+        "tag_grandpa_watch"
+      ]
+    },
     "text": "你把外公留下的老上海机械表拿去老城区修表铺洗油。白发老师傅用放大镜看了眼表背编号，手居然微微一抖：「这是当年第一批试制纪念款，存世不到五十块。」",
     "choices": [
       {
@@ -258,7 +765,11 @@
         "hint": "稳健 · 回收",
         "success": {
           "text": "重新上链那一刻，清脆的嘀嗒声像跨越半世纪的回响，你内心无比笃定。",
-          "delta": { "mind": 11, "int": 4, "wlth": -2 },
+          "delta": {
+            "mind": 11,
+            "int": 4,
+            "wlth": -2
+          },
           "logTag": "复原外公的珍稀老上海机械表"
         }
       },
@@ -269,7 +780,66 @@
         "hint": "稳健",
         "success": {
           "text": "外公的名字被印在了展签上，你也意外结识了一群有趣的收藏界前辈。",
-          "delta": { "wlth": 10, "mind": 9, "int": 4 }
+          "delta": {
+            "wlth": 10,
+            "mind": 9,
+            "int": 4
+          }
+        }
+      },
+      {
+        "id": "gamble_auction_test",
+        "label": "🔥 委托老表行秘密挂上国际藏家私洽局试探天价，赌卖出一套首付！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "wlth",
+          "baseChance": 44,
+          "statScale": 0.45,
+          "domain": "money"
+        },
+        "success": {
+          "text": "一位海外实业家真愿出天价！但你最后只卖了复刻授权，既赚巨款又保住了真表！",
+          "delta": {
+            "wlth": 26,
+            "mind": 10,
+            "int": 4
+          }
+        },
+        "fail": {
+          "text": "混进来的中间商试图调包仿品，吓出你一身冷汗，连夜抢回老表再也不敢乱试！",
+          "delta": {
+            "mind": -7,
+            "wlth": -4,
+            "hp": -2
+          }
+        }
+      },
+      {
+        "id": "check_apprentice_watch",
+        "label": "干脆拜白发老师傅为周末徒弟，学一手精密机械表洗油修表绝活",
+        "type": "check",
+        "hint": "智识检定",
+        "check": {
+          "stat": "int",
+          "baseChance": 60,
+          "statScale": 0.45,
+          "domain": "art"
+        },
+        "success": {
+          "text": "你的静心手艺惊艳了老师傅！不仅修好了外公的表，周末接修古董表还赚了外快！",
+          "delta": {
+            "int": 8,
+            "mind": 10,
+            "wlth": 8
+          }
+        },
+        "fail": {
+          "text": "捏飞了三颗比芝麻还小的螺丝，被老师傅笑着赶去先练半年稳手。",
+          "delta": {
+            "mind": 5,
+            "int": 3
+          }
         }
       }
     ]
@@ -282,7 +852,11 @@
     "weight": 19,
     "chainId": "chain_midnight_noodle",
     "chainStep": 2,
-    "req": { "tags": ["tag_midnight_noodle"] },
+    "req": {
+      "tags": [
+        "tag_midnight_noodle"
+      ]
+    },
     "text": "下班绕路去城中村吃面，发现老板娘正对着翻倍的续租通知书抹眼泪——她当年一勺肉臊接住过最穷的你，如今小店撑不到月底了。",
     "choices": [
       {
@@ -290,16 +864,31 @@
         "label": "掏钱入股帮她搬进社区临街旺铺，并上线熟客会员群",
         "type": "check",
         "hint": "商业检定 · 回收",
-        "check": { "stat": "mind", "baseChance": 64, "statScale": 0.4, "domain": "social" },
+        "check": {
+          "stat": "mind",
+          "baseChance": 64,
+          "statScale": 0.4,
+          "domain": "social"
+        },
         "success": {
           "text": "老食客全城追过来捧场！小店逆袭成片区夜宵传奇，每月稳定给你分红。",
-          "delta": { "wlth": 14, "mind": 11, "hp": 3 },
-          "addTags": ["tag_social_face"],
+          "delta": {
+            "wlth": 14,
+            "mind": 11,
+            "hp": 3
+          },
+          "addTags": [
+            "tag_social_face"
+          ],
           "logTag": "出钱出力救活深夜面馆成股东"
         },
         "fail": {
           "text": "头三个月客流吃紧差点亏本，好在熬过冷启动慢慢打平，街坊情分千金不换。",
-          "delta": { "wlth": -3, "mind": 10, "hp": 2 }
+          "delta": {
+            "wlth": -3,
+            "mind": 10,
+            "hp": 2
+          }
         }
       },
       {
@@ -309,7 +898,54 @@
         "hint": "稳健",
         "success": {
           "text": "老板娘笑着说攒够了回老家养老的钱，临走前把祖传肉臊配方悄悄抄给了你。",
-          "delta": { "mind": 8, "hp": 5 }
+          "delta": {
+            "mind": 8,
+            "hp": 5
+          }
+        }
+      },
+      {
+        "id": "gamble_viral_midnight_doc",
+        "label": "🔥 自己掏钱请团队拍一条《城中村最后一家十元肉臊面》微纪录片冲热搜！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 回收",
+        "check": {
+          "stat": "mind",
+          "baseChance": 46,
+          "statScale": 0.46,
+          "domain": "art"
+        },
+        "success": {
+          "text": "视频一夜千万播放！连区文旅都来帮小店协调平价店面，你顺手成了城市美食红人！",
+          "delta": {
+            "wlth": 20,
+            "mind": 16,
+            "hp": 3
+          },
+          "addTags": [
+            "tag_social_face"
+          ]
+        },
+        "fail": {
+          "text": "网红蜂拥打卡吓跑了老街坊，流量退去后一片狼藉，白烧了一笔拍摄费。",
+          "delta": {
+            "wlth": -9,
+            "mind": -5
+          }
+        }
+      },
+      {
+        "id": "steady_crowdfund_regulars",
+        "label": "在老食客群里发起「预充面卡救小店」，不背重担靠大伙凑出搬家费",
+        "type": "steady",
+        "hint": "稳健 · 互助",
+        "success": {
+          "text": "两百位老客两小时凑齐了新店押金！人间烟火在最需要的时候稳稳接住了彼此。",
+          "delta": {
+            "mind": 10,
+            "hp": 4,
+            "wlth": 2
+          }
         }
       }
     ]
@@ -322,7 +958,11 @@
     "weight": 20,
     "chainId": "chain_mentor_paper",
     "chainStep": 2,
-    "req": { "tags": ["tag_cold_bench"] },
+    "req": {
+      "tags": [
+        "tag_cold_bench"
+      ]
+    },
     "text": "十年前你帮冷门导师整理的那个枯燥基础理论，竟成了今年全球算力/材料突破的关键瓶颈！一夜间三所名校和两家顶级实验室同时给你发来邀约。",
     "choices": [
       {
@@ -330,15 +970,28 @@
         "label": "回到高校接棒导师课题组，向学术巅峰冲刺",
         "type": "check",
         "hint": "智识检定 · 回收",
-        "check": { "stat": "int", "baseChance": 64, "statScale": 0.45, "domain": "study" },
+        "check": {
+          "stat": "int",
+          "baseChance": 64,
+          "statScale": 0.45,
+          "domain": "study"
+        },
         "success": {
           "text": "一篇重磅论文登上顶刊封面！十年冷板凳一朝天下知。",
-          "delta": { "int": 18, "wlth": 10, "mind": 9 },
+          "delta": {
+            "int": 18,
+            "wlth": 10,
+            "mind": 9
+          },
           "logTag": "冷门课题登顶刊，声震学界"
         },
         "fail": {
           "text": "同行评审来回拉扯了两年，最终发表在次顶刊，依然奠定了你在圈内的权威地位。",
-          "delta": { "int": 13, "wlth": 6, "mind": 5 }
+          "delta": {
+            "int": 13,
+            "wlth": 6,
+            "mind": 5
+          }
         }
       },
       {
@@ -348,8 +1001,60 @@
         "hint": "稳健 · 高薪",
         "success": {
           "text": "百万年薪加期权直接到位，老教授笑着说「学以致用，不丢人」。",
-          "delta": { "wlth": 22, "int": 10, "hp": -3 },
+          "delta": {
+            "wlth": 22,
+            "int": 10,
+            "hp": -3
+          },
           "logTag": "凭冷门绝学出任首席科学家"
+        }
+      },
+      {
+        "id": "gamble_spinout_patent",
+        "label": "🔥 带着导师核心专利直接拉风投创办硬科技公司，赌做下一个百亿独角兽！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 回收",
+        "check": {
+          "stat": "int",
+          "baseChance": 42,
+          "statScale": 0.5,
+          "domain": "tech"
+        },
+        "success": {
+          "text": "A 轮估值直接干破五个亿！从十年冷板凳一跃成为时代硬科技弄潮儿！",
+          "delta": {
+            "wlth": 36,
+            "int": 12,
+            "mind": 10,
+            "hp": -6
+          },
+          "logTag": "携冷门核心专利创业获巨额融资"
+        },
+        "fail": {
+          "text": "工程落地良率卡死两年，投资人撤资差点把你压垮，好在学术口碑还在。",
+          "delta": {
+            "wlth": -15,
+            "hp": -7,
+            "mind": -7,
+            "int": 6
+          },
+          "addTags": [
+            "tag_debt_scar"
+          ]
+        }
+      },
+      {
+        "id": "steady_dual_track",
+        "label": "高校挂职保住学术自由，同时签两家企业的合规外聘技术顾问",
+        "type": "steady",
+        "hint": "稳健 · 双收",
+        "success": {
+          "text": "研究经费与个人收入两不误，活成了学界与业界都羡慕的自由人。",
+          "delta": {
+            "int": 11,
+            "wlth": 12,
+            "mind": 6
+          }
         }
       }
     ]
@@ -362,7 +1067,11 @@
     "weight": 19,
     "chainId": "chain_film_camera",
     "chainStep": 2,
-    "req": { "tags": ["tag_film_camera"] },
+    "req": {
+      "tags": [
+        "tag_film_camera"
+      ]
+    },
     "text": "十年来你用那台两百块漏光胶片机拍下了三千张拆迁街巷与普通人背影。一位独立策展人偶然刷到你的图库，连夜发长信邀你办城市纪实个展并出画册。",
     "choices": [
       {
@@ -370,17 +1079,34 @@
         "label": "请假两周亲自暗房挑片布展，把十年记忆公之于众",
         "type": "check",
         "hint": "艺术检定 · 回收",
-        "check": { "stat": "mind", "baseChance": 62, "statScale": 0.45, "domain": "art" },
+        "check": {
+          "stat": "mind",
+          "baseChance": 62,
+          "statScale": 0.45,
+          "domain": "art"
+        },
         "success": {
           "text": "开幕当天排起长队，首批限量画册三小时售罄！你的副业彻底变成了文化名片。",
-          "delta": { "wlth": 14, "mind": 13, "int": 4 },
-          "addTags": ["tag_indie_visual"],
+          "delta": {
+            "wlth": 14,
+            "mind": 13,
+            "int": 4
+          },
+          "addTags": [
+            "tag_indie_visual"
+          ],
           "logTag": "漏光城市胶片个展售罄出圈"
         },
         "fail": {
           "text": "布展贴了点小钱，但那几张漏光照片被好几位杂志编辑珍藏，口碑悄然传开。",
-          "delta": { "wlth": -2, "mind": 10, "int": 3 },
-          "addTags": ["tag_indie_visual"]
+          "delta": {
+            "wlth": -2,
+            "mind": 10,
+            "int": 3
+          },
+          "addTags": [
+            "tag_indie_visual"
+          ]
         }
       },
       {
@@ -390,8 +1116,63 @@
         "hint": "稳健",
         "success": {
           "text": "纪录片播出时片尾大字滚动你的名字，版税进账省心又体面。",
-          "delta": { "wlth": 12, "mind": 8 },
-          "addTags": ["tag_indie_visual"]
+          "delta": {
+            "wlth": 12,
+            "mind": 8
+          },
+          "addTags": [
+            "tag_indie_visual"
+          ]
+        }
+      },
+      {
+        "id": "gamble_nft_print_edition",
+        "label": "🔥 推出高价编号手工银盐典藏版画册并办跨城巡展，赌打入高端藏家圈！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 回收",
+        "check": {
+          "stat": "mind",
+          "baseChance": 44,
+          "statScale": 0.46,
+          "domain": "art"
+        },
+        "success": {
+          "text": "九十九套典藏版被藏家一抢而空！你的漏光胶片正式迈入一线当代艺术品行情！",
+          "delta": {
+            "wlth": 26,
+            "mind": 14,
+            "int": 4
+          },
+          "addTags": [
+            "tag_indie_visual"
+          ]
+        },
+        "fail": {
+          "text": "印刷厂把橘红漏光印成了诡异猪肝色！整批返工赔惨了，但作品集总算面世。",
+          "delta": {
+            "wlth": -11,
+            "mind": -5,
+            "hp": -2
+          },
+          "addTags": [
+            "tag_indie_visual"
+          ]
+        }
+      },
+      {
+        "id": "steady_community_wall",
+        "label": "把照片洗成大幅海报免费贴在老街区咖啡馆墙上，不赚大钱但图个痛快",
+        "type": "steady",
+        "hint": "稳健 · 烟火",
+        "success": {
+          "text": "老街坊路过指着墙上的自己笑出眼泪，这种成就感花多少钱都买不到。",
+          "delta": {
+            "mind": 11,
+            "hp": 4
+          },
+          "addTags": [
+            "tag_indie_visual"
+          ]
         }
       }
     ]
@@ -404,7 +1185,11 @@
     "weight": 19,
     "chainId": "chain_civil_buddy",
     "chainStep": 2,
-    "req": { "tags": ["tag_civil_buddy"] },
+    "req": {
+      "tags": [
+        "tag_civil_buddy"
+      ]
+    },
     "text": "当年一起在图书馆分冰美式的考公搭子约你喝茶。如今他在核心产业园区管招商，你在市场里摸爬滚打多年，两个人一碰信息居然擦出了大火花。",
     "choices": [
       {
@@ -412,16 +1197,32 @@
         "label": "合规对接产业扶持政策，帮你手头的项目申请补贴",
         "type": "check",
         "hint": "社交检定 · 回收",
-        "check": { "stat": "mind", "baseChance": 64, "statScale": 0.4, "domain": "social" },
+        "check": {
+          "stat": "mind",
+          "baseChance": 64,
+          "statScale": 0.4,
+          "domain": "social"
+        },
         "success": {
           "text": "公开透明走完评审流程，项目拿到实打实的园区扶持和免租场地！",
-          "delta": { "wlth": 16, "mind": 7, "int": 3 },
-          "addTags": ["tag_reliable_network"]
+          "delta": {
+            "wlth": 16,
+            "mind": 7,
+            "int": 3
+          },
+          "addTags": [
+            "tag_reliable_network"
+          ]
         },
         "fail": {
           "text": "名额太卷没排上，但提前看懂了未来五年的行业走向，躲开了两个大坑。",
-          "delta": { "int": 6, "mind": 5 },
-          "addTags": ["tag_reliable_network"]
+          "delta": {
+            "int": 6,
+            "mind": 5
+          },
+          "addTags": [
+            "tag_reliable_network"
+          ]
         }
       },
       {
@@ -429,16 +1230,75 @@
         "label": "趁着最后年龄窗口冲一把人才引进，稳稳上岸",
         "type": "check",
         "hint": "职场检定 · 上岸",
-        "check": { "stat": "int", "baseChance": 58, "statScale": 0.45, "domain": "career" },
+        "check": {
+          "stat": "int",
+          "baseChance": 58,
+          "statScale": 0.45,
+          "domain": "career"
+        },
         "success": {
           "text": "凭多年实战经验通过专业评审，三十多岁丝滑拥有了稳健编制！",
-          "delta": { "wlth": 8, "hp": 6, "mind": 7 },
-          "addTags": ["tag_iron_bowl"],
+          "delta": {
+            "wlth": 8,
+            "hp": 6,
+            "mind": 7
+          },
+          "addTags": [
+            "tag_iron_bowl"
+          ],
           "logTag": "凭专业人才引进丝滑上岸"
         },
         "fail": {
           "text": "差了一点没进编，不过彻底看清自己还是更适合市场里的自由空气。",
-          "delta": { "mind": 4, "int": 4 }
+          "delta": {
+            "mind": 4,
+            "int": 4
+          }
+        }
+      },
+      {
+        "id": "gamble_bid_gov_project",
+        "label": "🔥 联合老友推荐的正规产业生态，自组小团队公开竞标园区千万级大单！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 回收",
+        "check": {
+          "stat": "int",
+          "baseChance": 44,
+          "statScale": 0.48,
+          "domain": "career"
+        },
+        "success": {
+          "text": "方案硬核透明一路过关斩将拿下标王！一次竞标直接干出五年利润！",
+          "delta": {
+            "wlth": 30,
+            "mind": 9,
+            "int": 5,
+            "hp": -5
+          }
+        },
+        "fail": {
+          "text": "垫资做标书熬了两个月却惜败给大厂低价倾销，赔了精力又伤了腰包。",
+          "delta": {
+            "wlth": -12,
+            "hp": -5,
+            "mind": -6
+          }
+        }
+      },
+      {
+        "id": "steady_tea_friendship",
+        "label": "不谈项目也不求办事，纯粹陪老搭子喝一下午功夫茶叙旧",
+        "type": "steady",
+        "hint": "稳健 · 君子交",
+        "success": {
+          "text": "没有利益算计的茶格外回甘，老搭子反而对你更交心了。",
+          "delta": {
+            "mind": 9,
+            "hp": 4
+          },
+          "addTags": [
+            "tag_reliable_network"
+          ]
         }
       }
     ]
@@ -451,7 +1311,11 @@
     "weight": 20,
     "chainId": "chain_open_source",
     "chainStep": 2,
-    "req": { "tags": ["tag_open_source"] },
+    "req": {
+      "tags": [
+        "tag_open_source"
+      ]
+    },
     "text": "你年轻时凌晨两点提交补丁的那个冷门开源项目，如今暴涨到八万 Star！全球赞助商列表里出现了巨头名字，官方发邮件邀请你成为核心赞助维护者。",
     "choices": [
       {
@@ -461,8 +1325,15 @@
         "hint": "稳健 · 回收",
         "success": {
           "text": "不用打卡、不听画饼，你在家里的书房用代码连接全世界，存款和发量同步回升！",
-          "delta": { "wlth": 20, "int": 10, "hp": 5, "mind": 8 },
-          "addTags": ["tag_saas_engine"],
+          "delta": {
+            "wlth": 20,
+            "int": 10,
+            "hp": 5,
+            "mind": 8
+          },
+          "addTags": [
+            "tag_saas_engine"
+          ],
           "logTag": "开源补丁爆发，获全球美元赞助"
         }
       },
@@ -471,15 +1342,71 @@
         "label": "借势创办开源企业版支持服务，向巨头收高额年费",
         "type": "gamble",
         "hint": "高风险 · 回收",
-        "check": { "stat": "int", "baseChance": 55, "statScale": 0.45, "domain": "tech" },
+        "check": {
+          "stat": "int",
+          "baseChance": 55,
+          "statScale": 0.45,
+          "domain": "tech"
+        },
         "success": {
           "text": "三家上市科技公司签下年度顾问合同，你一年挣出了过去十年的总和！",
-          "delta": { "wlth": 28, "int": 8, "hp": -4, "mind": 6 },
+          "delta": {
+            "wlth": 28,
+            "int": 8,
+            "hp": -4,
+            "mind": 6
+          },
           "logTag": "靠开源企业服务斩获大厂年单"
         },
         "fail": {
           "text": "商务谈判太耗神，签下一单小合同后还是回归纯技术赞助更香。",
-          "delta": { "wlth": 12, "int": 5, "mind": -2 }
+          "delta": {
+            "wlth": 12,
+            "int": 5,
+            "mind": -2
+          }
+        }
+      },
+      {
+        "id": "check_keynote_speech",
+        "label": "飞去硅谷开发者大会做主题演讲，收割全球影响力与高薪猎头邀约",
+        "type": "check",
+        "hint": "智识检定 · 回收",
+        "check": {
+          "stat": "int",
+          "baseChance": 62,
+          "statScale": 0.45,
+          "domain": "tech"
+        },
+        "success": {
+          "text": "全英文硬核演讲赢得全场起立鼓掌！你成了开源圈响当当的华人架构师！",
+          "delta": {
+            "int": 14,
+            "wlth": 16,
+            "mind": 11
+          }
+        },
+        "fail": {
+          "text": "现场 Live Demo 网络抽风挂了两次，但你淡定切终端救场反而赢得一片善意笑声。",
+          "delta": {
+            "int": 8,
+            "mind": 6,
+            "wlth": 8
+          }
+        }
+      },
+      {
+        "id": "steady_pass_torch",
+        "label": "拿一笔稳定年度维护费，把繁琐杂活分给社区新人，自己只管核心架构",
+        "type": "steady",
+        "hint": "稳健 · 轻盈",
+        "success": {
+          "text": "每天只写三小时最优雅的代码，余下时间健身陪家人，神仙日子不过如此。",
+          "delta": {
+            "wlth": 14,
+            "hp": 7,
+            "mind": 9
+          }
         }
       }
     ]
@@ -492,7 +1419,11 @@
     "weight": 19,
     "chainId": "chain_street_band",
     "chainStep": 2,
-    "req": { "tags": ["tag_street_chorus"] },
+    "req": {
+      "tags": [
+        "tag_street_chorus"
+      ]
+    },
     "text": "周末带家人看一部口碑炸裂的独立电影，片尾字幕滚起时，影院音响突然响起了那段你在十年前地铁通道哼过的副歌！紧接着，你的名字出现在了「联合词曲」一栏。",
     "choices": [
       {
@@ -502,7 +1433,10 @@
         "hint": "稳健 · 回收",
         "success": {
           "text": "他已经成了知名独立音乐人，把攒着没动的版税分成一分不少转给了你！",
-          "delta": { "wlth": 15, "mind": 14 },
+          "delta": {
+            "wlth": 15,
+            "mind": 14
+          },
           "logTag": "地铁地下副歌成爆款电影片尾曲"
         }
       },
@@ -513,8 +1447,71 @@
         "hint": "稳健 · 浪漫",
         "success": {
           "text": "年底收到一群孩子唱着那段副歌的视频，你一个三十多岁的人在工位哭得稀里哗啦。",
-          "delta": { "wlth": 8, "mind": 18, "hp": 3 },
+          "delta": {
+            "wlth": 8,
+            "mind": 18,
+            "hp": 3
+          },
           "logTag": "将电影版税捐给乡村音乐教室"
+        }
+      },
+      {
+        "id": "gamble_tour_guest",
+        "label": "🔥 请假跟着他的乐队跑一趟全国 Livehouse 巡演当神秘嘉宾，赌中年再疯一把！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 回收",
+        "check": {
+          "stat": "mind",
+          "baseChance": 48,
+          "statScale": 0.45,
+          "domain": "art"
+        },
+        "success": {
+          "text": "十二城全场爆满！你的「社畜逆袭音乐人」故事火遍全网，分成和快乐双双炸裂！",
+          "delta": {
+            "wlth": 20,
+            "mind": 20,
+            "hp": -3
+          },
+          "addTags": [
+            "tag_social_face"
+          ]
+        },
+        "fail": {
+          "text": "熬夜跑巡演嗓子哑了还丢了公司年终考勤奖，不过站在聚光灯下那晚真值！",
+          "delta": {
+            "wlth": -6,
+            "hp": -6,
+            "mind": 12
+          }
+        }
+      },
+      {
+        "id": "check_studio_collab",
+        "label": "约进专业录音棚顺势再合写三首广告配乐，把热爱做成体面睡后版税",
+        "type": "check",
+        "hint": "艺术检定",
+        "check": {
+          "stat": "mind",
+          "baseChance": 60,
+          "statScale": 0.45,
+          "domain": "art"
+        },
+        "success": {
+          "text": "三首配乐全被品牌买断使用权！每年躺着收版税，优雅得不像话！",
+          "delta": {
+            "wlth": 18,
+            "mind": 12,
+            "int": 3
+          }
+        },
+        "fail": {
+          "text": "甲方反复改了十八版「五彩斑斓的黑」旋律，差点把你俩逼疯，好歹结了定金。",
+          "delta": {
+            "wlth": 6,
+            "mind": 4,
+            "hp": -2
+          }
         }
       }
     ]
@@ -534,7 +1531,11 @@
         "hint": "稳健",
         "success": {
           "text": "赔偿金落袋为安，离开有毒环境后你的偏头痛居然不治而愈，顺势开启下半场。",
-          "delta": { "wlth": 12, "hp": 6, "mind": 5 },
+          "delta": {
+            "wlth": 12,
+            "hp": 6,
+            "mind": 5
+          },
           "logTag": "35岁优雅拿下N+1大礼包"
         }
       },
@@ -543,14 +1544,55 @@
         "label": "拿出核心业绩数据直接找大老板争权，反向晋升",
         "type": "gamble",
         "hint": "高风险",
-        "check": { "stat": "int", "baseChance": 48, "statScale": 0.48, "domain": "career" },
+        "check": {
+          "stat": "int",
+          "baseChance": 48,
+          "statScale": 0.48,
+          "domain": "career"
+        },
         "success": {
           "text": "大老板当场拍板留下你并让你接手重组后的新部门！职场危机反成跃升跳板。",
-          "delta": { "wlth": 20, "int": 6, "hp": -5, "mind": 6 }
+          "delta": {
+            "wlth": 20,
+            "int": 6,
+            "hp": -5,
+            "mind": 6
+          }
         },
         "fail": {
           "text": "政治博弈落败，最终还是拿着 N+1 离开，不过临走把对手的草台班底全看穿了。",
-          "delta": { "wlth": 7, "mind": -5, "hp": -3 }
+          "delta": {
+            "wlth": 7,
+            "mind": -5,
+            "hp": -3
+          }
+        }
+      },
+      {
+        "id": "negotiate_internal_pivot",
+        "label": "冷静盘点手头客户与跨部门缺口，主动申请转去新业务线带队",
+        "type": "check",
+        "hint": "职场检定",
+        "check": {
+          "stat": "mind",
+          "baseChance": 58,
+          "statScale": 0.45,
+          "domain": "career"
+        },
+        "success": {
+          "text": "你精准切进老板正发愁的增长新组，不仅躲过优化还稳住了薪资和话语权！",
+          "delta": {
+            "wlth": 11,
+            "int": 4,
+            "mind": 5
+          }
+        },
+        "fail": {
+          "text": "新组人满为患没挤进去，折腾两周还是拿着基础补偿体面离场。",
+          "delta": {
+            "wlth": 7,
+            "mind": -3
+          }
         }
       },
       {
@@ -558,11 +1600,51 @@
         "label": "给 #靠谱人脉 圈发条消息，无缝衔接高薪新坑",
         "type": "exclusive",
         "hint": "词条解锁",
-        "req": { "tags": ["tag_reliable_network"] },
+        "req": {
+          "tags": [
+            "tag_reliable_network"
+          ]
+        },
         "success": {
           "text": "前同事二话不说把你内推到盈利核心组，一边拿老东家 N+1 一边涨薪入职，赢麻了！",
-          "delta": { "wlth": 22, "mind": 9, "hp": 2 },
+          "delta": {
+            "wlth": 22,
+            "mind": 9,
+            "hp": 2
+          },
           "logTag": "靠靠谱人脉实现N+1+涨薪双赢"
+        }
+      },
+      {
+        "id": "desp_low_mind_burn_bridge",
+        "label": "⚡ 早就受够了！在全员大群发三千字《告别草台班子》然后潇洒走人",
+        "type": "desperate",
+        "hint": "绝境破局 · MIND≤44",
+        "req": {
+          "maxStats": {
+            "mind": 44
+          }
+        },
+        "check": {
+          "stat": "mind",
+          "baseChance": 54,
+          "statScale": 0.42,
+          "domain": "social"
+        },
+        "success": {
+          "text": "长文截图刷屏行业圈！不仅爽到天灵盖飞起，竟有欣赏你骨气的老板连夜高薪挖角！",
+          "delta": {
+            "mind": 20,
+            "wlth": 14,
+            "hp": 4
+          }
+        },
+        "fail": {
+          "text": "HR 气急败坏卡了你的离职证明两周，虽然痛快了十分钟但找下家费了点劲。",
+          "delta": {
+            "mind": 10,
+            "wlth": -6
+          }
         }
       }
     ]
@@ -580,16 +1662,33 @@
         "label": "搏一把人生上限！押上积蓄带队下海创业",
         "type": "gamble",
         "hint": "高风险",
-        "check": { "stat": "int", "baseChance": 42, "statScale": 0.45, "domain": "hustle" },
+        "check": {
+          "stat": "int",
+          "baseChance": 42,
+          "statScale": 0.45,
+          "domain": "hustle"
+        },
         "success": {
           "text": "产品精准踩中企业刚需，两年做到千万营收，你正式跨过阶层门槛！",
-          "delta": { "wlth": 32, "int": 8, "hp": -7, "mind": 8 },
+          "delta": {
+            "wlth": 32,
+            "int": 8,
+            "hp": -7,
+            "mind": 8
+          },
           "logTag": "中年下海创业做到千万营收"
         },
         "fail": {
           "text": "烧光启动资金后不得不体面关停，账户缩水惨重，幸好没签个人无限连带。",
-          "delta": { "wlth": -18, "hp": -5, "mind": -6, "int": 6 },
-          "addTags": ["tag_debt_scar"]
+          "delta": {
+            "wlth": -18,
+            "hp": -5,
+            "mind": -6,
+            "int": 6
+          },
+          "addTags": [
+            "tag_debt_scar"
+          ]
         }
       },
       {
@@ -597,14 +1696,27 @@
         "label": "拒绝重资产烧钱，提议周末先用最小成本跑通首单再说",
         "type": "check",
         "hint": "商业检定",
-        "check": { "stat": "wlth", "baseChance": 60, "statScale": 0.4, "domain": "money" },
+        "check": {
+          "stat": "wlth",
+          "baseChance": 60,
+          "statScale": 0.4,
+          "domain": "money"
+        },
         "success": {
           "text": "零融资先收了十万预付款！这种「小而美」模式让你睡得比谁都香。",
-          "delta": { "wlth": 16, "int": 5, "mind": 6 }
+          "delta": {
+            "wlth": 16,
+            "int": 5,
+            "mind": 6
+          }
         },
         "fail": {
           "text": "验证两周发现是个伪需求，花三千块成本就排了雷，合伙人直呼你救了大家一命。",
-          "delta": { "wlth": 2, "int": 5, "mind": 4 }
+          "delta": {
+            "wlth": 2,
+            "int": 5,
+            "mind": 4
+          }
         }
       },
       {
@@ -614,7 +1726,48 @@
         "hint": "稳健",
         "success": {
           "text": "守住了本金和周末陪伴家人的时间，心里踏实得很。",
-          "delta": { "hp": 4, "mind": 5, "wlth": 4 }
+          "delta": {
+            "hp": 4,
+            "mind": 5,
+            "wlth": 4
+          }
+        }
+      },
+      {
+        "id": "desp_broke_sweat_equity",
+        "label": "⚡ 没钱出资但敢卖命！谈「零现金出资、只用技术换 20% 干股」空手套大船",
+        "type": "desperate",
+        "hint": "绝境破局 · WLTH≤24",
+        "req": {
+          "maxStats": {
+            "wlth": 24
+          }
+        },
+        "check": {
+          "stat": "int",
+          "baseChance": 50,
+          "statScale": 0.48,
+          "domain": "hustle"
+        },
+        "success": {
+          "text": "两位合伙人真缺核心技术主心骨，拍板签了协议！零本金搏出一家盈利公司！",
+          "delta": {
+            "wlth": 28,
+            "int": 7,
+            "mind": 10,
+            "hp": -6
+          }
+        },
+        "fail": {
+          "text": "白熬半年代码公司散伙，一分工资没拿到还差点交不起房租！",
+          "delta": {
+            "wlth": -8,
+            "hp": -8,
+            "mind": -7
+          },
+          "addTags": [
+            "tag_overdraft_chain"
+          ]
         }
       }
     ]
@@ -634,8 +1787,14 @@
         "hint": "稳健 · 担当",
         "success": {
           "text": "虚惊一场，老爸顺利出院并乖乖按时吃药了。全家围桌喝粥那天，你觉得努力赚钱全有了意义。",
-          "delta": { "wlth": -8, "mind": 8, "hp": -2 },
-          "addTags": ["tag_family_anchor"]
+          "delta": {
+            "wlth": -8,
+            "mind": 8,
+            "hp": -2
+          },
+          "addTags": [
+            "tag_family_anchor"
+          ]
         }
       },
       {
@@ -643,14 +1802,72 @@
         "label": "一边妥善安顿住院，一边系统配置全家百万医疗与应急金",
         "type": "check",
         "hint": "理财检定",
-        "check": { "stat": "int", "baseChance": 62, "statScale": 0.45, "domain": "money" },
+        "check": {
+          "stat": "int",
+          "baseChance": 62,
+          "statScale": 0.45,
+          "domain": "money"
+        },
         "success": {
           "text": "你用专业规划把家庭抗风险护城河彻底修牢，往后二十年少了很多后顾之忧。",
-          "delta": { "wlth": -4, "int": 5, "mind": 7, "hp": 2 }
+          "delta": {
+            "wlth": -4,
+            "int": 5,
+            "mind": 7,
+            "hp": 2
+          }
         },
         "fail": {
           "text": "条款看得头昏眼花，好在人平安无事，你也彻底明白了现金缓冲的珍贵。",
-          "delta": { "wlth": -7, "mind": 3 }
+          "delta": {
+            "wlth": -7,
+            "mind": 3
+          }
+        }
+      },
+      {
+        "id": "gamble_cross_city_expert",
+        "label": "🔥 连夜动用全部关系加高价转诊一线顶级医院，赌换来彻底根治方案",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "wlth",
+          "baseChance": 50,
+          "statScale": 0.45,
+          "domain": "social"
+        },
+        "success": {
+          "text": "专家一眼揪出隐藏血管隐患微创解决！钱花得值，全家从此吃下十年定心丸！",
+          "delta": {
+            "wlth": -14,
+            "mind": 15,
+            "hp": 5
+          },
+          "addTags": [
+            "tag_family_anchor"
+          ]
+        },
+        "fail": {
+          "text": "转院折腾一大圈花掉一大笔积蓄，发现原本县医院方案就够用，身心俱疲。",
+          "delta": {
+            "wlth": -16,
+            "hp": -6,
+            "mind": -5
+          }
+        }
+      },
+      {
+        "id": "steady_bring_parents",
+        "label": "趁机把父母接到身边小住两个月，换一套智能血压手表每日监测",
+        "type": "steady",
+        "hint": "稳健 · 陪伴",
+        "success": {
+          "text": "家里多了热气腾腾的早饭和唠叨，你自己的三餐也被老妈调理规矩了。",
+          "delta": {
+            "hp": 6,
+            "mind": 7,
+            "wlth": -4
+          }
         }
       }
     ]
@@ -670,7 +1887,11 @@
         "hint": "稳健",
         "success": {
           "text": "家里少了鸡飞狗跳的咆哮，多了松弛的好奇心和笑声，连你自己的心态也舒展了。",
-          "delta": { "mind": 10, "hp": 5, "wlth": 4 }
+          "delta": {
+            "mind": 10,
+            "hp": 5,
+            "wlth": 4
+          }
         }
       },
       {
@@ -678,14 +1899,77 @@
         "label": "不跟风买天价学区，而是亲自陪着打磨底层思维和习惯",
         "type": "check",
         "hint": "智识检定",
-        "check": { "stat": "int", "baseChance": 60, "statScale": 0.45, "domain": "study" },
+        "check": {
+          "stat": "int",
+          "baseChance": 60,
+          "statScale": 0.45,
+          "domain": "study"
+        },
         "success": {
           "text": "教学相长！你在给下一代讲原理的过程中，居然把自己多年的知识盲区也打通了。",
-          "delta": { "int": 8, "mind": 7, "wlth": 2 }
+          "delta": {
+            "int": 8,
+            "mind": 7,
+            "wlth": 2
+          }
         },
         "fail": {
           "text": "讲几何题讲到血压飙升，终于深刻理解了当年父母辅导你作业的崩溃。",
-          "delta": { "hp": -3, "mind": 2, "int": 3 }
+          "delta": {
+            "hp": -3,
+            "mind": 2,
+            "int": 3
+          }
+        }
+      },
+      {
+        "id": "gamble_buy_top_district",
+        "label": "🔥 咬牙卖小换大加杠杆冲顶级学区老破小，赌学区房保值加鸡娃成功！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "wlth",
+          "baseChance": 40,
+          "statScale": 0.42,
+          "domain": "money"
+        },
+        "success": {
+          "text": "既拿下了稀缺教育资源，赶在政策微调前居然还稳稳涨了一波！",
+          "delta": {
+            "wlth": 18,
+            "int": 6,
+            "mind": 5,
+            "hp": -5
+          }
+        },
+        "fail": {
+          "text": "多校划片靴子落地！房贷压顶外加市值缩水，半夜盯着天花板心如刀割！",
+          "delta": {
+            "wlth": -22,
+            "mind": -10,
+            "hp": -5
+          },
+          "addTags": [
+            "tag_overdraft_chain",
+            "tag_insomnia_curse"
+          ]
+        }
+      },
+      {
+        "id": "steady_community_club",
+        "label": "和小区几个佛系家长组个周末户外探索团，轮流带娃露营省钱又快乐",
+        "type": "steady",
+        "hint": "稳健 · 互助",
+        "success": {
+          "text": "花最少的钱换来最棒的童年和最靠谱的邻居朋友圈！",
+          "delta": {
+            "hp": 6,
+            "mind": 8,
+            "wlth": 3
+          },
+          "addTags": [
+            "tag_reliable_network"
+          ]
         }
       }
     ]
@@ -703,16 +1987,29 @@
         "label": "别人恐惧我贪婪！分批抄底优质低估资产",
         "type": "gamble",
         "hint": "高风险",
-        "check": { "stat": "wlth", "baseChance": 50, "statScale": 0.42, "domain": "money" },
+        "check": {
+          "stat": "wlth",
+          "baseChance": 50,
+          "statScale": 0.42,
+          "domain": "money"
+        },
         "success": {
           "text": "熬过最冷的冬天后牛市轰然降临！你的净资产直接翻上新台阶。",
-          "delta": { "wlth": 26, "mind": 8 },
-          "addTags": ["tag_compound_mind"],
+          "delta": {
+            "wlth": 26,
+            "mind": 8
+          },
+          "addTags": [
+            "tag_compound_mind"
+          ],
           "logTag": "熊市逆向抄底收获周期大肉"
         },
         "fail": {
           "text": "抄在了半山腰，硬生生多熬了三年才勉强回本，心态差点被磨平。",
-          "delta": { "wlth": -11, "mind": -6 }
+          "delta": {
+            "wlth": -11,
+            "mind": -6
+          }
         }
       },
       {
@@ -722,7 +2019,11 @@
         "hint": "稳健",
         "success": {
           "text": "少看 K 线多看世界，三年后重新打开账户居然稳稳赚了 25%。",
-          "delta": { "wlth": 11, "hp": 4, "mind": 6 }
+          "delta": {
+            "wlth": 11,
+            "hp": 4,
+            "mind": 6
+          }
         }
       },
       {
@@ -730,10 +2031,49 @@
         "label": "凭 #复利信徒 纪律执行网格定投，精准收割波动",
         "type": "exclusive",
         "hint": "词条解锁",
-        "req": { "tags": ["tag_compound_mind"] },
+        "req": {
+          "tags": [
+            "tag_compound_mind"
+          ]
+        },
         "success": {
           "text": "机械纪律战胜了人性恐慌！市场一反弹你的复利曲线便漂亮地冲破前高。",
-          "delta": { "wlth": 20, "mind": 8 }
+          "delta": {
+            "wlth": 20,
+            "mind": 8
+          }
+        }
+      },
+      {
+        "id": "gamble_short_options",
+        "label": "🔥 不仅抄底还上衍生品期权放大倍数！赌熊末牛初一把财务自由！",
+        "type": "gamble",
+        "hint": "终极赌狗",
+        "check": {
+          "stat": "int",
+          "baseChance": 34,
+          "statScale": 0.4,
+          "domain": "money"
+        },
+        "success": {
+          "text": "史诗级暴力反弹降临！你的期权账户单月暴涨五倍，直接改写命运曲线！",
+          "delta": {
+            "wlth": 42,
+            "mind": 12
+          },
+          "logTag": "熊市底部重仓期权单月暴涨翻身"
+        },
+        "fail": {
+          "text": "黎明前最后一记深杀直接把期权时间价值归零！账户腰斩，冷汗浸透衬衫！",
+          "delta": {
+            "wlth": -26,
+            "mind": -12,
+            "hp": -5
+          },
+          "addTags": [
+            "tag_debt_scar",
+            "tag_insomnia_curse"
+          ]
         }
       }
     ]
@@ -751,15 +2091,28 @@
         "label": "把十五年踩坑经验写成一本硬核实操书或公开课",
         "type": "check",
         "hint": "智识检定",
-        "check": { "stat": "int", "baseChance": 60, "statScale": 0.45, "domain": "study" },
+        "check": {
+          "stat": "int",
+          "baseChance": 60,
+          "statScale": 0.45,
+          "domain": "study"
+        },
         "success": {
           "text": "作品卖成了行业必读手册，版税和个人品牌双丰收，影响力彻底溢出工牌！",
-          "delta": { "wlth": 14, "int": 9, "mind": 8 },
+          "delta": {
+            "wlth": 14,
+            "int": 9,
+            "mind": 8
+          },
           "logTag": "出版行业实操书建立个人品牌"
         },
         "fail": {
           "text": "销量不温不火，但系统梳理一遍让你看透了行业本质，谈单底气足了三倍。",
-          "delta": { "int": 7, "mind": 4, "wlth": 4 }
+          "delta": {
+            "int": 7,
+            "mind": 4,
+            "wlth": 4
+          }
         }
       },
       {
@@ -769,7 +2122,58 @@
         "hint": "稳健",
         "success": {
           "text": "老方法撞上新行业居然处处是降维打击，生活重新有了新鲜感。",
-          "delta": { "wlth": 9, "mind": 8, "int": 4 }
+          "delta": {
+            "wlth": 9,
+            "mind": 8,
+            "int": 4
+          }
+        }
+      },
+      {
+        "id": "gamble_launch_paid_community",
+        "label": "🔥 辞职高调创立「中年转型私董会」收高额年费，赌一炮而红还是被骂割韭菜",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "mind",
+          "baseChance": 44,
+          "statScale": 0.46,
+          "domain": "hustle"
+        },
+        "success": {
+          "text": "全是实打实的干货资源对接！首年三百位老板续费，你的个人品牌彻底封神！",
+          "delta": {
+            "wlth": 28,
+            "mind": 10,
+            "int": 5
+          },
+          "addTags": [
+            "tag_social_face"
+          ]
+        },
+        "fail": {
+          "text": "被匿名帖挂上知乎群嘲「过气中层卖焦虑」，退费赔礼外加社死一整月！",
+          "delta": {
+            "wlth": -11,
+            "mind": -11
+          },
+          "addTags": [
+            "tag_social_death"
+          ]
+        }
+      },
+      {
+        "id": "steady_sabbatical_month",
+        "label": "攒够年假独自去西北自驾两周，把手机关机重新校准人生罗盘",
+        "type": "steady",
+        "hint": "稳健 · 自省",
+        "success": {
+          "text": "在无人区星空下待了一晚，回来觉得天大地大，没啥大不了。",
+          "delta": {
+            "hp": 8,
+            "mind": 11,
+            "wlth": -3
+          }
         }
       }
     ]
@@ -789,7 +2193,11 @@
         "hint": "稳健",
         "success": {
           "text": "八个月后那家商场店悄悄贴出了「旺铺转让」。你不亏钱就是大赚！",
-          "delta": { "wlth": 6, "int": 4, "mind": 4 }
+          "delta": {
+            "wlth": 6,
+            "int": 4,
+            "mind": 4
+          }
         }
       },
       {
@@ -797,15 +2205,92 @@
         "label": "碍于亲戚情面加想搞点被动收入，掏钱入股",
         "type": "gamble",
         "hint": "高风险",
-        "check": { "stat": "wlth", "baseChance": 36, "statScale": 0.35, "domain": "money" },
+        "check": {
+          "stat": "wlth",
+          "baseChance": 36,
+          "statScale": 0.35,
+          "domain": "money"
+        },
         "success": {
           "text": "竟然踩中了县城消费爆发点，排队排到门口，一年半真把本钱赚翻了！",
-          "delta": { "wlth": 18, "mind": 5 }
+          "delta": {
+            "wlth": 18,
+            "mind": 5
+          }
         },
         "fail": {
           "text": "加盟品牌总部割完韭菜就跑路，不仅亏了钱还差点和亲戚反目。",
-          "delta": { "wlth": -15, "mind": -6 },
-          "addTags": ["tag_debt_scar"]
+          "delta": {
+            "wlth": -15,
+            "mind": -6
+          },
+          "addTags": [
+            "tag_debt_scar"
+          ]
+        }
+      },
+      {
+        "id": "check_supply_side",
+        "label": "不投加盟店，反而帮表哥谈妥供应链与外卖运营，只拿稳健服务分成",
+        "type": "check",
+        "hint": "商业检定",
+        "check": {
+          "stat": "int",
+          "baseChance": 60,
+          "statScale": 0.45,
+          "domain": "money"
+        },
+        "success": {
+          "text": "零本金风险照样分走利润！表哥夸你脑子活，你保住了钱包又保住了亲情！",
+          "delta": {
+            "wlth": 12,
+            "int": 5,
+            "mind": 6
+          }
+        },
+        "fail": {
+          "text": "操心跑前跑后两周，店开起来后生意平平，好在一分本金没搭进去。",
+          "delta": {
+            "hp": -2,
+            "mind": 3,
+            "wlth": 2
+          }
+        }
+      },
+      {
+        "id": "desp_cursed_anti_pitch",
+        "label": "⚡ 吃过亏的人最懂坑！拿自己的惨痛教训当场给亲戚群上堂防割韭菜课",
+        "type": "desperate",
+        "hint": "负面词条反杀",
+        "req": {
+          "tagsAny": [
+            "tag_debt_scar",
+            "tag_overdraft_chain"
+          ]
+        },
+        "check": {
+          "stat": "mind",
+          "baseChance": 62,
+          "statScale": 0.42,
+          "domain": "social"
+        },
+        "success": {
+          "text": "全家族被你拉住避免了上百万损失！表哥感恩戴德给你包大谢礼，人望飙升！",
+          "delta": {
+            "wlth": 10,
+            "mind": 13,
+            "int": 4
+          },
+          "addTags": [
+            "tag_anti_scam"
+          ]
+        },
+        "fail": {
+          "text": "表哥嫌你泼冷水赌气不说话，直到半年后倒闭才红着眼来找你喝酒道歉。",
+          "delta": {
+            "mind": 6,
+            "int": 4
+          }
         }
       }
     ]
@@ -823,15 +2308,28 @@
         "label": "申请远程办公/停薪留职，去海边试住半年",
         "type": "check",
         "hint": "心态检定",
-        "check": { "stat": "mind", "baseChance": 58, "statScale": 0.45, "domain": "life" },
+        "check": {
+          "stat": "mind",
+          "baseChance": 58,
+          "statScale": 0.45,
+          "domain": "life"
+        },
         "success": {
           "text": "上午看海写代码，下午逛早市买海鲜，你的睡眠和创造力双双回到巅峰！",
-          "delta": { "hp": 11, "mind": 12, "wlth": 2 },
+          "delta": {
+            "hp": 11,
+            "mind": 12,
+            "wlth": 2
+          },
           "logTag": "海边旅居半年重启身心节奏"
         },
         "fail": {
           "text": "住满两个月发现还是离不开大城市的医院和朋友，不过这趟慢生活彻底治好了焦虑。",
-          "delta": { "hp": 7, "mind": 7, "wlth": -3 }
+          "delta": {
+            "hp": 7,
+            "mind": 7,
+            "wlth": -3
+          }
         }
       },
       {
@@ -841,7 +2339,59 @@
         "hint": "稳健",
         "success": {
           "text": "你把海边照片设成电脑桌面，攒钱的动力更加清晰了。",
-          "delta": { "wlth": 11, "hp": -1, "mind": 2 }
+          "delta": {
+            "wlth": 11,
+            "hp": -1,
+            "mind": 2
+          }
+        }
+      },
+      {
+        "id": "gamble_open_nomad_bar",
+        "label": "🔥 干脆在大理古城盘下一间小院开「日咖夜酒」数字游民据点，赌赚自由又赚钱！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "wlth",
+          "baseChance": 42,
+          "statScale": 0.45,
+          "domain": "hustle"
+        },
+        "success": {
+          "text": "成了全国程序员和设计师的朝圣打卡地！一年四季爆满，晒着太阳就把钱赚了！",
+          "delta": {
+            "wlth": 24,
+            "mind": 15,
+            "hp": 5
+          },
+          "addTags": [
+            "tag_social_face"
+          ]
+        },
+        "fail": {
+          "text": "转让费被坑加上淡季冷清到只剩老板自己喝闷酒，半年赔光装修款灰溜溜回城！",
+          "delta": {
+            "wlth": -18,
+            "mind": -8,
+            "hp": -2
+          },
+          "addTags": [
+            "tag_debt_scar"
+          ]
+        }
+      },
+      {
+        "id": "steady_short_trip",
+        "label": "不折腾辞职，趁淡季买张机票去威海看三天海、吃顿海鲜就回血返工",
+        "type": "steady",
+        "hint": "稳健 · 快充",
+        "success": {
+          "text": "低成本微度假性价比拉满，回来干活效率都高了一截。",
+          "delta": {
+            "hp": 6,
+            "mind": 8,
+            "wlth": -2
+          }
         }
       }
     ]
@@ -861,8 +2411,13 @@
         "hint": "稳健",
         "success": {
           "text": "你们互相交换了靠谱的医生、律师和行业资源，比吹一晚牛管用一百倍。",
-          "delta": { "mind": 8, "wlth": 4 },
-          "addTags": ["tag_reliable_network"]
+          "delta": {
+            "mind": 8,
+            "wlth": 4
+          },
+          "addTags": [
+            "tag_reliable_network"
+          ]
         }
       },
       {
@@ -870,15 +2425,76 @@
         "label": "主动攒局撮合上下游同学资源，顺手做个中间人",
         "type": "check",
         "hint": "社交检定",
-        "check": { "stat": "mind", "baseChance": 58, "statScale": 0.45, "domain": "social" },
+        "check": {
+          "stat": "mind",
+          "baseChance": 58,
+          "statScale": 0.45,
+          "domain": "social"
+        },
         "success": {
           "text": "促成两笔实打实的生意合作，大家直夸你局气，从此江湖人脉又厚了一层！",
-          "delta": { "wlth": 13, "mind": 6 },
-          "addTags": ["tag_social_face"]
+          "delta": {
+            "wlth": 13,
+            "mind": 6
+          },
+          "addTags": [
+            "tag_social_face"
+          ]
         },
         "fail": {
           "text": "两边报价没谈拢，不过你热心牵线的口碑已经传开了。",
-          "delta": { "mind": 4, "wlth": 1 }
+          "delta": {
+            "mind": 4,
+            "wlth": 1
+          }
+        }
+      },
+      {
+        "id": "gamble_call_out_fake",
+        "label": "🔥 揭穿主桌那个靠吹牛骗同学集资的「假大佬」，赌成全场英雄还是结仇！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "int",
+          "baseChance": 48,
+          "statScale": 0.48,
+          "domain": "social"
+        },
+        "success": {
+          "text": "三句话戳破他的皮包公司底细！保住了几个老同学的血汗钱，全场敬你三杯！",
+          "delta": {
+            "mind": 14,
+            "wlth": 8,
+            "int": 4
+          },
+          "addTags": [
+            "tag_anti_scam",
+            "tag_social_face"
+          ]
+        },
+        "fail": {
+          "text": "没拿稳实锤反被对方倒打一耙骂你酸葡萄，酒局不欢而散极其尴尬！",
+          "delta": {
+            "mind": -8,
+            "hp": -2
+          },
+          "addTags": [
+            "tag_social_death"
+          ]
+        }
+      },
+      {
+        "id": "steady_skip_feast",
+        "label": "露个面打个招呼、交完份子钱就溜去楼下撸串看电影，绝不陪演戏",
+        "type": "steady",
+        "hint": "稳健 · 自在",
+        "success": {
+          "text": "省出三小时清净和好胃口，成年人最大的自由就是拒绝无效社交。",
+          "delta": {
+            "hp": 5,
+            "mind": 6,
+            "wlth": -1
+          }
         }
       }
     ]
@@ -898,8 +2514,14 @@
         "hint": "稳健",
         "success": {
           "text": "半年后腰围缩水两圈，背也不驼了。体检医生夸你血管年龄比实际小十岁！",
-          "delta": { "hp": 12, "mind": 7, "wlth": -2 },
-          "addTags": ["tag_marathon_body"]
+          "delta": {
+            "hp": 12,
+            "mind": 7,
+            "wlth": -2
+          },
+          "addTags": [
+            "tag_marathon_body"
+          ]
         }
       },
       {
@@ -909,7 +2531,72 @@
         "hint": "稳健",
         "success": {
           "text": "零成本坚持了一整年，腿脚轻快，脑子里还装满了一肚子新知识。",
-          "delta": { "hp": 8, "int": 6, "mind": 5 }
+          "delta": {
+            "hp": 8,
+            "int": 6,
+            "mind": 5
+          }
+        }
+      },
+      {
+        "id": "gamble_ironman_race",
+        "label": "🔥 报个半年后的铁人三项/百公里越野赛逼自己脱胎换骨，赌逆龄还是拉伤！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "hp",
+          "baseChance": 46,
+          "statScale": 0.48,
+          "domain": "health"
+        },
+        "success": {
+          "text": "撞线那一刻泪流满面！肌肉线条与心肺直接碾压二十岁小伙，彻底重塑肉身！",
+          "delta": {
+            "hp": 18,
+            "mind": 13,
+            "wlth": -4
+          },
+          "addTags": [
+            "tag_marathon_body"
+          ],
+          "removeTags": [
+            "tag_subhealth_alarm"
+          ]
+        },
+        "fail": {
+          "text": "赛前加量太猛干伤了半月板，拄着拐杖去上班成了部门反面教材！",
+          "delta": {
+            "hp": -11,
+            "wlth": -6,
+            "mind": -5
+          }
+        }
+      },
+      {
+        "id": "check_coach_partner",
+        "label": "拉部门同事组个午休撸铁小分队，互相打卡监督顺便攒团队凝聚力",
+        "type": "check",
+        "hint": "社交检定",
+        "check": {
+          "stat": "mind",
+          "baseChance": 60,
+          "statScale": 0.42,
+          "domain": "social"
+        },
+        "success": {
+          "text": "半个部门跟着你瘦了下来！连总监都来蹭课，你的职场人缘和体能一起飙升！",
+          "delta": {
+            "hp": 10,
+            "mind": 8,
+            "wlth": 4
+          }
+        },
+        "fail": {
+          "text": "两周后撸铁小分队堕落成了「午休奶茶拼单群」，好歹大家感情变铁了。",
+          "delta": {
+            "hp": 2,
+            "mind": 6
+          }
         }
       }
     ]
@@ -927,17 +2614,34 @@
         "label": "递上辞职信！正式成立一人公司单干",
         "type": "check",
         "hint": "副业检定",
-        "check": { "stat": "wlth", "baseChance": 56, "statScale": 0.42, "domain": "hustle" },
+        "check": {
+          "stat": "wlth",
+          "baseChance": 56,
+          "statScale": 0.42,
+          "domain": "hustle"
+        },
         "success": {
           "text": "解放全部精力后业务翻倍增长！你终于不用再看任何人的排班表了。",
-          "delta": { "wlth": 20, "mind": 10, "hp": 3 },
-          "addTags": ["tag_ai_copilot"],
+          "delta": {
+            "wlth": 20,
+            "mind": 10,
+            "hp": 3
+          },
+          "addTags": [
+            "tag_ai_copilot"
+          ],
           "logTag": "辞职单干，一人公司营收翻倍"
         },
         "fail": {
           "text": "离开平台光环后获客比想象中难，头半年焦头烂额，但勉强站稳了脚跟。",
-          "delta": { "wlth": 5, "mind": -2, "int": 5 },
-          "addTags": ["tag_ai_copilot"]
+          "delta": {
+            "wlth": 5,
+            "mind": -2,
+            "int": 5
+          },
+          "addTags": [
+            "tag_ai_copilot"
+          ]
         }
       },
       {
@@ -947,7 +2651,84 @@
         "hint": "稳健",
         "success": {
           "text": "进可攻退可守，这种「主业交社保、副业挣自由」的配置稳得让人眼红。",
-          "delta": { "wlth": 12, "hp": 3, "mind": 5 }
+          "delta": {
+            "wlth": 12,
+            "hp": 3,
+            "mind": 5
+          }
+        }
+      },
+      {
+        "id": "gamble_scale_borrow",
+        "label": "🔥 辞职还不够！直接借经营贷招五个人把副业猛干成正规公司，赌做大做强！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "wlth",
+          "baseChance": 40,
+          "statScale": 0.45,
+          "domain": "hustle"
+        },
+        "success": {
+          "text": "团队产能爆发接连拿下大客户！年营收直冲千万，彻底告别打工人生！",
+          "delta": {
+            "wlth": 34,
+            "mind": 10,
+            "int": 6,
+            "hp": -6
+          },
+          "addTags": [
+            "tag_ai_copilot"
+          ]
+        },
+        "fail": {
+          "text": "发了半年工资遇上回款逾期，账上差点见底，最后含泪解散团队背了债！",
+          "delta": {
+            "wlth": -22,
+            "hp": -6,
+            "mind": -9
+          },
+          "addTags": [
+            "tag_overdraft_chain",
+            "tag_debt_scar"
+          ]
+        }
+      },
+      {
+        "id": "desp_subhealth_drop_side",
+        "label": "⚡ 每天睡五小时快猝死了！忍痛把副业打包转让变现，换回完整睡眠和本金",
+        "type": "desperate",
+        "hint": "绝境破局 · HP≤44",
+        "req": {
+          "maxStats": {
+            "hp": 44
+          }
+        },
+        "check": {
+          "stat": "wlth",
+          "baseChance": 62,
+          "statScale": 0.4,
+          "domain": "money"
+        },
+        "success": {
+          "text": "居然卖了个漂亮高价！既落袋一笔大钱又把血条拉回安全线，绝妙止盈！",
+          "delta": {
+            "wlth": 18,
+            "hp": 14,
+            "mind": 10
+          },
+          "removeTags": [
+            "tag_subhealth_alarm",
+            "tag_insomnia_curse"
+          ]
+        },
+        "fail": {
+          "text": "折价出手虽有点肉疼，但躺进被窝睡足十小时那一刻觉得值翻了！",
+          "delta": {
+            "wlth": 7,
+            "hp": 11,
+            "mind": 6
+          }
         }
       }
     ]
@@ -965,14 +2746,27 @@
         "label": "清零过往头衔，一头扎进新范式做第一批布道者",
         "type": "check",
         "hint": "科技检定",
-        "check": { "stat": "int", "baseChance": 56, "statScale": 0.5, "domain": "tech" },
+        "check": {
+          "stat": "int",
+          "baseChance": 56,
+          "statScale": 0.5,
+          "domain": "tech"
+        },
         "success": {
           "text": "旧船沉没前你已经开上了新快艇，行业洗牌反倒把你送上了专家席！",
-          "delta": { "int": 12, "wlth": 16, "mind": 6 }
+          "delta": {
+            "int": 12,
+            "wlth": 16,
+            "mind": 6
+          }
         },
         "fail": {
           "text": "新赛道迭代太快踩了两次坑，但你至少没被时代甩下车。",
-          "delta": { "int": 7, "hp": -3, "wlth": 2 }
+          "delta": {
+            "int": 7,
+            "hp": -3,
+            "wlth": 2
+          }
         }
       },
       {
@@ -982,7 +2776,78 @@
         "hint": "稳健",
         "success": {
           "text": "等泡沫破掉后，活下来的稳健派反而捡到了最肥的市场份额。",
-          "delta": { "wlth": 10, "mind": 6, "hp": 2 }
+          "delta": {
+            "wlth": 10,
+            "mind": 6,
+            "hp": 2
+          }
+        }
+      },
+      {
+        "id": "gamble_allin_new_track",
+        "label": "🔥 卖掉旧资产全仓押注新范式上下游标的加创业，赌踩中十年一遇超级大浪！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "int",
+          "baseChance": 42,
+          "statScale": 0.48,
+          "domain": "tech"
+        },
+        "success": {
+          "text": "你成了浪潮之巅的少数赢家！资产与行业话语权瞬间跳升两个量级！",
+          "delta": {
+            "wlth": 32,
+            "int": 11,
+            "mind": 9,
+            "hp": -4
+          }
+        },
+        "fail": {
+          "text": "押错技术路线成了先烈！账户大失血，只能狼狈退回老阵地舔伤口。",
+          "delta": {
+            "wlth": -18,
+            "mind": -8,
+            "hp": -4
+          },
+          "addTags": [
+            "tag_debt_scar"
+          ]
+        }
+      },
+      {
+        "id": "desp_insomnia_research",
+        "label": "⚡ 失眠反成超能力！连熬五个通宵把新范式论文啃透，写出全网最硬核报告",
+        "type": "desperate",
+        "hint": "负面词条反杀",
+        "req": {
+          "tagsAny": [
+            "tag_insomnia_curse",
+            "tag_subhealth_alarm"
+          ]
+        },
+        "check": {
+          "stat": "int",
+          "baseChance": 62,
+          "statScale": 0.45,
+          "domain": "tech"
+        },
+        "success": {
+          "text": "报告一夜爆红十万转发！头部机构争相重金聘你当首席顾问，失眠变印钞机！",
+          "delta": {
+            "int": 14,
+            "wlth": 20,
+            "mind": 8,
+            "hp": -4
+          }
+        },
+        "fail": {
+          "text": "写到凌晨五点心脏砰砰乱跳被迫急刹，发出的半成品反响平平。",
+          "delta": {
+            "int": 6,
+            "hp": -6,
+            "mind": -3
+          }
         }
       }
     ]
@@ -1002,7 +2867,11 @@
         "hint": "稳健 · 治愈",
         "success": {
           "text": "画得歪歪扭扭又怎样？当颜料抹上画布那一刻，你久违地听见了内心大笑的声音。",
-          "delta": { "mind": 12, "hp": 4, "wlth": -3 }
+          "delta": {
+            "mind": 12,
+            "hp": 4,
+            "wlth": -3
+          }
         }
       },
       {
@@ -1010,10 +2879,71 @@
         "label": "带着 #极简清醒 笑着摆手，去公园听一场免费露天音乐会",
         "type": "exclusive",
         "hint": "词条解锁",
-        "req": { "tags": ["tag_minimalist"] },
+        "req": {
+          "tags": [
+            "tag_minimalist"
+          ]
+        },
         "success": {
           "text": "晚风、琴声与不花一分钱的满格松弛感——你已经修炼到了精神富足的境界。",
-          "delta": { "mind": 13, "hp": 5, "wlth": 3 }
+          "delta": {
+            "mind": 13,
+            "hp": 5,
+            "wlth": 3
+          }
+        }
+      },
+      {
+        "id": "check_street_jam",
+        "label": "背上新乐器/画板去公园和陌生年轻人即兴合奏涂鸦，重燃少年社牛魂",
+        "type": "check",
+        "hint": "艺术检定",
+        "check": {
+          "stat": "mind",
+          "baseChance": 60,
+          "statScale": 0.45,
+          "domain": "art"
+        },
+        "success": {
+          "text": "一群 00 后围过来直夸「哥/姐太酷了」！有人拍成短视频居然让你小火一把！",
+          "delta": {
+            "mind": 14,
+            "hp": 5,
+            "wlth": 4
+          }
+        },
+        "fail": {
+          "text": "弹错三个和弦把广场舞大妈带偏了节奏，大伙笑作一团氛围好极了。",
+          "delta": {
+            "mind": 8,
+            "hp": 3
+          }
+        }
+      },
+      {
+        "id": "gamble_rare_collectible",
+        "label": "🔥 咬牙拿下店里镇店的限量大师签名款，赌既满足情怀将来还能升值！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "wlth",
+          "baseChance": 46,
+          "statScale": 0.45,
+          "domain": "money"
+        },
+        "success": {
+          "text": "五年后大师封笔价格翻了三倍！天天摆家里欣赏还顺手赚了一大笔隐形资产！",
+          "delta": {
+            "wlth": 20,
+            "mind": 13
+          }
+        },
+        "fail": {
+          "text": "买回家被另一半追问价格吓得谎报少了个零，结果吃灰半年贬值一半！",
+          "delta": {
+            "wlth": -12,
+            "mind": -4
+          }
         }
       }
     ]
@@ -1031,16 +2961,32 @@
         "label": "主动揽下复盘责任并熬夜帮他把数据完整捞回来",
         "type": "check",
         "hint": "职场检定",
-        "check": { "stat": "int", "baseChance": 62, "statScale": 0.45, "domain": "career" },
+        "check": {
+          "stat": "int",
+          "baseChance": 62,
+          "statScale": 0.45,
+          "domain": "career"
+        },
         "success": {
           "text": "数据完好复原！你既保住了团队士气，也收获了一群死心塌地跟着你干的铁杆嫡系。",
-          "delta": { "mind": 9, "wlth": 6, "hp": -3 },
-          "addTags": ["tag_social_face"]
+          "delta": {
+            "mind": 9,
+            "wlth": 6,
+            "hp": -3
+          },
+          "addTags": [
+            "tag_social_face"
+          ]
         },
         "fail": {
           "text": "挨了老板一顿批，但那个实习生后来跳槽成总监时，第一个把大单子交给了你。",
-          "delta": { "mind": 7, "wlth": -2 },
-          "addTags": ["tag_reliable_network"]
+          "delta": {
+            "mind": 7,
+            "wlth": -2
+          },
+          "addTags": [
+            "tag_reliable_network"
+          ]
         }
       },
       {
@@ -1050,7 +2996,54 @@
         "hint": "稳健",
         "success": {
           "text": "对事不对人，团队工程规范上了一个大台阶。",
-          "delta": { "int": 6, "mind": 4 }
+          "delta": {
+            "int": 6,
+            "mind": 4
+          }
+        }
+      },
+      {
+        "id": "gamble_push_reform",
+        "label": "🔥 借机在全员会当众质问大老板「为什么没有测试隔离」，赌立威还是被穿小鞋！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "mind",
+          "baseChance": 44,
+          "statScale": 0.48,
+          "domain": "career"
+        },
+        "success": {
+          "text": "大老板愣了两秒拍案叫好，当场授权你主持全公司工程基建升级加薪 25%！",
+          "delta": {
+            "wlth": 18,
+            "int": 6,
+            "mind": 12
+          },
+          "addTags": [
+            "tag_social_face"
+          ]
+        },
+        "fail": {
+          "text": "大老板当场黑脸说你「不顾大局」，年底绩效直接降档，职场政治给你上了沉重一课！",
+          "delta": {
+            "wlth": -8,
+            "mind": -9
+          }
+        }
+      },
+      {
+        "id": "steady_teach_quietly",
+        "label": "悄悄教实习生写好事故报告与回滚脚本，陪他自己体面扛过去",
+        "type": "steady",
+        "hint": "稳健 · 育人",
+        "success": {
+          "text": "授人以鱼不如授人以渔，小伙子眼眶发红鞠了一躬，迅速成长成你的得力干将。",
+          "delta": {
+            "mind": 8,
+            "int": 4,
+            "hp": 2
+          }
         }
       }
     ]
@@ -1070,7 +3063,11 @@
         "hint": "稳健 · 减压",
         "success": {
           "text": "无债一身轻！走出大厅那一刻，你觉得空气比平时甜了三倍。",
-          "delta": { "mind": 13, "hp": 5, "wlth": 6 },
+          "delta": {
+            "mind": 13,
+            "hp": 5,
+            "wlth": 6
+          },
           "logTag": "45岁一键清零房贷无债一身轻"
         }
       },
@@ -1079,15 +3076,97 @@
         "label": "保留低息贷款，拿现金重仓押注行业龙头股权",
         "type": "gamble",
         "hint": "高风险",
-        "check": { "stat": "wlth", "baseChance": 48, "statScale": 0.45, "domain": "money" },
+        "check": {
+          "stat": "wlth",
+          "baseChance": 48,
+          "statScale": 0.45,
+          "domain": "money"
+        },
         "success": {
           "text": "三年后标的翻倍退出！资本复利的齿轮彻底替你转了起来。",
-          "delta": { "wlth": 28, "mind": 6 },
+          "delta": {
+            "wlth": 28,
+            "mind": 6
+          },
           "logTag": "重仓行业股权翻倍退出"
         },
         "fail": {
           "text": "遇上行业估值腰斩，账面浮亏让你失眠了两个月，还好主业现金流稳住了局。",
-          "delta": { "wlth": -12, "mind": -6, "hp": -3 }
+          "delta": {
+            "wlth": -12,
+            "mind": -6,
+            "hp": -3
+          }
+        }
+      },
+      {
+        "id": "check_split_half",
+        "label": "一半提前还贷降月供，一半配稳健红利资产，攻守平衡睡得香",
+        "type": "check",
+        "hint": "理财检定",
+        "check": {
+          "stat": "int",
+          "baseChance": 62,
+          "statScale": 0.45,
+          "domain": "money"
+        },
+        "success": {
+          "text": "月供压力腰斩，红利分红刚好覆盖日常水电物业，现金流丝滑得像教科书！",
+          "delta": {
+            "wlth": 14,
+            "mind": 9,
+            "hp": 4
+          },
+          "addTags": [
+            "tag_compound_mind"
+          ]
+        },
+        "fail": {
+          "text": "手续跑了三趟银行略微折腾，好在整体配置依然稳妥无大碍。",
+          "delta": {
+            "wlth": 8,
+            "mind": 5
+          }
+        }
+      },
+      {
+        "id": "desp_debt_clear_flip",
+        "label": "⚡ 早就背着循环贷喘不过气！一咬牙卖车清债重构家庭财务，彻底斩断利息黑洞",
+        "type": "desperate",
+        "hint": "负面词条反杀",
+        "req": {
+          "tagsAny": [
+            "tag_overdraft_chain",
+            "tag_debt_scar"
+          ]
+        },
+        "check": {
+          "stat": "wlth",
+          "baseChance": 64,
+          "statScale": 0.4,
+          "domain": "money"
+        },
+        "success": {
+          "text": "断臂求生清掉所有高息债务！每月瞬间多出大把活钱，整个人脱胎换骨！",
+          "delta": {
+            "wlth": 16,
+            "mind": 15,
+            "hp": 6
+          },
+          "removeTags": [
+            "tag_overdraft_chain"
+          ]
+        },
+        "fail": {
+          "text": "二手车折价狠了点，但总算甩掉了最毒的债务循环，松了口气。",
+          "delta": {
+            "wlth": 4,
+            "mind": 9,
+            "hp": 3
+          },
+          "removeTags": [
+            "tag_overdraft_chain"
+          ]
         }
       }
     ]

@@ -16,8 +16,13 @@
         "hint": "伏笔 · 义气",
         "success": {
           "text": "他用蓝黑圆珠笔在作业本撕页上认真签了名。你啃了一个月馒头，但心里滚烫。",
-          "delta": { "wlth": -7, "mind": 6 },
-          "addTags": ["tag_roommate_debt"],
+          "delta": {
+            "wlth": -7,
+            "mind": 6
+          },
+          "addTags": [
+            "tag_roommate_debt"
+          ],
           "logTag": "借压岁钱给同桌"
         }
       },
@@ -26,17 +31,33 @@
         "label": "只借一半，顺便帮他在电脑城砍价",
         "type": "check",
         "hint": "社交检定",
-        "check": { "stat": "mind", "baseChance": 60, "statScale": 0.45, "domain": "social" },
+        "check": {
+          "stat": "mind",
+          "baseChance": 60,
+          "statScale": 0.45,
+          "domain": "social"
+        },
         "success": {
           "text": "你们俩在华强北式电脑城和摊主斗智斗勇，省出一半钱还抱回一台神机。",
-          "delta": { "wlth": -3, "int": 4, "mind": 5 },
-          "addTags": ["tag_roommate_debt"],
+          "delta": {
+            "wlth": -3,
+            "int": 4,
+            "mind": 5
+          },
+          "addTags": [
+            "tag_roommate_debt"
+          ],
           "logTag": "帮同桌电脑城淘货"
         },
         "fail": {
           "text": "摊主嘴太溜，差点买到翻新货。好歹保住了本金，俩人蹲路边喝了瓶汽水。",
-          "delta": { "wlth": -4, "mind": 2 },
-          "addTags": ["tag_roommate_debt"]
+          "delta": {
+            "wlth": -4,
+            "mind": 2
+          },
+          "addTags": [
+            "tag_roommate_debt"
+          ]
         }
       },
       {
@@ -46,7 +67,45 @@
         "hint": "稳健",
         "success": {
           "text": "你客气地拒绝了。亲兄弟明算账，从小你就懂得守住自己的现金流。",
-          "delta": { "wlth": 5, "mind": -1 }
+          "delta": {
+            "wlth": 5,
+            "mind": -1
+          }
+        }
+      },
+      {
+        "id": "bet_board_flip",
+        "label": "🔥 借钱顺便签「五五分红协议」，赌他装机倒卖赚翻",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 伏笔",
+        "check": {
+          "stat": "wlth",
+          "baseChance": 44,
+          "statScale": 0.45,
+          "domain": "hustle"
+        },
+        "success": {
+          "text": "你俩倒腾二手电脑主板竟在全校男生宿舍卖疯了！连本带利翻三倍，还结成死党。",
+          "delta": {
+            "wlth": 12,
+            "mind": 6,
+            "int": 4
+          },
+          "addTags": [
+            "tag_roommate_debt"
+          ],
+          "logTag": "拉同桌倒卖二手主板赚翻"
+        },
+        "fail": {
+          "text": "买到一块烧焦电容的矿板，血本无归，但同桌咬牙把借条翻倍重签了一份。",
+          "delta": {
+            "wlth": -9,
+            "mind": -3
+          },
+          "addTags": [
+            "tag_roommate_debt",
+            "tag_debt_scar"
+          ]
         }
       }
     ]
@@ -66,17 +125,33 @@
         "label": "花零花钱租最便宜的虚拟主机上线",
         "type": "check",
         "hint": "智识检定 · 伏笔",
-        "check": { "stat": "int", "baseChance": 58, "statScale": 0.5, "domain": "tech" },
+        "check": {
+          "stat": "int",
+          "baseChance": 58,
+          "statScale": 0.5,
+          "domain": "tech"
+        },
         "success": {
           "text": "小站一夜之间在年级 QQ 群刷屏，挂的小广告居然赚回了你的第一顿肯德基。",
-          "delta": { "int": 7, "wlth": 5, "hp": -2 },
-          "addTags": ["tag_bbs_site"],
+          "delta": {
+            "int": 7,
+            "wlth": 5,
+            "hp": -2
+          },
+          "addTags": [
+            "tag_bbs_site"
+          ],
           "logTag": "搭起人生第一个独立小站"
         },
         "fail": {
           "text": "服务器被同学刷崩了三次，但你硬是熬夜修好了配置，留下了小站的火种。",
-          "delta": { "int": 4, "hp": -3 },
-          "addTags": ["tag_bbs_site"]
+          "delta": {
+            "int": 4,
+            "hp": -3
+          },
+          "addTags": [
+            "tag_bbs_site"
+          ]
         }
       },
       {
@@ -86,7 +161,78 @@
         "hint": "稳健",
         "success": {
           "text": "快乐是当场兑现的！虽然微机老师拔了网线，但你们笑了一整周。",
-          "delta": { "mind": 7, "hp": -1 }
+          "delta": {
+            "mind": 7,
+            "hp": -1
+          }
+        }
+      },
+      {
+        "id": "vip_crack_gamble",
+        "label": "🔥 给小站挂「一元会员区」卖全校期末押题，赌不被网管封",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 伏笔",
+        "check": {
+          "stat": "int",
+          "baseChance": 45,
+          "statScale": 0.48,
+          "domain": "hustle"
+        },
+        "success": {
+          "text": "考前一夜涌进三百个付费会员！你靠小学生式商业闭环净赚一笔零花钱巨款。",
+          "delta": {
+            "wlth": 14,
+            "int": 6,
+            "mind": 5
+          },
+          "addTags": [
+            "tag_bbs_site"
+          ],
+          "logTag": "机房地下小站靠押题会员日进斗金"
+        },
+        "fail": {
+          "text": "教导主任顺着网线查到了你的工位，全校通报批评，但你成了机房传奇黑客。",
+          "delta": {
+            "wlth": -3,
+            "mind": -5,
+            "int": 5
+          },
+          "addTags": [
+            "tag_bbs_site",
+            "tag_social_death"
+          ]
+        }
+      },
+      {
+        "id": "steal_admin_root",
+        "label": "趁微机老师去泡茶，给全班电脑悄悄装上局域网聊天室",
+        "type": "check",
+        "hint": "社交检定",
+        "check": {
+          "stat": "int",
+          "baseChance": 58,
+          "statScale": 0.45,
+          "domain": "social"
+        },
+        "success": {
+          "text": "全年级都在你的内网聊天室传纸条！你一夜成了学校隐形社交中心。",
+          "delta": {
+            "int": 5,
+            "mind": 8
+          },
+          "addTags": [
+            "tag_reliable_network"
+          ]
+        },
+        "fail": {
+          "text": "忘了关广播进程，老师电脑弹出十条吐槽他的消息，你当场社死但全班封你为神。",
+          "delta": {
+            "mind": 2,
+            "hp": -2
+          },
+          "addTags": [
+            "tag_social_death"
+          ]
         }
       }
     ]
@@ -108,8 +254,13 @@
         "hint": "伏笔 · 科技",
         "success": {
           "text": "他在你草稿纸上画了个古怪的拓扑图。虽然现在像天书，但你把 U 盘锁进了铁盒。",
-          "delta": { "int": 6, "mind": 3 },
-          "addTags": ["tag_mystery_usb"],
+          "delta": {
+            "int": 6,
+            "mind": 3
+          },
+          "addTags": [
+            "tag_mystery_usb"
+          ],
           "logTag": "收下怪才同桌的加密U盘"
         }
       },
@@ -118,17 +269,85 @@
         "label": "当晚回家就尝试暴力破解看看",
         "type": "check",
         "hint": "智识检定",
-        "check": { "stat": "int", "baseChance": 48, "statScale": 0.55, "domain": "tech" },
+        "check": {
+          "stat": "int",
+          "baseChance": 48,
+          "statScale": 0.55,
+          "domain": "tech"
+        },
         "success": {
           "text": "你没破开核心区，却顺手学会了加密原理，还发现表层藏着一份超前的算法笔记。",
-          "delta": { "int": 11, "hp": -3 },
-          "addTags": ["tag_mystery_usb"],
+          "delta": {
+            "int": 11,
+            "hp": -3
+          },
+          "addTags": [
+            "tag_mystery_usb"
+          ],
           "logTag": "半夜研究加密U盘开窍"
         },
         "fail": {
           "text": "把家里台式机搞蓝屏了，被老爸拎着拖鞋追了两条街。好在 U 盘完好无损。",
-          "delta": { "int": 3, "mind": -2, "hp": -1 },
-          "addTags": ["tag_mystery_usb"]
+          "delta": {
+            "int": 3,
+            "mind": -2,
+            "hp": -1
+          },
+          "addTags": [
+            "tag_mystery_usb"
+          ]
+        }
+      },
+      {
+        "id": "sell_hint_gamble",
+        "label": "🔥 把表层加密题发到极客论坛悬赏破译，赌钓出大佬",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 伏笔",
+        "check": {
+          "stat": "int",
+          "baseChance": 46,
+          "statScale": 0.5,
+          "domain": "tech"
+        },
+        "success": {
+          "text": "真引来一位硅谷匿名大神私信指点你两小时，还顺手给你打了笔技术赏金！",
+          "delta": {
+            "int": 13,
+            "wlth": 10,
+            "mind": 5
+          },
+          "addTags": [
+            "tag_mystery_usb"
+          ],
+          "logTag": "悬赏破译U盘竟钓出海外大神"
+        },
+        "fail": {
+          "text": "帖子里涌进一堆脚本小子把你邮箱塞爆，熬了两宿才清理完，但U盘越发神秘。",
+          "delta": {
+            "hp": -4,
+            "mind": -4,
+            "int": 4
+          },
+          "addTags": [
+            "tag_mystery_usb",
+            "tag_insomnia_curse"
+          ]
+        }
+      },
+      {
+        "id": "backup_two_copies",
+        "label": "找网吧老板帮忙刻两张光盘冷备份，自己顺便蹭学装系统",
+        "type": "steady",
+        "hint": "稳健 · 备灾",
+        "success": {
+          "text": "两份备份藏在床板和词典里，你还顺带学会了重装系统帮邻居赚零花钱。",
+          "delta": {
+            "int": 5,
+            "wlth": 4
+          },
+          "addTags": [
+            "tag_mystery_usb"
+          ]
         }
       }
     ]
@@ -150,8 +369,13 @@
         "hint": "伏笔 · 觉者",
         "success": {
           "text": "你在扉页歪歪扭扭写下：「不想活成 PPT 里的一行字。」那一晚的风像自由的味道。",
-          "delta": { "mind": 8, "int": 2 },
-          "addTags": ["tag_old_diary"],
+          "delta": {
+            "mind": 8,
+            "int": 2
+          },
+          "addTags": [
+            "tag_old_diary"
+          ],
           "logTag": "在停电夜写下旧日记本"
         }
       },
@@ -160,17 +384,32 @@
         "label": "在课桌和本子上狂涂一顶三尖皇冠",
         "type": "check",
         "hint": "艺术检定",
-        "check": { "stat": "mind", "baseChance": 60, "statScale": 0.45, "domain": "art" },
+        "check": {
+          "stat": "mind",
+          "baseChance": 60,
+          "statScale": 0.45,
+          "domain": "art"
+        },
         "success": {
           "text": "停电结束灯光亮起，前排女生回头说你画得像纽约街头艺术家。你把这页纸好好夹进了日记本。",
-          "delta": { "mind": 10, "int": 3 },
-          "addTags": ["tag_old_diary"],
+          "delta": {
+            "mind": 10,
+            "int": 3
+          },
+          "addTags": [
+            "tag_old_diary"
+          ],
           "logTag": "在停电夜画出三尖皇冠"
         },
         "fail": {
           "text": "刚画完就被巡堂教导主任逮了个正着，罚写八百字检讨，但本子被你藏进了书包夹层。",
-          "delta": { "mind": 3, "int": 2 },
-          "addTags": ["tag_old_diary"]
+          "delta": {
+            "mind": 3,
+            "int": 2
+          },
+          "addTags": [
+            "tag_old_diary"
+          ]
         }
       },
       {
@@ -180,7 +419,46 @@
         "hint": "稳健",
         "success": {
           "text": "别人浪漫你在提分，停电二十分钟你硬生生啃下了四十个单词。",
-          "delta": { "int": 7, "hp": -2, "mind": -1 }
+          "delta": {
+            "int": 7,
+            "hp": -2,
+            "mind": -1
+          }
+        }
+      },
+      {
+        "id": "rooftop_shout_gamble",
+        "label": "🔥 冲出教室在走廊带头合唱摇滚，赌全校一起造反停课",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 伏笔",
+        "check": {
+          "stat": "mind",
+          "baseChance": 46,
+          "statScale": 0.45,
+          "domain": "art"
+        },
+        "success": {
+          "text": "四层教学楼齐刷刷亮起手电筒跟你大合唱！连班主任都忍不住拍手，那一夜封神！",
+          "delta": {
+            "mind": 15,
+            "hp": 3
+          },
+          "addTags": [
+            "tag_old_diary",
+            "tag_street_chorus"
+          ],
+          "logTag": "停电夜带领全校教学楼大合唱"
+        },
+        "fail": {
+          "text": "刚唱完两句来电了，全班鸦雀无声只剩你破音回荡，被罚站在黑板旁写检讨。",
+          "delta": {
+            "mind": -5,
+            "int": 2
+          },
+          "addTags": [
+            "tag_old_diary",
+            "tag_social_death"
+          ]
         }
       }
     ]
@@ -202,8 +480,13 @@
         "hint": "伏笔 · 传家",
         "success": {
           "text": "你听见表芯里细密笃定的滴答声，仿佛握住了跨越几十年的时间锚点。",
-          "delta": { "mind": 6, "hp": 3 },
-          "addTags": ["tag_grandpa_watch"],
+          "delta": {
+            "mind": 6,
+            "hp": 3
+          },
+          "addTags": [
+            "tag_grandpa_watch"
+          ],
           "logTag": "继承外公的老机械表"
         }
       },
@@ -214,9 +497,81 @@
         "hint": "稳健",
         "success": {
           "text": "外公眯着眼讲了一下午七十年代的厂区旧事，你记下了表背那串神秘编号。",
-          "delta": { "mind": 8, "int": 4 },
-          "addTags": ["tag_grandpa_watch"],
+          "delta": {
+            "mind": 8,
+            "int": 4
+          },
+          "addTags": [
+            "tag_grandpa_watch"
+          ],
           "logTag": "记下外公机械表的编号"
+        }
+      },
+      {
+        "id": "disassemble_watch",
+        "label": "🔥 手痒拿螺丝刀拆开后盖研究机芯，赌能自己调快慢针",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 伏笔",
+        "check": {
+          "stat": "int",
+          "baseChance": 45,
+          "statScale": 0.5,
+          "domain": "tech"
+        },
+        "success": {
+          "text": "你竟然无师自通修准了日误差！外公惊掉下巴，又偷偷塞给你一笔压箱底私房钱。",
+          "delta": {
+            "int": 11,
+            "wlth": 10,
+            "mind": 6
+          },
+          "addTags": [
+            "tag_grandpa_watch"
+          ]
+        },
+        "fail": {
+          "text": "一根游丝崩飞进地板缝，找了三小时才请修表师傅救回来，零花钱全赔进去了。",
+          "delta": {
+            "wlth": -6,
+            "mind": -4,
+            "int": 3
+          },
+          "addTags": [
+            "tag_grandpa_watch"
+          ]
+        }
+      },
+      {
+        "id": "pawn_appraise",
+        "label": "顺路去旧货市场找老掌柜估个价，顺便摸清古董水深",
+        "type": "check",
+        "hint": "理财检定",
+        "check": {
+          "stat": "wlth",
+          "baseChance": 58,
+          "statScale": 0.45,
+          "domain": "money"
+        },
+        "success": {
+          "text": "一眼识破贩子想低价骗表的话术，你抱着表转身就走，防骗意识飙升。",
+          "delta": {
+            "int": 5,
+            "mind": 5
+          },
+          "addTags": [
+            "tag_grandpa_watch",
+            "tag_anti_scam"
+          ]
+        },
+        "fail": {
+          "text": "被贩子忽悠得心惊肉跳差点贱卖，幸好最后一刻舍不得外公没松手。",
+          "delta": {
+            "mind": -2,
+            "int": 3
+          },
+          "addTags": [
+            "tag_grandpa_watch"
+          ]
         }
       }
     ]
@@ -236,7 +591,11 @@
         "hint": "稳健",
         "success": {
           "text": "虽然听得太阳穴突突跳，但下学期摸底考你顺手拿了全班第一。",
-          "delta": { "int": 8, "mind": -2, "hp": -1 }
+          "delta": {
+            "int": 8,
+            "mind": -2,
+            "hp": -1
+          }
         }
       },
       {
@@ -244,14 +603,27 @@
         "label": "花两块钱买币，用八神庵一币通关",
         "type": "check",
         "hint": "心态检定",
-        "check": { "stat": "mind", "baseChance": 55, "statScale": 0.45, "domain": "social" },
+        "check": {
+          "stat": "mind",
+          "baseChance": 55,
+          "statScale": 0.45,
+          "domain": "social"
+        },
         "success": {
           "text": "围观小学生奉你为巷口战神，你的反应速度和抗压心态同时拉满。",
-          "delta": { "mind": 9, "hp": 2, "wlth": -1 }
+          "delta": {
+            "mind": 9,
+            "hp": 2,
+            "wlth": -1
+          }
         },
         "fail": {
           "text": "刚搓出大招就被路过的大姨认了出来，回家喜提一顿竹笋炒肉。",
-          "delta": { "hp": -3, "mind": -2, "int": 2 }
+          "delta": {
+            "hp": -3,
+            "mind": -2,
+            "int": 2
+          }
         }
       },
       {
@@ -259,15 +631,75 @@
         "label": "手抄出招表，五毛一张卖给同学",
         "type": "gamble",
         "hint": "高风险",
-        "check": { "stat": "wlth", "baseChance": 50, "statScale": 0.45, "domain": "hustle" },
+        "check": {
+          "stat": "wlth",
+          "baseChance": 50,
+          "statScale": 0.45,
+          "domain": "hustle"
+        },
         "success": {
           "text": "半小时卖光二十份！你发现了人生第一条商业定律：卖铲子比挖矿稳。",
-          "delta": { "wlth": 9, "int": 3, "mind": 3 },
+          "delta": {
+            "wlth": 9,
+            "int": 3,
+            "mind": 3
+          },
           "logTag": "小学卖手抄出招表赚第一桶金"
         },
         "fail": {
           "text": "班主任没收了全部库存，还在家长会上点名表扬了你的「商业头脑」。",
-          "delta": { "wlth": -2, "mind": -4, "int": 2 }
+          "delta": {
+            "wlth": -2,
+            "mind": -4,
+            "int": 2
+          }
+        }
+      },
+      {
+        "id": "desp_arcade_bet",
+        "label": "⚡ 穷疯了！押上全部早餐钱跟街机厅老大打拳皇擂台赛",
+        "type": "desperate",
+        "hint": "绝境破局 · WLTH≤26",
+        "req": {
+          "maxStats": {
+            "wlth": 26
+          }
+        },
+        "check": {
+          "stat": "mind",
+          "baseChance": 52,
+          "statScale": 0.45,
+          "domain": "hustle"
+        },
+        "success": {
+          "text": "残血反杀一穿三！整条街小学生凑的彩头全归你，还顺手赢了一箱冰汽水！",
+          "delta": {
+            "wlth": 16,
+            "mind": 10,
+            "hp": 2
+          }
+        },
+        "fail": {
+          "text": "被对手草薙京无限连按在地上摩擦，早餐钱全飞了，饿着肚子走回家。",
+          "delta": {
+            "wlth": -5,
+            "hp": -4,
+            "mind": -4
+          }
+        }
+      },
+      {
+        "id": "split_half_day",
+        "label": "上午去奥数班抄完公式，下午溜去街机厅当军师蹭玩",
+        "type": "steady",
+        "hint": "稳健 · 两头占",
+        "success": {
+          "text": "既没花一分币钱又没落下作业，端水大师的基因从小觉醒。",
+          "delta": {
+            "int": 4,
+            "mind": 5,
+            "wlth": 2
+          }
         }
       }
     ]
@@ -287,7 +719,10 @@
         "hint": "稳健",
         "success": {
           "text": "老爸愣了两秒，没发火，反而给你切了盘苹果。你学会了用方案代替狡辩。",
-          "delta": { "int": 6, "mind": 4 }
+          "delta": {
+            "int": 6,
+            "mind": 4
+          }
         }
       },
       {
@@ -295,14 +730,84 @@
         "label": "苦练老爸狂草签名，搏一把蒙混过关",
         "type": "gamble",
         "hint": "高风险",
-        "check": { "stat": "int", "baseChance": 48, "statScale": 0.4, "domain": "art" },
+        "check": {
+          "stat": "int",
+          "baseChance": 48,
+          "statScale": 0.4,
+          "domain": "art"
+        },
         "success": {
           "text": "笔锋凌厉到连老爸本人看了都要迟疑三秒。你不仅过关，书法水平还莫名提升了。",
-          "delta": { "mind": 6, "int": 4 }
+          "delta": {
+            "mind": 6,
+            "int": 4
+          }
         },
         "fail": {
           "text": "把老爸的名字写错了一个偏旁。那晚客厅的空气冷得像西伯利亚。",
-          "delta": { "hp": -3, "mind": -5 }
+          "delta": {
+            "hp": -3,
+            "mind": -5
+          }
+        }
+      },
+      {
+        "id": "bribe_mom_check",
+        "label": "先帮老妈洗完积攒三天的碗，趁她夸你时递上试卷",
+        "type": "check",
+        "hint": "社交检定",
+        "check": {
+          "stat": "mind",
+          "baseChance": 62,
+          "statScale": 0.45,
+          "domain": "social"
+        },
+        "success": {
+          "text": "情感铺垫满分！老妈叹了口气签了字，还额外给你煮了碗加蛋夜宵。",
+          "delta": {
+            "mind": 7,
+            "hp": 3,
+            "int": 2
+          }
+        },
+        "fail": {
+          "text": "老妈一眼看穿「无事献殷勤」，碗也洗了训也挨了，惨遭双倍打击。",
+          "delta": {
+            "mind": -4,
+            "hp": -2
+          }
+        }
+      },
+      {
+        "id": "make_bet_next_exam",
+        "label": "🔥 跟老爸立下军令状：下次进前十奖励翻倍，没进没收电脑",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "int",
+          "baseChance": 46,
+          "statScale": 0.5,
+          "domain": "study"
+        },
+        "success": {
+          "text": "背水一战疯狂刷题一个月，期末直接杀进年级前五！老爸愿赌服输买下心仪大件！",
+          "delta": {
+            "int": 13,
+            "wlth": 10,
+            "mind": 7,
+            "hp": -3
+          }
+        },
+        "fail": {
+          "text": "差两名没进前十，电脑网线被剪，整晚盯着天花板睡不着觉。",
+          "delta": {
+            "int": 4,
+            "mind": -6,
+            "hp": -3
+          },
+          "addTags": [
+            "tag_insomnia_curse"
+          ]
         }
       }
     ]
@@ -320,15 +825,29 @@
         "label": "低价收普卡凑整套，高价卖给土豪同学",
         "type": "check",
         "hint": "理财检定",
-        "check": { "stat": "wlth", "baseChance": 56, "statScale": 0.5, "domain": "money" },
+        "check": {
+          "stat": "wlth",
+          "baseChance": 56,
+          "statScale": 0.5,
+          "domain": "money"
+        },
         "success": {
           "text": "你靠做市商差价净赚翻倍，提前二十年领悟了流动性溢价。",
-          "delta": { "wlth": 10, "int": 3 },
-          "addTags": ["tag_compound_mind"]
+          "delta": {
+            "wlth": 10,
+            "int": 3
+          },
+          "addTags": [
+            "tag_compound_mind"
+          ]
         },
         "fail": {
           "text": "刚囤满抽屉，学校宣布禁止带卡入校。你吃了一整个月干脆面渣。",
-          "delta": { "wlth": -4, "hp": -2, "int": 3 }
+          "delta": {
+            "wlth": -4,
+            "hp": -2,
+            "int": 3
+          }
         }
       },
       {
@@ -336,14 +855,26 @@
         "label": "全买干脆面，当场暴力拆包搏闪卡",
         "type": "gamble",
         "hint": "高风险",
-        "check": { "stat": "mind", "baseChance": 42, "statScale": 0.35, "domain": "hustle" },
+        "check": {
+          "stat": "mind",
+          "baseChance": 42,
+          "statScale": 0.35,
+          "domain": "hustle"
+        },
         "success": {
           "text": "最后一包金光闪现！全操场围过来尖叫，你第一次尝到了欧皇的眩晕感。",
-          "delta": { "wlth": 12, "mind": 8 }
+          "delta": {
+            "wlth": 12,
+            "mind": 8
+          }
         },
         "fail": {
           "text": "开了三十包全是大路货，晚上吃面吃到上火流鼻血。",
-          "delta": { "wlth": -5, "hp": -3, "mind": -3 }
+          "delta": {
+            "wlth": -5,
+            "hp": -3,
+            "mind": -3
+          }
         }
       },
       {
@@ -353,7 +884,38 @@
         "hint": "稳健",
         "success": {
           "text": "空调免费、书也免费，你在书店地板上读完了三大套名著和科幻。",
-          "delta": { "int": 6, "mind": 4, "wlth": 2 }
+          "delta": {
+            "int": 6,
+            "mind": 4,
+            "wlth": 2
+          }
+        }
+      },
+      {
+        "id": "print_fake_tips",
+        "label": "🔥 找老板谈「帮推销干脆面换免费抽十包」，玩空手套白狼",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "mind",
+          "baseChance": 48,
+          "statScale": 0.45,
+          "domain": "hustle"
+        },
+        "success": {
+          "text": "你帮小卖部写了个「买五送一」大字报，老板乐坏了直接分你一盒闪卡抽！",
+          "delta": {
+            "wlth": 14,
+            "mind": 6,
+            "int": 4
+          }
+        },
+        "fail": {
+          "text": "大字报引来校门口城管巡查，老板黑着脸把你轰出了小卖部。",
+          "delta": {
+            "mind": -5,
+            "wlth": -2
+          }
         }
       }
     ]
@@ -371,14 +933,25 @@
         "label": "匀速调整呼吸，咬牙跑进满分线",
         "type": "check",
         "hint": "健康检定",
-        "check": { "stat": "hp", "baseChance": 56, "statScale": 0.5, "domain": "health" },
+        "check": {
+          "stat": "hp",
+          "baseChance": 56,
+          "statScale": 0.5,
+          "domain": "health"
+        },
         "success": {
           "text": "最后两百米你竟然冲出了顺风感，自此养成了定期出汗的习惯。",
-          "delta": { "hp": 9, "mind": 4 }
+          "delta": {
+            "hp": 9,
+            "mind": 4
+          }
         },
         "fail": {
           "text": "跑完直接蹲在草坪上怀疑人生，但底子到底还是练出来一点。",
-          "delta": { "hp": 3, "mind": -1 }
+          "delta": {
+            "hp": 3,
+            "mind": -1
+          }
         }
       },
       {
@@ -388,7 +961,84 @@
         "hint": "稳健",
         "success": {
           "text": "校医一眼看穿你的演技，顺手塞给你两颗维C片让你躺够半节课。",
-          "delta": { "mind": 5, "hp": 1 }
+          "delta": {
+            "mind": 5,
+            "hp": 1
+          }
+        }
+      },
+      {
+        "id": "sprint_bet_gamble",
+        "label": "🔥 和体育委员打赌一瓶脉动：最后两百米全速冲刺拼第一",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "hp",
+          "baseChance": 44,
+          "statScale": 0.5,
+          "domain": "health"
+        },
+        "success": {
+          "text": "你居然真在终点线前反超了体委！全班欢呼，体委愿赌服输连请一周饮料！",
+          "delta": {
+            "hp": 13,
+            "mind": 9,
+            "wlth": 3
+          }
+        },
+        "fail": {
+          "text": "冲太猛岔气直接跪在塑胶跑道干呕，成了体委一整个学期的笑柄。",
+          "delta": {
+            "hp": -6,
+            "mind": -5
+          },
+          "addTags": [
+            "tag_social_death"
+          ]
+        }
+      },
+      {
+        "id": "help_timer_steady",
+        "label": "主动帮体育老师掐秒表记成绩，顺便摸清免测规则",
+        "type": "steady",
+        "hint": "稳健 · 社交",
+        "success": {
+          "text": "老师夸你靠谱，补测时手一松给你卡线过了，还白赚了人情。",
+          "delta": {
+            "mind": 5,
+            "int": 4
+          }
+        }
+      },
+      {
+        "id": "desp_low_hp_second_wind",
+        "label": "⚡ 残血硬扛！带着低体力状态死咬牙跑完，逼出二次呼吸",
+        "type": "desperate",
+        "hint": "绝境破局 · HP≤46",
+        "req": {
+          "maxStats": {
+            "hp": 46
+          }
+        },
+        "check": {
+          "stat": "mind",
+          "baseChance": 55,
+          "statScale": 0.45,
+          "domain": "health"
+        },
+        "success": {
+          "text": "突破极点后浑身发热像打通任督二脉！从此体能质变，再也不怕长跑！",
+          "delta": {
+            "hp": 15,
+            "mind": 8
+          }
+        },
+        "fail": {
+          "text": "眼前一黑被抬进医务室喝葡萄糖，换来全班女生排队探望。",
+          "delta": {
+            "hp": -4,
+            "mind": 5
+          }
         }
       }
     ]
@@ -408,7 +1058,10 @@
         "hint": "稳健 · 智识",
         "success": {
           "text": "虽然电磁学让人头秃，但严密的逻辑训练给了你一把拆解世界的扳手。",
-          "delta": { "int": 9, "hp": -2 }
+          "delta": {
+            "int": 9,
+            "hp": -2
+          }
         }
       },
       {
@@ -418,7 +1071,10 @@
         "hint": "稳健 · 心态",
         "success": {
           "text": "你读懂了社会结构的纹理，也练就了一手写什么都能让人共情的笔杆子。",
-          "delta": { "mind": 8, "int": 4 }
+          "delta": {
+            "mind": 8,
+            "int": 4
+          }
         }
       },
       {
@@ -426,15 +1082,56 @@
         "label": "冲信息学/物理竞赛，博一个降分通道",
         "type": "gamble",
         "hint": "高风险",
-        "check": { "stat": "int", "baseChance": 48, "statScale": 0.5, "domain": "study" },
+        "check": {
+          "stat": "int",
+          "baseChance": 48,
+          "statScale": 0.5,
+          "domain": "study"
+        },
         "success": {
           "text": "省一等奖证书到手！全校贴红榜那天，你觉得自己脚下带风。",
-          "delta": { "int": 14, "mind": 6, "hp": -4 },
+          "delta": {
+            "int": 14,
+            "mind": 6,
+            "hp": -4
+          },
           "logTag": "高中学科竞赛斩获省一"
         },
         "fail": {
           "text": "差两分无缘省奖，回去补文化课补到凌晨两点，但抗压能力大涨。",
-          "delta": { "int": 5, "hp": -4, "mind": -3 }
+          "delta": {
+            "int": 5,
+            "hp": -4,
+            "mind": -3
+          }
+        }
+      },
+      {
+        "id": "art_exam_gamble",
+        "label": "🔥 偷偷申请走艺考/编导野路子，赌一把弯道超车",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "mind",
+          "baseChance": 45,
+          "statScale": 0.45,
+          "domain": "art"
+        },
+        "success": {
+          "text": "你的脑洞短片惊艳了评委老师，文化课压力瞬间减半，审美视野大开！",
+          "delta": {
+            "mind": 13,
+            "int": 6,
+            "wlth": -3
+          }
+        },
+        "fail": {
+          "text": "集训花了一笔钱却没过联考线，最后灰头土脸滚回去恶补高考卷。",
+          "delta": {
+            "wlth": -7,
+            "mind": -5,
+            "hp": -3
+          }
         }
       }
     ]
@@ -452,14 +1149,25 @@
         "label": "微笑反问二舅去年买的基金回本没",
         "type": "check",
         "hint": "社交检定",
-        "check": { "stat": "mind", "baseChance": 55, "statScale": 0.45, "domain": "social" },
+        "check": {
+          "stat": "mind",
+          "baseChance": 55,
+          "statScale": 0.45,
+          "domain": "social"
+        },
         "success": {
           "text": "餐桌瞬间安静三秒后爆笑，二舅尴尬地给你夹了块大排骨。边界感大胜！",
-          "delta": { "mind": 10, "wlth": 3 }
+          "delta": {
+            "mind": 10,
+            "wlth": 3
+          }
         },
         "fail": {
           "text": "二舅脸色铁青，老妈在桌下狠狠踩了你一脚，红包直接缩水一半。",
-          "delta": { "mind": 2, "wlth": -3 }
+          "delta": {
+            "mind": 2,
+            "wlth": -3
+          }
         }
       },
       {
@@ -469,7 +1177,52 @@
         "hint": "稳健",
         "success": {
           "text": "你深谙「只要我不尴尬就能多拿红包」的生存智慧，实打实落袋为安。",
-          "delta": { "wlth": 6, "hp": 3 }
+          "delta": {
+            "wlth": 6,
+            "hp": 3
+          }
+        }
+      },
+      {
+        "id": "fake_phone_escape",
+        "label": "假装班主任来电溜出包间，在走廊吹风背十页单词",
+        "type": "steady",
+        "hint": "稳健 · 脱身",
+        "success": {
+          "text": "完美躲过所有尴尬盘问，清净又高效。",
+          "delta": {
+            "int": 5,
+            "mind": 4
+          }
+        }
+      },
+      {
+        "id": "gamble_bluff_big",
+        "label": "🔥 顺杆吹牛说自己在研究量化算法，反向收割长辈压岁钱",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "int",
+          "baseChance": 46,
+          "statScale": 0.48,
+          "domain": "social"
+        },
+        "success": {
+          "text": "一套似懂非懂的术语把满桌亲戚震得一愣一愣的，三姨当场多塞了个厚红包！",
+          "delta": {
+            "wlth": 13,
+            "mind": 8
+          }
+        },
+        "fail": {
+          "text": "做金融的表哥当场追问夏普比率，你支支吾吾脚趾抠出三室一厅！",
+          "delta": {
+            "mind": -6,
+            "wlth": -2
+          },
+          "addTags": [
+            "tag_social_death"
+          ]
         }
       }
     ]
@@ -487,15 +1240,26 @@
         "label": "趁晚风正好，把藏了半年的话讲出口",
         "type": "check",
         "hint": "心态检定",
-        "check": { "stat": "mind", "baseChance": 56, "statScale": 0.4, "domain": "social" },
+        "check": {
+          "stat": "mind",
+          "baseChance": 56,
+          "statScale": 0.4,
+          "domain": "social"
+        },
         "success": {
           "text": "对方耳尖通红，轻轻说「其实我也是」。约定一起考去同一个城市，整个夏天都闪闪发光。",
-          "delta": { "mind": 11, "int": 4 },
+          "delta": {
+            "mind": 11,
+            "int": 4
+          },
           "logTag": "十七岁天台收到双向奔赴"
         },
         "fail": {
           "text": "收到一张温柔的「好人卡」，虽然酸涩了半个月，但你反而学会了坦荡面对遗憾。",
-          "delta": { "mind": 3, "int": 3 }
+          "delta": {
+            "mind": 3,
+            "int": 3
+          }
         }
       },
       {
@@ -505,8 +1269,57 @@
         "hint": "稳健",
         "success": {
           "text": "有些克制反而让情谊走得更远。后来很多年，你们仍是彼此通讯录里的安全感。",
-          "delta": { "mind": 6 },
-          "addTags": ["tag_reliable_network"]
+          "delta": {
+            "mind": 6
+          },
+          "addTags": [
+            "tag_reliable_network"
+          ]
+        }
+      },
+      {
+        "id": "write_song_gamble",
+        "label": "🔥 借来吉他对着晚霞即兴弹唱表白，把氛围拉到电影级别",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "mind",
+          "baseChance": 45,
+          "statScale": 0.45,
+          "domain": "art"
+        },
+        "success": {
+          "text": "整栋教学楼探出头来起哄鼓掌，对方笑着把汽水递给你——青春无悔！",
+          "delta": {
+            "mind": 16,
+            "hp": 3
+          },
+          "addTags": [
+            "tag_street_chorus"
+          ]
+        },
+        "fail": {
+          "text": "刚扫第二个和弦琴弦崩断抽在手上，教导主任推开天台门把你们拎去写检讨！",
+          "delta": {
+            "hp": -3,
+            "mind": -6
+          },
+          "addTags": [
+            "tag_social_death"
+          ]
+        }
+      },
+      {
+        "id": "study_pact_steady",
+        "label": "定下「考进同一座城市再拆信」的十年约定，把悸动变动力",
+        "type": "steady",
+        "hint": "稳健 · 蓄力",
+        "success": {
+          "text": "两张志愿表悄悄指向了同一个远方，你刷题的速度快得像开了挂。",
+          "delta": {
+            "int": 8,
+            "mind": 6
+          }
         }
       }
     ]
@@ -526,7 +1339,11 @@
         "hint": "稳健",
         "success": {
           "text": "书页间夹着陌生人的批注和一张老票根，审美的种子悄悄在你心里发了芽。",
-          "delta": { "int": 5, "mind": 6, "wlth": -1 }
+          "delta": {
+            "int": 5,
+            "mind": 6,
+            "wlth": -1
+          }
         }
       },
       {
@@ -534,10 +1351,71 @@
         "label": "把书摊里淘到的剪报贴进你的旧日记本",
         "type": "exclusive",
         "hint": "词条解锁",
-        "req": { "tags": ["tag_old_diary"] },
+        "req": {
+          "tags": [
+            "tag_old_diary"
+          ]
+        },
         "success": {
           "text": "拼贴感瞬间爆发！你的日记本变成了一本地下艺术手工书，审美与心态双双飙升。",
-          "delta": { "mind": 11, "int": 6 }
+          "delta": {
+            "mind": 11,
+            "int": 6
+          }
+        }
+      },
+      {
+        "id": "haggle_rare_book",
+        "label": "🔥 押上全部零花钱打包整箱旧画册，赌里面藏着绝版签名本",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "int",
+          "baseChance": 45,
+          "statScale": 0.48,
+          "domain": "money"
+        },
+        "success": {
+          "text": "箱底真翻出一本九十年代绝版连环画初版！转手就被藏家高价收走！",
+          "delta": {
+            "wlth": 15,
+            "int": 6,
+            "mind": 7
+          }
+        },
+        "fail": {
+          "text": "全是被虫蛀了半截的过期教材，老妈嫌占地方全论斤卖给了废品站。",
+          "delta": {
+            "wlth": -6,
+            "mind": -4
+          }
+        }
+      },
+      {
+        "id": "chat_owner_check",
+        "label": "帮书摊老伯收拾纸箱顺便请教冷门书单",
+        "type": "check",
+        "hint": "社交检定",
+        "check": {
+          "stat": "mind",
+          "baseChance": 60,
+          "statScale": 0.45,
+          "domain": "social"
+        },
+        "success": {
+          "text": "老伯原是退休美院老师，临走白送你三本压箱底的画集还指点了审美入门！",
+          "delta": {
+            "int": 8,
+            "mind": 8
+          }
+        },
+        "fail": {
+          "text": "搬箱子闪了点腰，好在老伯多送了你一本旧《科幻世界》。",
+          "delta": {
+            "hp": -2,
+            "int": 4,
+            "mind": 3
+          }
         }
       }
     ]
@@ -555,16 +1433,32 @@
         "label": "仔细核对域名拼写，反手举报拉黑",
         "type": "check",
         "hint": "智识检定",
-        "check": { "stat": "int", "baseChance": 62, "statScale": 0.45, "domain": "money" },
+        "check": {
+          "stat": "int",
+          "baseChance": 62,
+          "statScale": 0.45,
+          "domain": "money"
+        },
         "success": {
           "text": "你一眼识破了把 `l` 换成 `1` 的假域名，还把装备在正规平台卖了零花钱。",
-          "delta": { "wlth": 6, "int": 4 },
-          "addTags": ["tag_anti_scam"]
+          "delta": {
+            "wlth": 6,
+            "int": 4
+          },
+          "addTags": [
+            "tag_anti_scam"
+          ]
         },
         "fail": {
           "text": "还是手滑点进了假页面，装备被洗劫一空。你气得拍桌子，但从此对骗局终身免疫！",
-          "delta": { "wlth": -3, "mind": -2, "int": 3 },
-          "addTags": ["tag_anti_scam"]
+          "delta": {
+            "wlth": -3,
+            "mind": -2,
+            "int": 3
+          },
+          "addTags": [
+            "tag_anti_scam"
+          ]
         }
       },
       {
@@ -574,7 +1468,54 @@
         "hint": "稳健",
         "success": {
           "text": "不贪便宜就不会上当，你带着神装在网吧称霸了一个下午。",
-          "delta": { "mind": 6, "hp": -1 }
+          "delta": {
+            "mind": 6,
+            "hp": -1
+          }
+        }
+      },
+      {
+        "id": "honeypot_gamble",
+        "label": "🔥 假装上钩跟骗子周旋，反向套出对方账号信息发论坛挂人",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "int",
+          "baseChance": 46,
+          "statScale": 0.5,
+          "domain": "tech"
+        },
+        "success": {
+          "text": "你写了个假截图钓鱼反杀骗子，顺手拿了游戏官方颁发的反诈大礼包！",
+          "delta": {
+            "wlth": 12,
+            "int": 9,
+            "mind": 7
+          },
+          "addTags": [
+            "tag_anti_scam"
+          ]
+        },
+        "fail": {
+          "text": "反手被对方脚本轰炸掉线，还顺手把你网吧会员卡余额搞没了。",
+          "delta": {
+            "wlth": -7,
+            "mind": -5,
+            "hp": -2
+          }
+        }
+      },
+      {
+        "id": "sell_to_boss_steady",
+        "label": "找网吧里认识的靠谱土豪哥当面现金交易，一手交钱一手交货",
+        "type": "steady",
+        "hint": "稳健 · 变现",
+        "success": {
+          "text": "安全变现两百块大钞，请死党吃了顿铁板鱿鱼还剩一大半！",
+          "delta": {
+            "wlth": 7,
+            "mind": 4
+          }
         }
       }
     ]
@@ -594,7 +1535,10 @@
         "hint": "稳健",
         "success": {
           "text": "整个高中你几乎没请过病假，体格底子打得结结实实。",
-          "delta": { "hp": 8, "mind": 3 }
+          "delta": {
+            "hp": 8,
+            "mind": 3
+          }
         }
       },
       {
@@ -604,7 +1548,72 @@
         "hint": "稳健",
         "success": {
           "text": "碳水与油脂精准抚平了模拟考的创伤，就是体重秤开始微微抗议。",
-          "delta": { "mind": 8, "hp": -2, "wlth": -1 }
+          "delta": {
+            "mind": 8,
+            "hp": -2,
+            "wlth": -1
+          }
+        }
+      },
+      {
+        "id": "noodle_dash_check",
+        "label": "百米冲刺抢操场后门阿姨牛肉粉，拼手速吃最好的一顿",
+        "type": "check",
+        "hint": "健康检定",
+        "check": {
+          "stat": "hp",
+          "baseChance": 58,
+          "statScale": 0.45,
+          "domain": "health"
+        },
+        "success": {
+          "text": "抢到头锅大块牛腩！阿姨看你跑得满头汗多给加了个卤蛋，从此炼出铁胃！",
+          "delta": {
+            "hp": 9,
+            "mind": 6
+          },
+          "addTags": [
+            "tag_iron_stomach"
+          ]
+        },
+        "fail": {
+          "text": "跑太快撞翻了同学汤碗，赔了人家十块钱还饿着肚子上了下午第一节课。",
+          "delta": {
+            "wlth": -3,
+            "mind": -3,
+            "hp": -2
+          }
+        }
+      },
+      {
+        "id": "group_buy_gamble",
+        "label": "🔥 帮全班跑腿代购后门牛肉粉每碗收两块跑腿费，赌不被门卫抓",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "wlth",
+          "baseChance": 46,
+          "statScale": 0.45,
+          "domain": "hustle"
+        },
+        "success": {
+          "text": "一周成了校园外卖垄断巨头，零花钱翻番，同学叫你「后门美团」！",
+          "delta": {
+            "wlth": 13,
+            "mind": 5,
+            "hp": -2
+          }
+        },
+        "fail": {
+          "text": "翻栏杆接外卖时被保安大爷抓了个正着，牛肉粉撒了一裤腿还写了检讨！",
+          "delta": {
+            "wlth": -4,
+            "mind": -5,
+            "hp": -3
+          },
+          "addTags": [
+            "tag_social_death"
+          ]
         }
       }
     ]
@@ -622,15 +1631,28 @@
         "label": "死磕一线城市热门专业，提前见世面",
         "type": "check",
         "hint": "智识检定",
-        "check": { "stat": "int", "baseChance": 58, "statScale": 0.45, "domain": "study" },
+        "check": {
+          "stat": "int",
+          "baseChance": 58,
+          "statScale": 0.45,
+          "domain": "study"
+        },
         "success": {
           "text": "压线滑档边缘惊险录取！你背着行李箱买好了开往大城市的绿皮车票。",
-          "delta": { "int": 8, "wlth": 4, "mind": 4 },
+          "delta": {
+            "int": 8,
+            "wlth": 4,
+            "mind": 4
+          },
           "logTag": "压线考入一线城市热门专业"
         },
         "fail": {
           "text": "被调剂到了一个名字像天书的专业，但大城市的实习机会依然向你敞开。",
-          "delta": { "int": 4, "mind": 2, "wlth": 2 }
+          "delta": {
+            "int": 4,
+            "mind": 2,
+            "wlth": 2
+          }
         }
       },
       {
@@ -640,7 +1662,11 @@
         "hint": "稳健",
         "success": {
           "text": "高分录取直接拿了三千元新生奖学金，爸妈乐得在老家办了三桌升学宴。",
-          "delta": { "wlth": 7, "mind": 5, "hp": 2 },
+          "delta": {
+            "wlth": 7,
+            "mind": 5,
+            "hp": 2
+          },
           "logTag": "稳妥拿下王牌专业与奖学金"
         }
       },
@@ -649,11 +1675,51 @@
         "label": "凭硬核分数直接冲击顶尖名校实验班",
         "type": "exclusive",
         "hint": "属性解锁 INT≥65",
-        "req": { "minStats": { "int": 65 } },
+        "req": {
+          "minStats": {
+            "int": 65
+          }
+        },
         "success": {
           "text": "录取通知书烫金的校徽在阳光下闪耀。你的起步视野一下跃升了一个维度！",
-          "delta": { "int": 12, "wlth": 6, "mind": 6 },
+          "delta": {
+            "int": 12,
+            "wlth": 6,
+            "mind": 6
+          },
           "logTag": "高分考入顶尖名校实验班"
+        }
+      },
+      {
+        "id": "gamble_darkhorse_major",
+        "label": "🔥 全部填冲刺档！冷门前沿交叉学科豪赌一把，滑档就复读",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "int",
+          "baseChance": 42,
+          "statScale": 0.5,
+          "domain": "study"
+        },
+        "success": {
+          "text": "奇迹降临！压着最低录取线踩进 985 顶级人工智能实验班，全县挂横幅！",
+          "delta": {
+            "int": 15,
+            "wlth": 8,
+            "mind": 9
+          },
+          "logTag": "高考志愿豪赌压线录进顶尖实验班"
+        },
+        "fail": {
+          "text": "果然滑档掉进了偏远二本冷门专业，整整失眠了一个夏天，发誓大学逆天改命。",
+          "delta": {
+            "mind": -8,
+            "hp": -3,
+            "int": 3
+          },
+          "addTags": [
+            "tag_insomnia_curse"
+          ]
         }
       }
     ]
@@ -673,8 +1739,14 @@
         "hint": "稳健",
         "success": {
           "text": "番茄炒蛋有点咸，但爸妈吃得干干净净。你带着满满的爱推开了成年世界的大门。",
-          "delta": { "wlth": 6, "mind": 7, "hp": 2 },
-          "addTags": ["tag_family_anchor"]
+          "delta": {
+            "wlth": 6,
+            "mind": 7,
+            "hp": 2
+          },
+          "addTags": [
+            "tag_family_anchor"
+          ]
         }
       },
       {
@@ -684,7 +1756,69 @@
         "hint": "稳健",
         "success": {
           "text": "少年意气风发，这份独立让你比同龄人更早摸清了社会运转的规则。",
-          "delta": { "int": 5, "mind": 5, "wlth": 2 }
+          "delta": {
+            "int": 5,
+            "mind": 5,
+            "wlth": 2
+          }
+        }
+      },
+      {
+        "id": "pitch_fund_gamble",
+        "label": "🔥 掏出熬夜写的计划书，劝爸妈把这笔钱当成你的「天使创业基金」",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "int",
+          "baseChance": 45,
+          "statScale": 0.48,
+          "domain": "money"
+        },
+        "success": {
+          "text": "老爸被你的商业逻辑震住，不仅追加了启动金，还说「亏了算爸的学费」！",
+          "delta": {
+            "wlth": 16,
+            "mind": 6,
+            "int": 4
+          }
+        },
+        "fail": {
+          "text": "老爸直接没收了计划书，还把生活费改成按周打卡发放，防你乱折腾。",
+          "delta": {
+            "wlth": -2,
+            "mind": -4,
+            "int": 3
+          }
+        }
+      },
+      {
+        "id": "invest_book_check",
+        "label": "提议全家一起开个透明家庭账本，帮爸妈把存款转成稳健国债",
+        "type": "check",
+        "hint": "理财检定",
+        "check": {
+          "stat": "wlth",
+          "baseChance": 58,
+          "statScale": 0.45,
+          "domain": "money"
+        },
+        "success": {
+          "text": "顺手把爸妈从银行高息陷阱里拉了出来，全家理财意识集体升级！",
+          "delta": {
+            "wlth": 10,
+            "mind": 6,
+            "int": 4
+          },
+          "addTags": [
+            "tag_compound_mind"
+          ]
+        },
+        "fail": {
+          "text": "长辈还是只信存折本，好在他们夸你长大了懂得替家里操心。",
+          "delta": {
+            "wlth": 4,
+            "mind": 5
+          }
         }
       }
     ]
@@ -702,15 +1836,27 @@
         "label": "硬着头皮上台讲了五分钟校园脱口秀",
         "type": "check",
         "hint": "社交检定",
-        "check": { "stat": "mind", "baseChance": 56, "statScale": 0.45, "domain": "social" },
+        "check": {
+          "stat": "mind",
+          "baseChance": 56,
+          "statScale": 0.45,
+          "domain": "social"
+        },
         "success": {
           "text": "模仿班主任口头禅那段直接炸场！台下掌声雷动，你发现自己完全不怵大场面。",
-          "delta": { "mind": 9, "int": 3 },
-          "addTags": ["tag_reliable_network"]
+          "delta": {
+            "mind": 9,
+            "int": 3
+          },
+          "addTags": [
+            "tag_reliable_network"
+          ]
         },
         "fail": {
           "text": "中间冷场了十秒，你尴尬地鞠了一躬。但社死过一次后，往后脸皮厚如城墙。",
-          "delta": { "mind": 4 }
+          "delta": {
+            "mind": 4
+          }
         }
       },
       {
@@ -720,7 +1866,78 @@
         "hint": "稳健",
         "success": {
           "text": "晚会丝滑落幕，老师夸你沉得住气，有大将之风。",
-          "delta": { "int": 5, "mind": 4 }
+          "delta": {
+            "int": 5,
+            "mind": 4
+          }
+        }
+      },
+      {
+        "id": "gamble_roast_teachers",
+        "label": "🔥 临场加戏吐槽年级主任和奇葩校规，赌点燃全场还是挨处分",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "mind",
+          "baseChance": 44,
+          "statScale": 0.48,
+          "domain": "social"
+        },
+        "success": {
+          "text": "全场笑到拍烂座椅，连年级主任都笑着竖大拇指！视频在全校疯传，你彻底出圈！",
+          "delta": {
+            "mind": 15,
+            "int": 4
+          },
+          "addTags": [
+            "tag_social_face"
+          ]
+        },
+        "fail": {
+          "text": "麦克风在最毒舌那句突然被拉闸，台下一片死寂，周一升旗仪式上台念检讨！",
+          "delta": {
+            "mind": -7,
+            "hp": -2
+          },
+          "addTags": [
+            "tag_social_death"
+          ]
+        }
+      },
+      {
+        "id": "desp_cursed_self_roast",
+        "label": "⚡ 破罐破摔！把自己社死/倒霉经历编成地狱笑话狂炸全场",
+        "type": "desperate",
+        "hint": "负面词条反杀",
+        "req": {
+          "tagsAny": [
+            "tag_social_death",
+            "tag_insomnia_curse",
+            "tag_debt_scar"
+          ]
+        },
+        "check": {
+          "stat": "mind",
+          "baseChance": 64,
+          "statScale": 0.4,
+          "domain": "art"
+        },
+        "success": {
+          "text": "当你敢拿自己的伤疤开玩笑时，谁也伤不到你了！全场起立欢呼，阴霾一扫而空！",
+          "delta": {
+            "mind": 16,
+            "wlth": 5
+          },
+          "removeTags": [
+            "tag_social_death"
+          ]
+        },
+        "fail": {
+          "text": "段子太黑暗把前排老师听愣了，不过台下几个怪人跑来加了你好友。",
+          "delta": {
+            "mind": 6,
+            "int": 3
+          }
         }
       }
     ]
@@ -740,7 +1957,11 @@
         "hint": "稳健",
         "success": {
           "text": "站了一整个月脚底发酸，但拿到人生第一笔纯靠劳动换来的工资时，腰杆格外直。",
-          "delta": { "wlth": 7, "hp": -1, "mind": 4 }
+          "delta": {
+            "wlth": 7,
+            "hp": -1,
+            "mind": 4
+          }
         }
       },
       {
@@ -748,14 +1969,69 @@
         "label": "应聘初中数学一对一，赚更高时薪",
         "type": "check",
         "hint": "智识检定",
-        "check": { "stat": "int", "baseChance": 58, "statScale": 0.45, "domain": "study" },
+        "check": {
+          "stat": "int",
+          "baseChance": 58,
+          "statScale": 0.45,
+          "domain": "study"
+        },
         "success": {
           "text": "学生成绩涨了二十分，家长直接给你包了个大红包，还介绍了两个新客户！",
-          "delta": { "wlth": 11, "int": 4, "mind": 3 }
+          "delta": {
+            "wlth": 11,
+            "int": 4,
+            "mind": 3
+          }
         },
         "fail": {
           "text": "熊孩子太难管，讲题讲到声音沙哑，赚了份辛苦钱顺便治好了当老师的冲动。",
-          "delta": { "wlth": 5, "mind": -2 }
+          "delta": {
+            "wlth": 5,
+            "mind": -2
+          }
+        }
+      },
+      {
+        "id": "resell_exam_notes_gamble",
+        "label": "🔥 印两百本学霸笔记在校门口摆摊直播叫卖，赌一波爆单",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "wlth",
+          "baseChance": 46,
+          "statScale": 0.45,
+          "domain": "hustle"
+        },
+        "success": {
+          "text": "家长抢疯了，一天净赚三个月生活费！你提前摸到了知识付费的印钞密码。",
+          "delta": {
+            "wlth": 18,
+            "mind": 6,
+            "int": 3
+          },
+          "logTag": "暑假摆摊卖学霸笔记日入过千"
+        },
+        "fail": {
+          "text": "印刷费先垫了五百，结果遇上暴雨加城管清场，纸箱全泡成了纸浆！",
+          "delta": {
+            "wlth": -8,
+            "hp": -3,
+            "mind": -5
+          }
+        }
+      },
+      {
+        "id": "rest_and_learn_code",
+        "label": "不赚苦力钱，吹着空调在家自学剪辑和写网页，先攒硬技能",
+        "type": "steady",
+        "hint": "稳健 · 技能",
+        "success": {
+          "text": "开学前已经能接陌生人小单，虽然暑假零进账，但技能树点亮了一整排！",
+          "delta": {
+            "int": 9,
+            "hp": 3,
+            "mind": 3
+          }
         }
       }
     ]
@@ -775,7 +2051,10 @@
         "hint": "稳健",
         "success": {
           "text": "快门咔嚓一声，旧时光被封存进相纸。你心里多了份踏实的归属感。",
-          "delta": { "mind": 7, "hp": 3 }
+          "delta": {
+            "mind": 7,
+            "hp": 3
+          }
         }
       },
       {
@@ -785,7 +2064,67 @@
         "hint": "稳健",
         "success": {
           "text": "你懵懵懂懂听懂了什么叫「城市化红利」，顺手记住了地段与现金流的关系。",
-          "delta": { "wlth": 6, "int": 5 }
+          "delta": {
+            "wlth": 6,
+            "int": 5
+          }
+        }
+      },
+      {
+        "id": "shoot_doc_check",
+        "label": "借来老式 DV 采访整栋楼的街坊，剪成一部《拆迁前的筒子楼》",
+        "type": "check",
+        "hint": "艺术检定",
+        "check": {
+          "stat": "mind",
+          "baseChance": 58,
+          "statScale": 0.45,
+          "domain": "art"
+        },
+        "success": {
+          "text": "短片发上网竟被本地电视台转载！老街坊们看得泪流满面，你拿了笔稿费。",
+          "delta": {
+            "mind": 11,
+            "wlth": 7,
+            "int": 4
+          }
+        },
+        "fail": {
+          "text": "手抖糊了一半镜头，但那些嘈杂的方言笑声成了家里最珍贵的录像带。",
+          "delta": {
+            "mind": 6,
+            "int": 2
+          }
+        }
+      },
+      {
+        "id": "negotiate_square_gamble",
+        "label": "🔥 替不识字的邻居大爷核对拆迁面积合同，赌帮大伙要回漏算补贴",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "int",
+          "baseChance": 46,
+          "statScale": 0.48,
+          "domain": "money"
+        },
+        "success": {
+          "text": "真被你揪出公摊面积算错了！全楼每户多拿一笔钱，邻里逢人就夸你是小诸葛！",
+          "delta": {
+            "wlth": 14,
+            "int": 7,
+            "mind": 8
+          },
+          "addTags": [
+            "tag_social_face"
+          ]
+        },
+        "fail": {
+          "text": "条文理解有误白折腾一圈，还被拆迁办工作人员白了一眼，幸好没惹出事。",
+          "delta": {
+            "mind": -4,
+            "int": 3
+          }
         }
       }
     ]
@@ -805,7 +2144,10 @@
         "hint": "稳健",
         "success": {
           "text": "世界在你眼里第一次显露出底层秩序的优雅，你的求知欲被彻底点燃。",
-          "delta": { "int": 9, "mind": 3 }
+          "delta": {
+            "int": 9,
+            "mind": 3
+          }
         }
       },
       {
@@ -815,7 +2157,64 @@
         "hint": "稳健",
         "success": {
           "text": "睡得香甜无比，醒来时发现窗外挂出一道双彩虹。",
-          "delta": { "hp": 6, "mind": 4 }
+          "delta": {
+            "hp": 6,
+            "mind": 4
+          }
+        }
+      },
+      {
+        "id": "diy_coil_gamble",
+        "label": "🔥 放学拆废旧电磁炉在家手搓特斯拉线圈，赌做出人工闪电",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "int",
+          "baseChance": 45,
+          "statScale": 0.5,
+          "domain": "tech"
+        },
+        "success": {
+          "text": "阳台真的噼啪冒出紫色电弧！物理老师惊呆了，直接推荐你进了市科创营！",
+          "delta": {
+            "int": 15,
+            "mind": 8,
+            "wlth": 4
+          }
+        },
+        "fail": {
+          "text": "一声巨响把整栋楼空气开关干跳闸了！手指发麻，还赔了物业电工费。",
+          "delta": {
+            "hp": -5,
+            "wlth": -5,
+            "mind": -4
+          }
+        }
+      },
+      {
+        "id": "ask_after_class_check",
+        "label": "堵在办公室门口缠着老师追问相对论，刷一波学霸好感",
+        "type": "check",
+        "hint": "智识检定",
+        "check": {
+          "stat": "int",
+          "baseChance": 60,
+          "statScale": 0.45,
+          "domain": "study"
+        },
+        "success": {
+          "text": "老师惜才，私下借给你一箱绝版物理竞赛题集，理科思维彻底开窍！",
+          "delta": {
+            "int": 11,
+            "mind": 5
+          }
+        },
+        "fail": {
+          "text": "问题太刁钻把老师问卡壳了，他咳嗽两声说「这个超纲了回去背公式」。",
+          "delta": {
+            "int": 4,
+            "mind": 2
+          }
         }
       }
     ]
@@ -835,7 +2234,11 @@
         "hint": "稳健",
         "success": {
           "text": "一夜车程胜读半学期书。你第一次意识到，课本之外的世界宽广得吓人。",
-          "delta": { "mind": 6, "int": 4, "wlth": 2 }
+          "delta": {
+            "mind": 6,
+            "int": 4,
+            "wlth": 2
+          }
         }
       },
       {
@@ -845,7 +2248,64 @@
         "hint": "稳健",
         "success": {
           "text": "大叔硬塞给你一大袋甜梨和联系方式，说去他城市随时找他吃饭。",
-          "delta": { "hp": 5, "mind": 5 }
+          "delta": {
+            "hp": 5,
+            "mind": 5
+          }
+        }
+      },
+      {
+        "id": "gamble_poker_train",
+        "label": "🔥 凑进过道大叔们的斗地主局，赌用记牌术赢回车票钱",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "int",
+          "baseChance": 46,
+          "statScale": 0.48,
+          "domain": "money"
+        },
+        "success": {
+          "text": "一套概率算牌把跑江湖的大叔们打服了！赢回全额硬座钱外加两根火腿肠！",
+          "delta": {
+            "wlth": 12,
+            "mind": 8,
+            "int": 4
+          }
+        },
+        "fail": {
+          "text": "姜还是老的辣，被三位大叔连环炸弹教做人，零花钱全交了学费。",
+          "delta": {
+            "wlth": -7,
+            "mind": -4,
+            "hp": -2
+          }
+        }
+      },
+      {
+        "id": "sketch_passengers_check",
+        "label": "向艺考生借张素描纸，给车厢里打呼噜的众生画速写",
+        "type": "check",
+        "hint": "艺术检定",
+        "check": {
+          "stat": "mind",
+          "baseChance": 58,
+          "statScale": 0.45,
+          "domain": "art"
+        },
+        "success": {
+          "text": "画得神韵十足！艺考生直呼你有巴斯奎特式的生猛张力，还跟你换了联系方式。",
+          "delta": {
+            "mind": 10,
+            "int": 5
+          }
+        },
+        "fail": {
+          "text": "火车一颠簸把大叔画成了毕加索立体派，大叔笑得直拍大腿也没计较。",
+          "delta": {
+            "mind": 5,
+            "hp": 1
+          }
         }
       }
     ]
@@ -863,14 +2323,24 @@
         "label": "报名选曲编辑，偷偷放自己爱的独立摇滚",
         "type": "check",
         "hint": "艺术检定",
-        "check": { "stat": "mind", "baseChance": 60, "statScale": 0.4, "domain": "art" },
+        "check": {
+          "stat": "mind",
+          "baseChance": 60,
+          "statScale": 0.4,
+          "domain": "art"
+        },
         "success": {
           "text": "你在全校收获了一票同好，每天五点半成了校园里最被期待的时刻。",
-          "delta": { "mind": 9, "int": 2 }
+          "delta": {
+            "mind": 9,
+            "int": 2
+          }
         },
         "fail": {
           "text": "摇滚前奏太猛被政教处叫停，但你成了全年级传说中的「摇滚DJ」。",
-          "delta": { "mind": 5 }
+          "delta": {
+            "mind": 5
+          }
         }
       },
       {
@@ -880,7 +2350,55 @@
         "hint": "稳健",
         "success": {
           "text": "心无旁骛换来实打实的分数上涨。",
-          "delta": { "int": 7, "hp": -1 }
+          "delta": {
+            "int": 7,
+            "hp": -1
+          }
+        }
+      },
+      {
+        "id": "gamble_secret_broadcast",
+        "label": "🔥 趁值班老师离开，切进全校广播念一首反内卷打油诗",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "mind",
+          "baseChance": 44,
+          "statScale": 0.46,
+          "domain": "art"
+        },
+        "success": {
+          "text": "操场上两千名学生爆发雷鸣欢呼！校长居然没生气，说年轻人就该有点血性！",
+          "delta": {
+            "mind": 15,
+            "int": 4
+          },
+          "addTags": [
+            "tag_social_face"
+          ]
+        },
+        "fail": {
+          "text": "广播线被当场拔掉，喜提全校检讨大字报一张，但你的大名传遍了三届学弟！",
+          "delta": {
+            "mind": -6,
+            "hp": -2
+          },
+          "addTags": [
+            "tag_social_death"
+          ]
+        }
+      },
+      {
+        "id": "sell_song_dedication",
+        "label": "承接全校匿名点歌表白业务，顺便靠好人缘攒一波人脉",
+        "type": "steady",
+        "hint": "稳健 · 社交",
+        "success": {
+          "text": "全年级暗恋情报全过你手，小零食收到抽屉塞不下！",
+          "delta": {
+            "wlth": 5,
+            "mind": 6
+          }
         }
       }
     ]
@@ -900,7 +2418,11 @@
         "hint": "稳健",
         "success": {
           "text": "链条重新咔哒顺滑转动那一刻，你体会到了亲手解决物理世界问题的快感。",
-          "delta": { "hp": 6, "int": 4, "wlth": 3 }
+          "delta": {
+            "hp": 6,
+            "int": 4,
+            "wlth": 3
+          }
         }
       },
       {
@@ -910,7 +2432,66 @@
         "hint": "稳健",
         "success": {
           "text": "通勤时间变成了你的流动自习室。",
-          "delta": { "int": 6, "mind": 3 }
+          "delta": {
+            "int": 6,
+            "mind": 3
+          }
+        }
+      },
+      {
+        "id": "gamble_mod_bike",
+        "label": "🔥 爆改二八大杠：拆掉挡泥板喷荧光涂鸦，骑去和体校生飙车",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "hp",
+          "baseChance": 46,
+          "statScale": 0.48,
+          "domain": "health"
+        },
+        "success": {
+          "text": "这台赛博荧光二八大杠成了全县最炸街的战车！你一路狂飙赢回满格自信！",
+          "delta": {
+            "hp": 11,
+            "mind": 10,
+            "int": 3
+          }
+        },
+        "fail": {
+          "text": "下坡刹车线断了，连人带车冲进路边灌木丛，摔得膝盖青紫还得赔花坛！",
+          "delta": {
+            "hp": -7,
+            "wlth": -4,
+            "mind": -4
+          }
+        }
+      },
+      {
+        "id": "flip_parts_check",
+        "label": "把拆下来的老式纯铜车铃挂二手论坛，顺便淘一辆轻便二手山地车",
+        "type": "check",
+        "hint": "副业检定",
+        "check": {
+          "stat": "wlth",
+          "baseChance": 58,
+          "statScale": 0.45,
+          "domain": "hustle"
+        },
+        "success": {
+          "text": "复古玩家居然出高价买走了老铜铃！你白赚一辆山地车还净剩一笔零花钱！",
+          "delta": {
+            "wlth": 10,
+            "hp": 5,
+            "mind": 4
+          }
+        },
+        "fail": {
+          "text": "买回来的二手车链条更爱掉，每天上学练出一手三秒装链绝活。",
+          "delta": {
+            "wlth": -2,
+            "int": 4,
+            "hp": 2
+          }
         }
       }
     ]
@@ -930,8 +2511,13 @@
         "hint": "稳健 · 骨气",
         "success": {
           "text": "教室瞬间安静。后来很多年你才明白，那一刻你给自己立住了人生的底线。",
-          "delta": { "mind": 9, "hp": 2 },
-          "addTags": ["tag_reliable_network"]
+          "delta": {
+            "mind": 9,
+            "hp": 2
+          },
+          "addTags": [
+            "tag_reliable_network"
+          ]
         }
       },
       {
@@ -939,14 +2525,66 @@
         "label": "用一句自嘲冷笑话把尴尬气氛岔开",
         "type": "check",
         "hint": "社交检定",
-        "check": { "stat": "mind", "baseChance": 58, "statScale": 0.45, "domain": "social" },
+        "check": {
+          "stat": "mind",
+          "baseChance": 58,
+          "statScale": 0.45,
+          "domain": "social"
+        },
         "success": {
           "text": "大家笑成一团，转学生悄悄松了口气，给你塞了颗水果糖。",
-          "delta": { "mind": 8, "int": 3 }
+          "delta": {
+            "mind": 8,
+            "int": 3
+          }
         },
         "fail": {
           "text": "笑话有点冷，但好歹打断了起哄，你和转学生成了午饭搭子。",
-          "delta": { "mind": 5 }
+          "delta": {
+            "mind": 5
+          }
+        }
+      },
+      {
+        "id": "gamble_challenge_bully",
+        "label": "🔥 直接约领头刺头放学球场单挑三球，赢了当众给转学生道歉",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "hp",
+          "baseChance": 46,
+          "statScale": 0.48,
+          "domain": "social"
+        },
+        "success": {
+          "text": "三记干拔绝杀把刺头打服！他愿赌服输当众道歉，从此整个年级没人敢欺负弱小！",
+          "delta": {
+            "hp": 8,
+            "mind": 14
+          },
+          "addTags": [
+            "tag_social_face"
+          ]
+        },
+        "fail": {
+          "text": "被对方狠狠撞翻擦破手肘，但你满脸倔强站起来的模样把全场都镇住了。",
+          "delta": {
+            "hp": -6,
+            "mind": 7
+          }
+        }
+      },
+      {
+        "id": "report_with_evidence",
+        "label": "冷静掏出手机录下起哄证据，私下交班主任不动声色拆掉小团伙",
+        "type": "steady",
+        "hint": "稳健 · 智取",
+        "success": {
+          "text": "既没正面冲突又彻底止住校园霸凌，你早早悟透了规则的力量。",
+          "delta": {
+            "int": 7,
+            "mind": 6
+          }
         }
       }
     ]

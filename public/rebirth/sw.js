@@ -1,10 +1,11 @@
-const CACHE_NAME = 'basquiat-rebirth-v1';
+const CACHE_NAME = 'basquiat-rebirth-v2';
 
 const CORE_ASSETS = [
   '/rebirth/',
   '/rebirth/index.html',
   '/rebirth/styles.css',
   '/rebirth/engine.js',
+  '/rebirth/sfx.js',
   '/rebirth/poster.js',
   '/rebirth/app.js',
   '/rebirth/manifest.webmanifest',
@@ -12,6 +13,7 @@ const CORE_ASSETS = [
   '/rebirth/data/eras.json',
   '/rebirth/data/tags.json',
   '/rebirth/data/talents.json',
+  '/rebirth/data/relics.json',
   '/rebirth/data/endings.json',
   '/rebirth/data/events-act1.json',
   '/rebirth/data/events-act2.json',

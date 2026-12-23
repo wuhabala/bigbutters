@@ -7,7 +7,11 @@
     "weight": 22,
     "chainId": "chain_rainy_cat",
     "chainStep": 3,
-    "req": { "tags": ["tag_cat_republic"] },
+    "req": {
+      "tags": [
+        "tag_cat_republic"
+      ]
+    },
     "text": "七十岁这年，社区把闲置传达室批给了你们做公益猫咖与流浪猫绝育驿站。当年雨夜那只小橘的后代圆滚滚地趴在你膝头打呼噜，年轻邻居们笑着推你当「荣誉主席」。",
     "choices": [
       {
@@ -17,7 +21,10 @@
         "hint": "终幕回收 · 隐藏线索",
         "success": {
           "text": "夕阳照在满屋子毛茸茸的背影上，连血压计都为你打出了满分。人生哪有什么标准答案，被一群小生命信任就是最高的勋章。",
-          "delta": { "hp": 12, "mind": 18 },
+          "delta": {
+            "hp": 12,
+            "mind": 18
+          },
           "logTag": "七十岁加冕橘猫共和国名誉主席"
         }
       },
@@ -28,7 +35,66 @@
         "hint": "终幕回收",
         "success": {
           "text": "温柔是可以复利的，你留下的这方小天地还会继续温暖下一代打工人。",
-          "delta": { "hp": 8, "mind": 16, "wlth": 8 }
+          "delta": {
+            "hp": 8,
+            "mind": 16,
+            "wlth": 8
+          }
+        }
+      },
+      {
+        "id": "gamble_cat_festival",
+        "label": "🔥 索性把社区剪彩办成全城「橘猫艺术嘉年华」，赌让老街区一炮而红！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 终幕",
+        "check": {
+          "stat": "mind",
+          "baseChance": 52,
+          "statScale": 0.45,
+          "domain": "art"
+        },
+        "success": {
+          "text": "上万市民来吸猫看展！募得的善款足够流浪猫驿站体面运转五十年！",
+          "delta": {
+            "mind": 24,
+            "hp": 10,
+            "wlth": 14
+          }
+        },
+        "fail": {
+          "text": "现场下起一阵太阳雨，猫主子们高冷躲进纸箱不营业，但大家笑得前仰后合！",
+          "delta": {
+            "mind": 14,
+            "hp": 4,
+            "wlth": -4
+          }
+        }
+      },
+      {
+        "id": "check_cat_documentary",
+        "label": "请年轻邻居帮你拍一部《我和一只橘猫的四十年》短片上传网络",
+        "type": "check",
+        "hint": "艺术检定",
+        "check": {
+          "stat": "mind",
+          "baseChance": 64,
+          "statScale": 0.42,
+          "domain": "art"
+        },
+        "success": {
+          "text": "短片暖哭百万网友！你和猫成了全网公认的治愈图腾。",
+          "delta": {
+            "mind": 20,
+            "hp": 8,
+            "wlth": 6
+          }
+        },
+        "fail": {
+          "text": "剪辑太长没火出圈，但每回在社区放映室放一遍大家都要抹眼泪。",
+          "delta": {
+            "mind": 14,
+            "hp": 6
+          }
         }
       }
     ]
@@ -41,7 +107,11 @@
     "weight": 22,
     "chainId": "chain_mystery_classmate",
     "chainStep": 3,
-    "req": { "tags": ["tag_mystery_usb"] },
+    "req": {
+      "tags": [
+        "tag_mystery_usb"
+      ]
+    },
     "text": "白发苍苍的你收到一封来自瑞士加密节点的自动定时邮件——当年那个送你 U 盘的怪才同桌在退隐前，把底层协议生态的一笔巨额沉默分红按当年密钥自动释放给了你。",
     "choices": [
       {
@@ -51,7 +121,11 @@
         "hint": "终幕回收 · 幽灵传说",
         "success": {
           "text": "没人知道现实里遛弯买菜的你，竟是改写互联网底座的沉默架构师之一。",
-          "delta": { "wlth": 25, "int": 14, "mind": 12 },
+          "delta": {
+            "wlth": 25,
+            "int": 14,
+            "mind": 12
+          },
           "logTag": "少年U盘终极兑现，书写幽灵传说"
         }
       },
@@ -62,7 +136,67 @@
         "hint": "终幕回收",
         "success": {
           "text": "也许下一个拆收音机的怪才少年，就在你捐的机房里敲下第一行代码。",
-          "delta": { "wlth": 12, "int": 12, "mind": 18 }
+          "delta": {
+            "wlth": 12,
+            "int": 12,
+            "mind": 18
+          }
+        }
+      },
+      {
+        "id": "gamble_unlock_final_node",
+        "label": "🔥 用当年草稿纸上的拓扑暗语反向解锁隐藏创世节点，赌揭开最后彩蛋！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 终幕",
+        "check": {
+          "stat": "int",
+          "baseChance": 48,
+          "statScale": 0.5,
+          "domain": "tech"
+        },
+        "success": {
+          "text": "节点解开竟弹出老同桌录于三十年前的全息留言和翻倍协议分红！史诗闭环！",
+          "delta": {
+            "wlth": 38,
+            "int": 18,
+            "mind": 18
+          }
+        },
+        "fail": {
+          "text": "输错两次密钥触发自毁保护，只取出了基础分红，好在少年记忆永不销毁。",
+          "delta": {
+            "wlth": 12,
+            "int": 8,
+            "mind": 6
+          }
+        }
+      },
+      {
+        "id": "check_open_prize",
+        "label": "拿分红设立一项「怪才少年协议奖」，专奖在机房拆收音机的奇葩孩子",
+        "type": "check",
+        "hint": "智识检定",
+        "check": {
+          "stat": "int",
+          "baseChance": 64,
+          "statScale": 0.45,
+          "domain": "tech"
+        },
+        "success": {
+          "text": "首届获奖的三个高中生震撼了整个技术圈！你们的火种永远传下去了。",
+          "delta": {
+            "int": 16,
+            "mind": 18,
+            "wlth": 14
+          }
+        },
+        "fail": {
+          "text": "评委们为谁最「怪」吵了一整周，最终干脆平分奖金，皆大欢喜。",
+          "delta": {
+            "int": 10,
+            "mind": 14,
+            "wlth": 10
+          }
         }
       }
     ]
@@ -75,7 +209,11 @@
     "weight": 22,
     "chainId": "chain_old_diary",
     "chainStep": 3,
-    "req": { "tags": ["tag_old_diary"] },
+    "req": {
+      "tags": [
+        "tag_old_diary"
+      ]
+    },
     "text": "七十二岁的一个午后，阳光落在书桌角落那本边角起毛的旧日记本上。你戴上老花镜，看见五十多年前那句「不想活成 PPT 里的一行字」，下面留着大片空白。",
     "choices": [
       {
@@ -85,7 +223,11 @@
         "hint": "终幕回收 · 觉者",
         "success": {
           "text": "你终于笑着合上本子：十七岁的你，别担心，这一生我们没有活成任何人的模板。",
-          "delta": { "mind": 20, "int": 6, "hp": 4 },
+          "delta": {
+            "mind": 20,
+            "int": 6,
+            "hp": 4
+          },
           "logTag": "七十二岁在旧日记终页亲手签下自由"
         }
       },
@@ -96,8 +238,74 @@
         "hint": "终幕回收",
         "success": {
           "text": "画册在独立书店成了长销奇书，每个翻开的年轻人都觉得撞见了另一个自己。",
-          "delta": { "mind": 16, "wlth": 10, "int": 6 },
-          "addTags": ["tag_wild_curator"]
+          "delta": {
+            "mind": 16,
+            "wlth": 10,
+            "int": 6
+          },
+          "addTags": [
+            "tag_wild_curator"
+          ]
+        }
+      },
+      {
+        "id": "gamble_street_mural",
+        "label": "🔥 买上荧光喷漆，把日记里划掉的「标准答案」亲手喷在文创园巨幅涂鸦墙上！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 终幕",
+        "check": {
+          "stat": "mind",
+          "baseChance": 50,
+          "statScale": 0.45,
+          "domain": "art"
+        },
+        "success": {
+          "text": "七十二岁老人踩着帆布鞋挥笔涂鸦的照片刷爆全球社交网！你活成了真正的 SAMO©！",
+          "delta": {
+            "mind": 26,
+            "int": 8,
+            "wlth": 12
+          },
+          "addTags": [
+            "tag_wild_curator"
+          ]
+        },
+        "fail": {
+          "text": "爬梯子太兴奋闪了点腰，被园长笑着扶下来，但他专门把那面墙永久留给了你！",
+          "delta": {
+            "hp": -5,
+            "mind": 18
+          },
+          "addTags": [
+            "tag_wild_curator"
+          ]
+        }
+      },
+      {
+        "id": "check_time_capsule",
+        "label": "把旧日记和一封写给五十年后年轻人的信封进时间胶囊埋在母校树下",
+        "type": "check",
+        "hint": "心态检定",
+        "check": {
+          "stat": "mind",
+          "baseChance": 64,
+          "statScale": 0.42,
+          "domain": "art"
+        },
+        "success": {
+          "text": "校方专门立了块小铜牌纪念。你笑着转身，像把接力棒交给了未来的风。",
+          "delta": {
+            "mind": 20,
+            "hp": 6,
+            "int": 6
+          }
+        },
+        "fail": {
+          "text": "挖土时锄头卡在树根上，保安大叔乐呵呵过来帮着埋好，倒添了段趣事。",
+          "delta": {
+            "mind": 14,
+            "hp": 4
+          }
         }
       }
     ]
@@ -110,7 +318,11 @@
     "weight": 22,
     "chainId": "chain_film_camera",
     "chainStep": 3,
-    "req": { "tags": ["tag_indie_visual"] },
+    "req": {
+      "tags": [
+        "tag_indie_visual"
+      ]
+    },
     "text": "市当代美术馆举办《半世纪中国城市记忆》大展，整整一面主墙挂着你用当年两百块漏光胶片机拍下的老巷子与普通人笑脸。",
     "choices": [
       {
@@ -120,7 +332,11 @@
         "hint": "终幕回收 · 作品永存",
         "success": {
           "text": "一个姑娘在照片前轻声说「好温暖啊」。你知道，自己看过的世界已经被永远留住了。",
-          "delta": { "mind": 18, "wlth": 10, "hp": 4 },
+          "delta": {
+            "mind": 18,
+            "wlth": 10,
+            "hp": 4
+          },
           "logTag": "漏光胶片原作入藏当代美术馆"
         }
       },
@@ -131,7 +347,65 @@
         "hint": "终幕回收",
         "success": {
           "text": "快门声在新一代手里重新响起，你的目光继续替你看着往后五十年的街角。",
-          "delta": { "mind": 16, "int": 6, "hp": 5 }
+          "delta": {
+            "mind": 16,
+            "int": 6,
+            "hp": 5
+          }
+        }
+      },
+      {
+        "id": "gamble_auction_prints",
+        "label": "🔥 现场宣布将原作编号版画义拍，赌筹出巨款建一座城市普通人影像馆！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 终幕",
+        "check": {
+          "stat": "mind",
+          "baseChance": 50,
+          "statScale": 0.45,
+          "domain": "art"
+        },
+        "success": {
+          "text": "竞拍热烈到超乎想象！不仅影像馆落成，你的名字被刻进了这座城市的记忆碑！",
+          "delta": {
+            "wlth": 22,
+            "mind": 22,
+            "int": 6
+          }
+        },
+        "fail": {
+          "text": "竞拍只达到预期一半，好在美术馆爽快补齐了展墙预算，作品照样长存！",
+          "delta": {
+            "wlth": 6,
+            "mind": 14
+          }
+        }
+      },
+      {
+        "id": "check_guided_tour",
+        "label": "不亮明作者身份，顺手帮几组年轻观众免费讲解每张老照片背后的街头故事",
+        "type": "check",
+        "hint": "社交检定",
+        "check": {
+          "stat": "mind",
+          "baseChance": 64,
+          "statScale": 0.42,
+          "domain": "social"
+        },
+        "success": {
+          "text": "最后有人认出你胸牌上的名字全场尖叫鼓掌！这趟深藏功与名的下午爽透了！",
+          "delta": {
+            "mind": 20,
+            "hp": 6,
+            "int": 5
+          }
+        },
+        "fail": {
+          "text": "讲得太投入忘了吃午饭，但年轻人们听得眼眶亮晶晶的，你心里满当当。",
+          "delta": {
+            "mind": 14,
+            "hp": 2
+          }
         }
       }
     ]
@@ -144,7 +418,11 @@
     "weight": 22,
     "chainId": "chain_street_band",
     "chainStep": 3,
-    "req": { "tags": ["tag_street_chorus"] },
+    "req": {
+      "tags": [
+        "tag_street_chorus"
+      ]
+    },
     "text": "当年地铁通道的吉他手如今要办告别巡演，他在三万人的露天音乐节舞台上突然喊出你的名字，请你上去一起再唱一遍四十年前那段地下副歌！",
     "choices": [
       {
@@ -154,7 +432,10 @@
         "hint": "终幕回收 · 少年不老",
         "success": {
           "text": "全场三万个年轻人跟着你一起嘶吼那段副歌！那一晚，你永远定格在了二十岁。",
-          "delta": { "mind": 22, "hp": 6 },
+          "delta": {
+            "mind": 22,
+            "hp": 6
+          },
           "logTag": "68岁登三万人音乐节唱响地下副歌"
         }
       },
@@ -165,7 +446,64 @@
         "hint": "终幕回收",
         "success": {
           "text": "老友在台上朝你比了个敬礼手势，晚风吹得人微醺又畅快。",
-          "delta": { "mind": 16, "hp": 8 }
+          "delta": {
+            "mind": 16,
+            "hp": 8
+          }
+        }
+      },
+      {
+        "id": "gamble_stage_dive_solo",
+        "label": "🔥 唱嗨了顺手抄起电吉他飙一段即兴 Solo！赌炸翻三万人还是老腰抗议！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 终幕",
+        "check": {
+          "stat": "hp",
+          "baseChance": 48,
+          "statScale": 0.46,
+          "domain": "art"
+        },
+        "success": {
+          "text": "全场三万人尖叫到声浪掀翻夜空！你成了中国摇滚史上最传奇的六十八岁返场王！",
+          "delta": {
+            "mind": 28,
+            "hp": 8,
+            "wlth": 12
+          }
+        },
+        "fail": {
+          "text": "甩头太猛老花镜飞进了观众席，台下合唱帮你托住了场，笑声和掌声响成一片！",
+          "delta": {
+            "hp": -5,
+            "mind": 18
+          }
+        }
+      },
+      {
+        "id": "check_backstage_jam",
+        "label": "演完溜去后台和一群二十岁的年轻乐队即兴合奏到深夜，顺便给他们支招",
+        "type": "check",
+        "hint": "艺术检定",
+        "check": {
+          "stat": "mind",
+          "baseChance": 64,
+          "statScale": 0.42,
+          "domain": "art"
+        },
+        "success": {
+          "text": "年轻主唱直呼「您比我们还有叛逆魂」！当场邀请你做他们新专辑的制作顾问！",
+          "delta": {
+            "mind": 20,
+            "int": 6,
+            "wlth": 8
+          }
+        },
+        "fail": {
+          "text": "年轻人排练音响太炸震得耳朵嗡嗡响，但那股滚烫劲让你年轻了二十岁！",
+          "delta": {
+            "mind": 14,
+            "hp": 3
+          }
         }
       }
     ]
@@ -183,14 +521,25 @@
         "label": "气定神闲拉五个标准引体向上，深藏功与名",
         "type": "check",
         "hint": "健康检定",
-        "check": { "stat": "hp", "baseChance": 58, "statScale": 0.45, "domain": "health" },
+        "check": {
+          "stat": "hp",
+          "baseChance": 58,
+          "statScale": 0.45,
+          "domain": "health"
+        },
         "success": {
           "text": "小伙拍视频发网上了五百万播放，标题叫《你大爷还是你大爷》！体能与心情双巅峰。",
-          "delta": { "hp": 12, "mind": 10 }
+          "delta": {
+            "hp": 12,
+            "mind": 10
+          }
         },
         "fail": {
           "text": "拉到第三个胳膊微微发抖，笑着落地摆摆手：「留点劲回家吃早茶！」",
-          "delta": { "hp": 6, "mind": 7 }
+          "delta": {
+            "hp": 6,
+            "mind": 7
+          }
         }
       },
       {
@@ -200,7 +549,69 @@
         "hint": "稳健",
         "success": {
           "text": "一盅两件慢悠悠吃到十点，这就是人类文明的最高享受。",
-          "delta": { "hp": 8, "mind": 9 }
+          "delta": {
+            "hp": 8,
+            "mind": 9
+          }
+        }
+      },
+      {
+        "id": "gamble_challenge_muscleup",
+        "label": "🔥 不止拉五个！直接上双力臂挑战全公园最难动作，赌一战成名还是拉伤！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "hp",
+          "baseChance": 44,
+          "statScale": 0.5,
+          "domain": "health"
+        },
+        "success": {
+          "text": "丝滑腾空双力臂落地！00 后小伙当场跪服拜师，视频破两千万播放火出国门！",
+          "delta": {
+            "hp": 18,
+            "mind": 18,
+            "wlth": 10
+          }
+        },
+        "fail": {
+          "text": "肩膀咔哒一声拉伤了肌腱，回家贴了一周膏药，老伴把你数落得像个小学生！",
+          "delta": {
+            "hp": -10,
+            "mind": -4
+          }
+        }
+      },
+      {
+        "id": "desp_low_hp_bench_wisdom",
+        "label": "⚡ 体力已经撑不住单杠！索性坐长椅上靠毒舌点评指导 00 后发力细节",
+        "type": "desperate",
+        "hint": "绝境破局 · HP≤45",
+        "req": {
+          "maxStats": {
+            "hp": 45
+          }
+        },
+        "check": {
+          "stat": "int",
+          "baseChance": 64,
+          "statScale": 0.42,
+          "domain": "social"
+        },
+        "success": {
+          "text": "你随口点出三个生物力学要领把小伙惊呆了！他天天给你带热豆浆请教！",
+          "delta": {
+            "hp": 10,
+            "mind": 14,
+            "int": 6
+          }
+        },
+        "fail": {
+          "text": "小伙笑眯眯听完塞给你一颗橘子，晒着太阳唠嗑也舒服极了。",
+          "delta": {
+            "hp": 6,
+            "mind": 9
+          }
         }
       }
     ]
@@ -218,14 +629,26 @@
         "label": "第一时间买来尝鲜，甚至自己动手调教家用 AI 管家",
         "type": "check",
         "hint": "智识检定",
-        "check": { "stat": "int", "baseChance": 60, "statScale": 0.45, "domain": "tech" },
+        "check": {
+          "stat": "int",
+          "baseChance": 60,
+          "statScale": 0.45,
+          "domain": "tech"
+        },
         "success": {
           "text": "你的机器人被调教得妙语连珠还会下象棋，成了整栋楼最受欢迎的打卡点！",
-          "delta": { "int": 10, "mind": 10, "hp": 4 }
+          "delta": {
+            "int": 10,
+            "mind": 10,
+            "hp": 4
+          }
         },
         "fail": {
           "text": "折腾半天把扫地机器人卡进了沙发底，笑着喊孙辈来救场，倒添了不少乐趣。",
-          "delta": { "int": 4, "mind": 7 }
+          "delta": {
+            "int": 4,
+            "mind": 7
+          }
         }
       },
       {
@@ -235,7 +658,52 @@
         "hint": "稳健",
         "success": {
           "text": "纸墨茶香里时间流得很慢，心境澄明如水。",
-          "delta": { "hp": 9, "mind": 10 }
+          "delta": {
+            "hp": 9,
+            "mind": 10
+          }
+        }
+      },
+      {
+        "id": "gamble_beta_bci",
+        "label": "🔥 报名脑机接口消费者首发公测志愿者，赌提前体验赛博永生还是头晕眼花！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "int",
+          "baseChance": 46,
+          "statScale": 0.48,
+          "domain": "tech"
+        },
+        "success": {
+          "text": "用意念直接画出一幅光影巴斯奎特！科技公司高薪聘你做银发首席体验官！",
+          "delta": {
+            "int": 16,
+            "wlth": 18,
+            "mind": 14
+          }
+        },
+        "fail": {
+          "text": "佩戴半小时脑电波疯狂报错触发眩晕模式，赶紧摘下来喝口热茶压压惊！",
+          "delta": {
+            "hp": -7,
+            "mind": -4,
+            "int": 5
+          }
+        }
+      },
+      {
+        "id": "steady_teach_grandkids",
+        "label": "拉上家里小辈一起折腾机器人，把代沟聊成全家最欢乐的科技派对",
+        "type": "steady",
+        "hint": "稳健 · 天伦",
+        "success": {
+          "text": "小辈惊讶你比他们还会玩新玩具，客厅笑声传出了整条走廊。",
+          "delta": {
+            "mind": 12,
+            "hp": 6,
+            "int": 5
+          }
         }
       }
     ]
@@ -255,7 +723,11 @@
         "hint": "稳健 · 享受",
         "success": {
           "text": "钱只有花在热爱与陪伴上才算真正属于你！你把晚年过成了五星级假期。",
-          "delta": { "hp": 10, "mind": 14, "wlth": -4 }
+          "delta": {
+            "hp": 10,
+            "mind": 14,
+            "wlth": -4
+          }
         }
       },
       {
@@ -265,8 +737,67 @@
         "hint": "稳健 · 留痕",
         "success": {
           "text": "每年秋天都能收到几封字迹歪扭却热气腾腾的感谢信，你觉得人生圆满极了。",
-          "delta": { "mind": 16, "int": 5, "wlth": -3 },
+          "delta": {
+            "mind": 16,
+            "int": 5,
+            "wlth": -3
+          },
           "logTag": "晚年在母校设立好奇心奖学金"
+        }
+      },
+      {
+        "id": "gamble_last_angel_bet",
+        "label": "🔥 拿一笔闲钱押注一个疯子科学家的可控核聚变/星际小项目，赌晚年再中头彩！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "wlth",
+          "baseChance": 44,
+          "statScale": 0.45,
+          "domain": "money"
+        },
+        "success": {
+          "text": "核心突破消息一出估值暴涨十倍！七十五岁还能精准踩中人类未来风口！",
+          "delta": {
+            "wlth": 36,
+            "mind": 16,
+            "int": 6
+          }
+        },
+        "fail": {
+          "text": "钱烧光了只换来一张印着你名字的发射台铭牌，你哈哈一笑说「买张船票不亏」！",
+          "delta": {
+            "wlth": -16,
+            "mind": 6
+          }
+        }
+      },
+      {
+        "id": "check_buy_island_hut",
+        "label": "找个海风清甜的南方小渔村长租带院海景房，邀请老友们轮流免费来过冬",
+        "type": "check",
+        "hint": "心态检定",
+        "check": {
+          "stat": "mind",
+          "baseChance": 64,
+          "statScale": 0.42,
+          "domain": "life"
+        },
+        "success": {
+          "text": "小院成了老友圈最火的「海边养老乌托邦」，每天听涛喝茶笑声不断！",
+          "delta": {
+            "hp": 12,
+            "mind": 18,
+            "wlth": -3
+          }
+        },
+        "fail": {
+          "text": "海风太潮墙皮掉了两块，自己动手刷了层亮黄色油漆反倒成了村里最潮的屋子！",
+          "delta": {
+            "hp": 8,
+            "mind": 12,
+            "wlth": -5
+          }
         }
       }
     ]
@@ -286,7 +817,10 @@
         "hint": "稳健",
         "success": {
           "text": "笑声震得茶杯都在晃。有这一桌见证过你全部狼狈与高光的老友，此生无憾。",
-          "delta": { "mind": 14, "hp": 6 }
+          "delta": {
+            "mind": 14,
+            "hp": 6
+          }
         }
       },
       {
@@ -296,7 +830,63 @@
         "hint": "稳健",
         "success": {
           "text": "普通人的历史同样值得被刻在石头上。这套音频后来成了珍贵的家族宝藏。",
-          "delta": { "int": 8, "mind": 12 }
+          "delta": {
+            "int": 8,
+            "mind": 12
+          }
+        }
+      },
+      {
+        "id": "gamble_last_karaoke",
+        "label": "🔥 饭后包下整间复古 KTV 带全桌老家伙嘶吼年轻时的摇滚金曲，赌燃炸今宵！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "hp",
+          "baseChance": 50,
+          "statScale": 0.45,
+          "domain": "social"
+        },
+        "success": {
+          "text": "一群白发少年把房顶唱翻！那一夜的快乐足够照亮余生每一个黄昏！",
+          "delta": {
+            "mind": 22,
+            "hp": 7
+          }
+        },
+        "fail": {
+          "text": "飙高音太猛两三位老哥一起咳到喘气，赶紧集体转场喝冰糖雪梨笑成一团！",
+          "delta": {
+            "hp": -5,
+            "mind": 14
+          }
+        }
+      },
+      {
+        "id": "check_settle_old_bets",
+        "label": "翻出陈年老照片逐一兑现当年吹过的牛皮和欠下的饭局，不留一丁点遗憾",
+        "type": "check",
+        "hint": "社交检定",
+        "check": {
+          "stat": "mind",
+          "baseChance": 64,
+          "statScale": 0.42,
+          "domain": "social"
+        },
+        "success": {
+          "text": "三十年前欠的一顿烤肉、五十年前借的一本书全在这一桌圆满画上句号！",
+          "delta": {
+            "mind": 18,
+            "hp": 6,
+            "wlth": 4
+          }
+        },
+        "fail": {
+          "text": "大家记性都不太好各执一词吵成一团，最后石头剪刀布决定谁买单，笑出眼泪！",
+          "delta": {
+            "mind": 13,
+            "hp": 4
+          }
         }
       }
     ]
@@ -316,7 +906,10 @@
         "hint": "稳健",
         "success": {
           "text": "金句登上本地热搜！你乐呵呵地买了一斤大樱桃回家庆祝。",
-          "delta": { "hp": 11, "mind": 10 }
+          "delta": {
+            "hp": 11,
+            "mind": 10
+          }
         }
       },
       {
@@ -324,10 +917,71 @@
         "label": "凭硬核体魄现场示范一套丝滑太极+深蹲",
         "type": "exclusive",
         "hint": "属性解锁 HP≥80",
-        "req": { "minStats": { "hp": 80 } },
+        "req": {
+          "minStats": {
+            "hp": 80
+          }
+        },
         "success": {
           "text": "全场鼓掌！医生笑着说照你这状态，冲刺百岁寿星完全不是梦！",
-          "delta": { "hp": 14, "mind": 12 }
+          "delta": {
+            "hp": 14,
+            "mind": 12
+          }
+        }
+      },
+      {
+        "id": "gamble_troll_tv",
+        "label": "🔥 对着直播镜头胡说八道「全靠每天喝冰可乐熬夜打游戏」，赌成全网反骨顶流！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "mind",
+          "baseChance": 48,
+          "statScale": 0.45,
+          "domain": "social"
+        },
+        "success": {
+          "text": "全网年轻人把你做成表情包膜拜！饮料品牌连夜送来一屋子纪念礼盒和代言费！",
+          "delta": {
+            "wlth": 18,
+            "mind": 18,
+            "hp": 4
+          }
+        },
+        "fail": {
+          "text": "医院宣传科吓得赶紧掐断采访，回家被医生苦口婆心科普了半小时健康常识！",
+          "delta": {
+            "mind": 8,
+            "hp": 2
+          }
+        }
+      },
+      {
+        "id": "check_share_playbook",
+        "label": "认真把自己的作息、饮食和情绪排雷表整理成一页纸贴在社区公告栏",
+        "type": "check",
+        "hint": "智识检定",
+        "check": {
+          "stat": "int",
+          "baseChance": 62,
+          "statScale": 0.42,
+          "domain": "health"
+        },
+        "success": {
+          "text": "整条街的大爷大妈都拿手机拍下来照着练，你成了社区首席健康总教头！",
+          "delta": {
+            "hp": 12,
+            "int": 6,
+            "mind": 13
+          }
+        },
+        "fail": {
+          "text": "字体写得略潦草被大家围着问东问西，干脆坐在树荫下开了场即兴答疑会！",
+          "delta": {
+            "hp": 8,
+            "mind": 10
+          }
         }
       }
     ]
@@ -347,7 +1001,10 @@
         "hint": "终幕落款",
         "success": {
           "text": "笔尖落下，五幕人生的颜色在你眼前缓缓重叠成一幅浓烈而温柔的杰作。",
-          "delta": { "mind": 12, "hp": 6 }
+          "delta": {
+            "mind": 12,
+            "hp": 6
+          }
         }
       },
       {
@@ -357,7 +1014,62 @@
         "hint": "终幕落款 · 巴斯奎特",
         "success": {
           "text": "就算白发苍苍，你心里那个拿着蜡笔在墙上涂鸦的少年依然没有投降！",
-          "delta": { "mind": 15, "int": 4 }
+          "delta": {
+            "mind": 15,
+            "int": 4
+          }
+        }
+      },
+      {
+        "id": "gamble_cryptic_riddle",
+        "label": "🔥 写下一道只有读懂你一生伏笔的人才能解开的加密谜题，赌留一段百年传说！",
+        "type": "gamble",
+        "hint": "疯狗赌局 · 终幕",
+        "check": {
+          "stat": "int",
+          "baseChance": 50,
+          "statScale": 0.48,
+          "domain": "art"
+        },
+        "success": {
+          "text": "你的墓志铭谜题几十年后竟成了互联网解谜圈圣经，无数人顺着线索读完了你的传奇！",
+          "delta": {
+            "int": 14,
+            "mind": 20
+          }
+        },
+        "fail": {
+          "text": "谜题太绕连你自己第二天都忘了答案，哈哈大笑划掉重来，主打一个潇洒！",
+          "delta": {
+            "mind": 12,
+            "int": 4
+          }
+        }
+      },
+      {
+        "id": "check_leave_blank",
+        "label": "把墓志铭留白一半，写上「欢迎路过的人用粉笔帮我补完下一句」",
+        "type": "check",
+        "hint": "艺术检定",
+        "check": {
+          "stat": "mind",
+          "baseChance": 64,
+          "statScale": 0.42,
+          "domain": "art"
+        },
+        "success": {
+          "text": "开放式结局！就像一幅永不干透的巴斯奎特画布，永远向世界敞开！",
+          "delta": {
+            "mind": 18,
+            "hp": 6
+          }
+        },
+        "fail": {
+          "text": "小辈说太前卫了怕大家不好意思动笔，你笑着自己先画了颗大星星开了头！",
+          "delta": {
+            "mind": 13,
+            "hp": 5
+          }
         }
       }
     ]
@@ -377,7 +1089,10 @@
         "hint": "稳健",
         "success": {
           "text": "物件流转去了新主人手里，你的房间空明透亮，心里满当当的。",
-          "delta": { "mind": 12, "int": 6 }
+          "delta": {
+            "mind": 12,
+            "int": 6
+          }
         }
       },
       {
@@ -387,7 +1102,64 @@
         "hint": "稳健",
         "success": {
           "text": "哪怕百年之后，依然会有人顺着你的脚注看见这个滚烫的时代。",
-          "delta": { "int": 9, "mind": 10 }
+          "delta": {
+            "int": 9,
+            "mind": 10
+          }
+        }
+      },
+      {
+        "id": "gamble_blindbox_sale",
+        "label": "🔥 把一生旧物装进五十个「人生盲盒」一元义卖，赌每盒都藏着奇妙缘分！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "mind",
+          "baseChance": 50,
+          "statScale": 0.45,
+          "domain": "art"
+        },
+        "success": {
+          "text": "盲盒被年轻人抢爆！有人拆出你的绝版车票和手写金句感动到全网寻人致谢！",
+          "delta": {
+            "mind": 22,
+            "wlth": 10,
+            "hp": 4
+          }
+        },
+        "fail": {
+          "text": "不小心把老花镜也装进盲盒送了出去，还好买到的小姑娘笑着专程给你送了回来！",
+          "delta": {
+            "mind": 13,
+            "hp": 3
+          }
+        }
+      },
+      {
+        "id": "check_rare_appraisal",
+        "label": "请旧书店行家仔细清点绝版首印本，挑出压箱底珍品变现请全家大吃一顿",
+        "type": "check",
+        "hint": "理财检定",
+        "check": {
+          "stat": "wlth",
+          "baseChance": 62,
+          "statScale": 0.42,
+          "domain": "money"
+        },
+        "success": {
+          "text": "书架角落真翻出几本绝版签名初印！卖出一笔惊喜零花钱请全家族吃了顿盛宴！",
+          "delta": {
+            "wlth": 18,
+            "mind": 12,
+            "hp": 4
+          }
+        },
+        "fail": {
+          "text": "全是市面上常见平装本不值大钱，但翻书页里的批注回忆值回千金！",
+          "delta": {
+            "mind": 11,
+            "int": 4
+          }
         }
       }
     ]
@@ -407,7 +1179,10 @@
         "hint": "稳健",
         "success": {
           "text": "画得肆意张扬，来访的家人看呆了，直接把它挂在了客厅最显眼的 C 位。",
-          "delta": { "mind": 14, "hp": 4 }
+          "delta": {
+            "mind": 14,
+            "hp": 4
+          }
         }
       },
       {
@@ -417,7 +1192,67 @@
         "hint": "稳健",
         "success": {
           "text": "信里只有一句核心剧透：「别怕，你后来过得比想象中精彩得多。」",
-          "delta": { "mind": 16, "hp": 3 }
+          "delta": {
+            "mind": 16,
+            "hp": 3
+          }
+        }
+      },
+      {
+        "id": "gamble_submit_biennale",
+        "label": "🔥 匿名把这幅晚年狂想原作投稿国际双年展，赌八十岁一举惊艳艺术界！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "mind",
+          "baseChance": 46,
+          "statScale": 0.48,
+          "domain": "art"
+        },
+        "success": {
+          "text": "评委以为是二十岁天才新锐，揭晓作者年龄那一刻全场起立鼓掌！高价入藏！",
+          "delta": {
+            "wlth": 24,
+            "mind": 22,
+            "int": 6
+          },
+          "addTags": [
+            "tag_wild_curator"
+          ]
+        },
+        "fail": {
+          "text": "没入围主展厅，但被展馆外的小咖啡馆老板一眼看中挂进了店里最亮的墙！",
+          "delta": {
+            "mind": 13,
+            "hp": 4
+          }
+        }
+      },
+      {
+        "id": "check_compose_voice",
+        "label": "趁灵感滚烫，对着手机哼出一段属于自己五幕人生的终曲旋律并让 AI 编曲",
+        "type": "check",
+        "hint": "艺术检定",
+        "check": {
+          "stat": "int",
+          "baseChance": 62,
+          "statScale": 0.42,
+          "domain": "art"
+        },
+        "success": {
+          "text": "听着合成出的交响与电子涂鸦声效，你闭上眼，仿佛把一生重映了一遍！",
+          "delta": {
+            "mind": 18,
+            "int": 8,
+            "hp": 4
+          }
+        },
+        "fail": {
+          "text": "AI 把你哼的调子配成了赛博广场舞风，全家人听完笑得直拍大腿！",
+          "delta": {
+            "mind": 14,
+            "hp": 5
+          }
         }
       }
     ]
@@ -435,14 +1270,26 @@
         "label": "哈哈一笑弃车保帅，走一步谁也没想到的险招",
         "type": "check",
         "hint": "智识检定",
-        "check": { "stat": "int", "baseChance": 60, "statScale": 0.45, "domain": "study" },
+        "check": {
+          "stat": "int",
+          "baseChance": 60,
+          "statScale": 0.45,
+          "domain": "study"
+        },
         "success": {
           "text": "绝杀！围观大爷们集体叫好，老棋友拍着大腿说下辈子必须赢回来。",
-          "delta": { "int": 8, "mind": 12, "hp": 5 }
+          "delta": {
+            "int": 8,
+            "mind": 12,
+            "hp": 5
+          }
         },
         "fail": {
           "text": "惜败半子，但你俩笑得像赢了世界杯，约好明天继续喝茶复盘。",
-          "delta": { "mind": 10, "hp": 6 }
+          "delta": {
+            "mind": 10,
+            "hp": 6
+          }
         }
       },
       {
@@ -452,7 +1299,69 @@
         "hint": "稳健",
         "success": {
           "text": "输赢早就不重要了，此刻阳光正好，茶还是热的。",
-          "delta": { "hp": 10, "mind": 11 }
+          "delta": {
+            "hp": 10,
+            "mind": 11
+          }
+        }
+      },
+      {
+        "id": "gamble_blindfold_endgame",
+        "label": "🔥 哈哈大笑提议最后十步闭眼盲棋决胜负，赢了老棋友请喝全城最贵好茶！",
+        "type": "gamble",
+        "hint": "疯狗赌局",
+        "check": {
+          "stat": "int",
+          "baseChance": 46,
+          "statScale": 0.5,
+          "domain": "study"
+        },
+        "success": {
+          "text": "十步盲棋滴水不漏绝杀收官！全公园围观大爷鼓掌叫绝，这杯顶配普洱太香了！",
+          "delta": {
+            "int": 14,
+            "mind": 20,
+            "hp": 6
+          }
+        },
+        "fail": {
+          "text": "盲棋把马跳进了河里惹得满场爆笑，你爽快认输买单，夕阳照得人暖洋洋的！",
+          "delta": {
+            "mind": 14,
+            "hp": 5,
+            "wlth": -2
+          }
+        }
+      },
+      {
+        "id": "desp_low_hp_smile_pass",
+        "label": "⚡ 眼皮微沉精力见底，索性把棋子交给旁边看傻的小学生替你走完最后三步",
+        "type": "desperate",
+        "hint": "绝境破局 · HP≤45",
+        "req": {
+          "maxStats": {
+            "hp": 45
+          }
+        },
+        "check": {
+          "stat": "mind",
+          "baseChance": 66,
+          "statScale": 0.4,
+          "domain": "life"
+        },
+        "success": {
+          "text": "小孩鬼灵精怪走出一步神来之笔逆转残局！你在暖阳里眯眼笑得安详满足。",
+          "delta": {
+            "mind": 20,
+            "hp": 10
+          }
+        },
+        "fail": {
+          "text": "小孩把你老帅直接送进了炮口，但满场欢笑里你觉得把世界交出去一点也不遗憾。",
+          "delta": {
+            "mind": 15,
+            "hp": 8
+          }
         }
       }
     ]

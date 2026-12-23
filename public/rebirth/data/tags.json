@@ -238,5 +238,41 @@
     "desc": "回家有盏灯、桌上有一盘热炒青菜，这是抵御虚无的终极护盾。",
     "passiveDesc": "每幕心态 +2、健康 +1",
     "passive": { "turnDelta": { "mind": 2, "hp": 1 } }
+  },
+  {
+    "id": "tag_insomnia_curse",
+    "label": "#深夜失眠症",
+    "category": "curse",
+    "negative": true,
+    "desc": "凌晨三点盯着天花板把前半生尴尬事全复盘了一遍，天亮才迷糊过去。",
+    "passiveDesc": "负面词条：每幕健康 -2、心态 -1，但智识检定 +6%（半夜常冒奇招）",
+    "passive": { "turnDelta": { "hp": -2, "mind": -1 }, "checkBonusStat": { "int": 6 } }
+  },
+  {
+    "id": "tag_social_death",
+    "label": "#大型社死现场",
+    "category": "curse",
+    "negative": true,
+    "desc": "全群静音的那三分钟刻进了骨灰盒，但也让你彻底看开了面子这东西。",
+    "passiveDesc": "负面词条：社交检定 -6%，但高风险赌局检定 +7%（脸都不要了还怕啥）",
+    "passive": { "checkBonusDomain": { "social": -6 }, "checkBonusGamble": 7 }
+  },
+  {
+    "id": "tag_overdraft_chain",
+    "label": "#循环套现贷",
+    "category": "curse",
+    "negative": true,
+    "desc": "七张卡的账单日拼成了一张精密齿轮表，稍微慢半拍就会轰然卡死。",
+    "passiveDesc": "负面词条：每幕资产 -3、心态 -1，但解锁多幕「穷疯了」绝境翻盘选项",
+    "passive": { "turnDelta": { "wlth": -3, "mind": -1 }, "checkBonusGamble": 5 }
+  },
+  {
+    "id": "tag_subhealth_alarm",
+    "label": "#亚健康红灯",
+    "category": "curse",
+    "negative": true,
+    "desc": "肩颈像水泥块、心率像过山车，咖啡已经从提神变成止痛。",
+    "passiveDesc": "负面词条：每幕健康 -2，但资产收益 ×1.08（燃命换效率）",
+    "passive": { "turnDelta": { "hp": -2 }, "gainMult": { "wlth": 1.08 } }
   }
 ]

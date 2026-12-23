@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>人生重开 · 五幕画布 | REBIRTH</title>
-  <meta name="description" content="巴斯奎特五幕变色 × 当代人生重开文字肉鸽（手机优先离线 PWA）" />
+  <title>人生重开 · 五幕画布 | REBIRTH V2</title>
+  <meta name="description" content="巴斯奎特五幕变色 × 当代人生重开文字肉鸽 V2（多选项高刺激强博弈 · 离线 PWA）" />
   <meta name="theme-color" content="#E8DEC8" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -13,6 +13,19 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <!-- VFX 6: Danger / Blood-Sacrifice Edge Vignette (non-blocking) -->
+  <div class="danger-vignette" id="danger-vignette" aria-hidden="true"></div>
+
+  <!-- VFX 5: Basquiat 3-Color Wide Brush Paint Swipe Overlay -->
+  <div class="paint-swipe" id="paint-swipe" aria-hidden="true">
+    <div class="paint-band band-1"></div>
+    <div class="paint-band band-2"></div>
+    <div class="paint-band band-3"></div>
+  </div>
+
+  <!-- VFX 3: Ephemeral Oil-Paint Shard Burst Layer -->
+  <div class="fx-burst-layer" id="fx-burst-layer" aria-hidden="true"></div>
+
   <div class="app-shell">
     <!-- Persistent Top Bar -->
     <header class="topbar" role="banner">
@@ -23,13 +36,16 @@
         </svg>
         <span class="brand-title-wrap">
           <span class="brand-title">五幕重开 ©</span>
-          <span class="brand-sub" id="topbar-sub">REBIRTH · 5 ACTS</span>
+          <span class="brand-sub" id="topbar-sub">REBIRTH · V2</span>
         </span>
       </button>
 
       <div class="topbar-actions">
+        <button type="button" class="icon-btn icon-btn-compact" id="btn-sfx" aria-pressed="true" title="开关合成音效">
+          <span id="sfx-icon">🔊</span>
+        </button>
         <button type="button" class="icon-btn" id="btn-chronicle" title="本世编年史" style="display:none;">
-          <span>📜</span><span>编年史</span>
+          <span>📜</span><span class="btn-hide-xs">史</span>
         </button>
         <button type="button" class="icon-btn" id="btn-codex" title="结局图鉴与轮回点数">
           <span>👑</span><span id="codex-counter">0/24</span>
@@ -121,7 +137,7 @@
     </footer>
   </div>
 
-  <!-- Universal Bottom Sheet Modal (Chronicle / Codex / Poster Preview) -->
+  <!-- Universal Bottom Sheet Modal (Chronicle / Codex / Build Details / Poster Preview) -->
   <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-sheet">
       <div class="modal-head">

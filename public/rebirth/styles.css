@@ -1509,3 +1509,821 @@ html[data-palette="act4"] .chronicle-ch {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* ==========================================================================
+   V2 UPGRADE: ANTI-CLS HUD, TACTICS BAR, 4-TIER ROLLER, BLACK MARKET,
+   6 BASQUIAT VFX, & 5 BESPOKE ENDING CARD STYLES
+   ========================================================================== */
+
+.icon-btn-compact {
+  min-width: 38px;
+  padding: 0 7px;
+}
+
+@media (max-width: 410px) {
+  .topbar-brand {
+    gap: 5px;
+    padding: 2px 2px;
+  }
+  .btn-hide-xs {
+    display: none;
+  }
+  .icon-btn {
+    min-width: 36px;
+    min-height: 40px;
+    padding: 0 6px;
+    font-size: 11px;
+  }
+}
+
+/* Fixed Single-Row Build/Relic/Tag Strip (Anti-CLS: constant height 36px) */
+.build-strip-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  min-height: 36px;
+  max-height: 36px;
+}
+
+.build-strip-scroll {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 0;
+}
+
+.build-strip-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.build-strip-scroll .build-chip {
+  flex-shrink: 0;
+  white-space: nowrap;
+  min-height: 28px;
+  height: 28px;
+  padding: 0 8px;
+  font-size: 11px;
+}
+
+.build-chip-relic {
+  background-color: var(--accent-1);
+  color: var(--accent-1-ink);
+}
+
+.build-chip-curse {
+  background-color: #1A1214;
+  color: #FF6B6B;
+  border-color: #E6322E;
+}
+
+.build-chip-contract {
+  background-color: #2B1910;
+  color: #FFD21F;
+  border-color: #FFD21F;
+}
+
+.build-all-btn {
+  flex-shrink: 0;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 900;
+  border: 1.5px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Active Tactics Bar (ALL-IN / REROLL / SHUFFLE) */
+.tactics-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  min-height: 44px;
+}
+
+.tactic-btn {
+  min-height: 44px;
+  padding: 6px 6px;
+  border: 2px solid var(--border);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 2.5px 2.5px 0 var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 900;
+  white-space: nowrap;
+  transition: transform 0.1s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.tactic-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0 0 0 var(--shadow);
+}
+
+.tactic-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tactic-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 900;
+  padding: 1px 5px;
+  border: 1.5px solid currentColor;
+}
+
+.tactic-btn.armed {
+  background: var(--accent-1);
+  color: var(--accent-1-ink);
+  border-color: var(--border);
+  box-shadow: 3px 3px 0 var(--accent-3);
+  animation: tacticPulse 1.1s ease-in-out infinite;
+}
+
+@keyframes tacticPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.025); }
+}
+
+/* Stable Play Card & Gentle Turn Transition (Anti-CLS) */
+.event-card-stable {
+  position: relative;
+  min-height: 448px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.event-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: stageEnter 0.18s ease-out both;
+}
+
+@keyframes stageEnter {
+  from { opacity: 0.25; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.event-title {
+  font-size: 20px;
+  line-height: 1.28;
+}
+
+.event-body {
+  font-size: 15.5px;
+  line-height: 1.68;
+}
+
+/* Refined Compact 4-5 Choices for Mobile Comfort */
+.choices-list {
+  gap: 8px;
+}
+
+.choice-btn {
+  min-height: 50px;
+  padding: 10px 11px;
+  gap: 4px;
+}
+
+.choice-label {
+  font-size: 14px;
+  line-height: 1.42;
+}
+
+.choice-btn.choice-desperate {
+  border-color: var(--accent-1);
+  background: linear-gradient(135deg, var(--card-alt) 0%, rgba(217, 56, 30, 0.14) 100%);
+}
+
+.choice-type-pill.pill-desperate {
+  background: #171412;
+  color: #FFD21F;
+  border-color: var(--accent-1);
+}
+
+.choice-btn.allin-preview {
+  border-color: var(--accent-1);
+  box-shadow: 4px 4px 0 var(--accent-1);
+}
+
+.allin-tag-inline {
+  display: inline-block;
+  padding: 1px 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 900;
+  background: var(--accent-1);
+  color: var(--accent-1-ink);
+  border: 1px solid var(--border);
+}
+
+.choice-stat-preview {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+/* 0.3s Dice Rolling Box & 4-Tier Basquiat Stamps */
+.dice-rolling-box {
+  padding: 26px 14px;
+  border: 2.5px dashed var(--border);
+  background: var(--card-alt);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  min-height: 180px;
+}
+
+.dice-rolling-num {
+  font-family: var(--font-mono);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--accent-1);
+}
+
+.dice-rolling-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.roll-banner {
+  position: relative;
+  padding: 10px 12px;
+  border: 2.5px solid var(--border);
+}
+
+.roll-banner.roll-crit {
+  background: #FFD21F;
+  color: #151311;
+  border-color: #151311;
+  box-shadow: 4px 4px 0 #D9381E;
+}
+
+.roll-banner.roll-busted {
+  background: #171214;
+  color: #FF5D59;
+  border-color: #E6322E;
+  box-shadow: 4px 4px 0 #E6322E;
+}
+
+.roll-tier-stamp {
+  display: inline-block;
+  padding: 2px 9px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  border: 2.5px solid currentColor;
+  transform: rotate(-3deg);
+  animation: stampSlam 0.24s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+
+@keyframes stampSlam {
+  0% { opacity: 0; transform: scale(1.85) rotate(-10deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-3deg); }
+}
+
+.btn-reroll-action {
+  background: var(--accent-3);
+  color: var(--accent-3-ink);
+  border: 2.5px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow);
+  min-height: 48px;
+  width: 100%;
+  font-size: 14.5px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.btn-reroll-action:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--shadow);
+}
+
+.tag-curse-badge {
+  padding: 7px 10px;
+  font-size: 12.5px;
+  font-weight: 900;
+  border: 2px solid #E6322E;
+  background: #1B1316;
+  color: #FF7875;
+}
+
+/* ==================== BLACK MARKET (ACT TRANSITION) ==================== */
+.market-head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed var(--border);
+}
+
+.market-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.market-sub {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.market-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.relic-card {
+  width: 100%;
+  padding: 11px 12px;
+  background: var(--card-alt);
+  color: var(--ink);
+  border: 2.5px solid var(--border);
+  box-shadow: 4px 4px 0 var(--shadow);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.relic-card:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--shadow);
+}
+
+.relic-card:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--shadow);
+}
+
+.relic-card.relic-contract {
+  border-left: 7px solid var(--accent-1);
+}
+
+.relic-card.relic-cursed {
+  border-left: 7px solid var(--accent-3);
+}
+
+.relic-card.relic-relic {
+  border-left: 7px solid var(--accent-2);
+}
+
+.relic-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.relic-name {
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.relic-flavor {
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.relic-effect {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--good);
+}
+
+.relic-risk {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+/* ==================== 6 BASQUIAT KEY VFX ==================== */
+
+/* VFX 1: Black Swan RGB Chromatic Aberration + Hazard Tape */
+.event-card.fx-blackswan {
+  border-color: #E6322E;
+  box-shadow: -3px 0 0 rgba(0, 240, 255, 0.7), 5px 5px 0 #E6322E;
+  animation: bsChromaticJitter 0.42s ease-out both;
+}
+
+@keyframes bsChromaticJitter {
+  0% { transform: translate(0, 0); filter: drop-shadow(-3px 0 0 #00F0FF) drop-shadow(3px 0 0 #FF3B7F); }
+  25% { transform: translate(-4px, 1px); }
+  50% { transform: translate(4px, -1px); filter: drop-shadow(3px 0 0 #00F0FF) drop-shadow(-3px 0 0 #FF3B7F); }
+  75% { transform: translate(-2px, 0); }
+  100% { transform: translate(0, 0); filter: none; }
+}
+
+.bs-hazard-tape {
+  margin: -16px -16px 2px;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #151311;
+  background: repeating-linear-gradient(
+    -45deg,
+    #FFD21F,
+    #FFD21F 12px,
+    #151311 12px,
+    #151311 24px
+  );
+  border-bottom: 2.5px solid var(--border);
+  animation: tapeSlideDown 0.28s ease-out both;
+}
+
+.bs-hazard-tape span {
+  display: inline-block;
+  padding: 1px 7px;
+  background: #FFD21F;
+  border: 1.5px solid #151311;
+}
+
+@keyframes tapeSlideDown {
+  from { opacity: 0; transform: translateY(-100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* VFX 2: Cross-Act Foreshadow Payoff Memory Ribbon + Gold Frame */
+.event-card.fx-foreshadow {
+  border-color: #D49B00;
+  box-shadow: 0 0 0 2px #FFD21F, 5px 5px 0 var(--shadow);
+}
+
+.foreshadow-ribbon {
+  align-self: flex-end;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 900;
+  background: #F4E6BE;
+  color: #2B210C;
+  border: 2px solid #8A6510;
+  box-shadow: 3px 3px 0 #8A6510;
+  animation: ribbonSlideIn 0.32s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+}
+
+@keyframes ribbonSlideIn {
+  from { opacity: 0; transform: translateX(36px) rotate(1deg); }
+  to { opacity: 1; transform: translateX(0) rotate(-0.8deg); }
+}
+
+/* VFX 3: Critical Gold Pop + Oil-Paint Shards */
+.event-card.fx-crit-pop {
+  border-color: #FFD21F;
+  box-shadow: 0 0 0 3px #FFD21F, 6px 6px 0 #D9381E;
+  animation: critPop 0.34s ease-out;
+}
+
+@keyframes critPop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.018); }
+  100% { transform: scale(1); }
+}
+
+.fx-burst-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 80;
+  overflow: hidden;
+}
+
+.paint-shard {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid #151311;
+  animation: shardFly 0.68s cubic-bezier(0.15, 0.85, 0.25, 1) forwards;
+}
+
+@keyframes shardFly {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(0.3); }
+}
+
+/* VFX 4: Busted Horizontal Card Hard Shake */
+.event-card.fx-busted-shake {
+  border-color: #E6322E;
+  box-shadow: 0 0 0 2px #E6322E, 5px 5px 0 #E6322E;
+  animation: bustedShake 0.4s ease-in-out both;
+}
+
+@keyframes bustedShake {
+  0%, 100% { transform: translateX(0); }
+  16% { transform: translateX(-7px); }
+  33% { transform: translateX(7px); }
+  50% { transform: translateX(-5px); }
+  68% { transform: translateX(5px); }
+  84% { transform: translateX(-2px); }
+}
+
+/* VFX 5: 3-Color Basquiat Wide Brush Paint Swipe (Act Transition) */
+.paint-swipe {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  pointer-events: none;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.paint-swipe.active {
+  visibility: visible;
+}
+
+.paint-band {
+  position: absolute;
+  top: -12%;
+  left: -130%;
+  width: 135%;
+  height: 44%;
+  transform: skewX(-16deg);
+  border-top: 4px solid #151311;
+  border-bottom: 4px solid #151311;
+}
+
+.paint-band.band-1 { top: -8%; background: var(--sw1, #E5AA10); }
+.paint-band.band-2 { top: 30%; background: var(--sw2, #D92365); }
+.paint-band.band-3 { top: 68%; background: var(--sw3, #004FE0); }
+
+.paint-swipe.active .band-1 { animation: brushSwipe 0.56s cubic-bezier(0.65, 0, 0.35, 1) 0s forwards; }
+.paint-swipe.active .band-2 { animation: brushSwipe 0.56s cubic-bezier(0.65, 0, 0.35, 1) 0.05s forwards; }
+.paint-swipe.active .band-3 { animation: brushSwipe 0.56s cubic-bezier(0.65, 0, 0.35, 1) 0.1s forwards; }
+
+@keyframes brushSwipe {
+  0% { left: -145%; }
+  46% { left: -12%; }
+  100% { left: 125%; }
+}
+
+/* VFX 6: Danger / Near-Death Crimson Edge Vignette */
+.danger-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+  box-shadow: inset 0 0 64px rgba(220, 34, 34, 0.44), inset 0 0 18px rgba(220, 34, 34, 0.36);
+  transition: opacity 0.35s ease;
+}
+
+.danger-vignette.active {
+  opacity: 1;
+  animation: dangerPulse 1.9s ease-in-out infinite;
+}
+
+@keyframes dangerPulse {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 1; }
+}
+
+/* ==================== 5 BESPOKE ENDING CARD STYLES ==================== */
+
+/* 1. disaster: Charcoal + Crimson Medical Chart + Animated ECG Flatline */
+.poster-card.style-disaster {
+  background: #1B191E;
+  color: #F5EFE6;
+  border-color: #E6322E;
+  box-shadow: 6px 6px 0 #E6322E;
+}
+.poster-card.style-disaster .poster-ending-sub,
+.poster-card.style-disaster .poster-foot,
+.poster-card.style-disaster .poster-hl-title,
+.poster-card.style-disaster .stat-head {
+  color: #B8ACA4;
+}
+.poster-card.style-disaster .poster-desc,
+.poster-card.style-disaster .stat-num {
+  color: #F5EFE6;
+}
+.poster-card.style-disaster .stat-box,
+.poster-card.style-disaster .poster-epitaph,
+.poster-card.style-disaster .poster-highlights,
+.poster-card.style-disaster .era-effect {
+  background: #262127;
+  color: #F5EFE6;
+  border-color: #E6322E;
+}
+.poster-card.style-disaster .poster-grade-box {
+  background: #E6322E;
+  color: #F5EFE6;
+  border-color: #F5EFE6;
+}
+
+.ecg-strip {
+  width: 100%;
+  height: 36px;
+  display: block;
+}
+
+.ecg-line {
+  fill: none;
+  stroke: #E6322E;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: ecgDraw 1.5s ease-out forwards;
+}
+
+@keyframes ecgDraw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* 2. crown: Hot Chrome Yellow TIME Cover + Gilded Sheen */
+.poster-card.style-crown {
+  position: relative;
+  overflow: hidden;
+  background: #FAF4E4;
+  color: #151311;
+  border: 4px double #151311;
+  outline: 3px solid #E5AA10;
+  outline-offset: -8px;
+  box-shadow: 6px 6px 0 #151311;
+}
+
+.poster-card.style-crown::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 210, 31, 0.34) 50%, transparent 75%);
+  animation: goldSheen 3.2s ease-in-out infinite;
+}
+
+@keyframes goldSheen {
+  0% { left: -120%; }
+  45%, 100% { left: 150%; }
+}
+
+.crown-masthead {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-align: center;
+  padding: 4px 6px;
+  background: #E5AA10;
+  color: #151311;
+  border: 2px solid #151311;
+}
+
+/* 3. chill: Verdigris Teal Vintage Postcard + Dashed Frame & Sea Waves */
+.poster-card.style-chill {
+  background: #F4EFE0;
+  color: #141918;
+  border: 3px solid #103A39;
+  outline: 2px dashed #27B89C;
+  outline-offset: -8px;
+  box-shadow: 6px 6px 0 #103A39;
+}
+
+.chill-postcard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 900;
+  color: #103A39;
+  border-bottom: 2px dashed #27B89C;
+  padding-bottom: 6px;
+}
+
+.postmark-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 1.5px dashed #FF5733;
+  color: #FF5733;
+  border-radius: 999px;
+  transform: rotate(-6deg);
+}
+
+/* 4. gallery: Plaster Museum Wall Label + Cobalt Spine + Catalog Number */
+.poster-card.style-gallery {
+  background: #F0ECE3;
+  color: #191817;
+  border: 2.5px solid #191817;
+  border-left: 11px solid #005BB5;
+  box-shadow: 6px 6px 0 #191817;
+}
+
+.gallery-plaque {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 900;
+  padding: 4px 8px;
+  background: #E2DDD2;
+  border-left: 4px solid #005BB5;
+  color: #191817;
+}
+
+/* 5. secret: Midnight Obsidian Holographic Glitch Oracle */
+.poster-card.style-secret {
+  background: #14141B;
+  color: #F5F1E6;
+  border: 2.5px solid #00F0FF;
+  box-shadow: -3px -3px 0 #C5F000, 5px 5px 0 #FF3B7F;
+}
+
+.poster-card.style-secret .poster-ending-title {
+  text-shadow: -1.5px 0 #00F0FF, 1.5px 0 #FF3B7F;
+}
+
+.poster-card.style-secret .poster-ending-sub,
+.poster-card.style-secret .poster-foot,
+.poster-card.style-secret .poster-hl-title,
+.poster-card.style-secret .stat-head {
+  color: #B2B5C6;
+}
+
+.poster-card.style-secret .poster-desc,
+.poster-card.style-secret .stat-num {
+  color: #F5F1E6;
+}
+
+.poster-card.style-secret .stat-box,
+.poster-card.style-secret .poster-epitaph,
+.poster-card.style-secret .poster-highlights,
+.poster-card.style-secret .era-effect {
+  background: #1F202B;
+  color: #F5F1E6;
+  border-color: #00F0FF;
+}
+
+.poster-card.style-secret .poster-grade-box {
+  background: #C5F000;
+  color: #14141B;
+  border-color: #00F0FF;
+}
+
+.secret-oracle-bar {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-align: center;
+  padding: 4px 6px;
+  background: linear-gradient(90deg, rgba(0,240,255,0.18), rgba(255,59,127,0.22), rgba(197,240,0,0.18));
+  border: 1.5px solid #00F0FF;
+  color: #C5F000;
+}
+
+/* Respect prefers-reduced-motion across ALL VFX & animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .paint-swipe {
+    display: none !important;
+  }
+  .fx-burst-layer {
+    display: none !important;
+  }
+}
+

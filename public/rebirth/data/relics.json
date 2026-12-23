@@ -1,0 +1,248 @@
+[
+  {
+    "id": "rel_blood_dividend",
+    "name": "献血分红协议",
+    "badge": "禁忌契约",
+    "rarity": "contract",
+    "flavor": "合同背面用极小的字写着：青春按克称重，利润按倍结算。",
+    "effectDesc": "所有高风险赌局与梭哈的正收益 ×1.45",
+    "riskDesc": "立即健康 -9，且本局健康上限锁死在 92",
+    "hooks": {
+      "onAcquire": { "delta": { "hp": -9 }, "setHpMaxCap": 92 },
+      "gambleWinMult": 1.45
+    }
+  },
+  {
+    "id": "rel_leverage_bet",
+    "name": "三年对赌杠杆",
+    "badge": "禁忌契约",
+    "rarity": "contract",
+    "flavor": "资方把支票推过桌面：先拿钱上牌桌，三幕后我们来查账。",
+    "effectDesc": "立即借入资产 +24；3 幕后若资产 ≥ 62，免还且额外心态 +10",
+    "riskDesc": "到期若资产不足 62，强制罚没资产 -24、心态 -10 并挂 #循环套现贷",
+    "hooks": {
+      "onAcquire": {
+        "delta": { "wlth": 24 },
+        "addContract": {
+          "id": "ctr_leverage_bet",
+          "name": "三年对赌验收",
+          "turnsLeft": 3,
+          "targetWlth": 62,
+          "passDelta": { "mind": 10, "wlth": 6 },
+          "failDelta": { "wlth": -24, "mind": -10 },
+          "failTag": "tag_overdraft_chain"
+        }
+      }
+    }
+  },
+  {
+    "id": "rel_berserk_dice",
+    "name": "绝境肾上腺骰",
+    "badge": "命运筹码",
+    "rarity": "relic",
+    "flavor": "普通人在悬崖边腿软，你在悬崖边看清了风向。",
+    "effectDesc": "当健康 ≤ 44 时，大成功暴击率翻倍、全检定 +10%，且免疫 💀大失败",
+    "riskDesc": "需要主动控血维持残血状态才能触发满额威力",
+    "hooks": {
+      "lowHpBerserk": { "threshold": 44, "critMult": 2, "checkBonus": 10, "immuneBusted": true }
+    }
+  },
+  {
+    "id": "rel_curse_alchemist",
+    "name": "黑红变现术",
+    "badge": "疯狗赌具",
+    "rarity": "cursed",
+    "flavor": "社死？负债？失眠？剪成短视频全是流量密码！",
+    "effectDesc": "每次获得负面词条立刻变现资产 +11、心态 +5；每背 1 个负面词条全检定 +5%",
+    "riskDesc": "鼓励你主动踩雷背诅咒，小心负面每幕扣血叠加",
+    "hooks": {
+      "onNegativeTagGain": { "wlth": 11, "mind": 5 },
+      "perNegativeTagCheckBonus": 5
+    }
+  },
+  {
+    "id": "rel_allin_reload",
+    "name": "无限弹夹 · 梭哈令",
+    "badge": "疯狗赌具",
+    "rarity": "cursed",
+    "flavor": "只要这一把赢了，下一把的筹码桌上自带。",
+    "effectDesc": "立刻 +2 次🔥梭哈；每次梭哈成功立刻返还 1 次梭哈并额外资产 +8",
+    "riskDesc": "梭哈失败时，额外承受健康 -6 反噬",
+    "hooks": {
+      "onAcquire": { "tactics": { "allIn": 2 } },
+      "allInRefundOnWin": true,
+      "allInWinWlthBonus": 8,
+      "allInFailHpPenalty": 6
+    }
+  },
+  {
+    "id": "rel_loaded_die",
+    "name": "灌铅命运骰",
+    "badge": "命运筹码",
+    "rarity": "relic",
+    "flavor": "别问重心在哪，问就是物理法则站在你这边。",
+    "effectDesc": "立刻 +2 次🎲改命；大成功判定区间 +10 点，大失败线收紧至 ≥ 96",
+    "riskDesc": "立刻扣除心态 -4（良心微微一痛）",
+    "hooks": {
+      "onAcquire": { "tactics": { "reroll": 2 }, "delta": { "mind": -4 } },
+      "critThresholdBonus": 10,
+      "bustedThreshold": 96
+    }
+  },
+  {
+    "id": "rel_blindbox_whale",
+    "name": "命运盲盒豪赌",
+    "badge": "疯狗赌具",
+    "rarity": "cursed",
+    "flavor": "黑市摊主敲着漆黑铁盒：签字就开，不许反悔。",
+    "effectDesc": "立刻开盒：50% 概率全属性 +12 并赠🔥梭哈 +1；50% 概率资产 -14、健康 -8 但赠🔥梭哈 +2、🎲改命 +2",
+    "riskDesc": "一半概率当场挨一记重拳，但战术弹药直接拉满",
+    "hooks": {
+      "onAcquire": { "blindBox": true }
+    }
+  },
+  {
+    "id": "rel_glass_cannon",
+    "name": "玻璃大炮执照",
+    "badge": "禁忌契约",
+    "rarity": "contract",
+    "flavor": "防御归零，火力全开，每一幕都在走钢丝。",
+    "effectDesc": "本局所有正面属性收益 ×1.35",
+    "riskDesc": "本局所有负面属性损失也 ×1.35（极易暴毙或暴富）",
+    "hooks": {
+      "gainMultAll": 1.35,
+      "lossMultAll": 1.35
+    }
+  },
+  {
+    "id": "rel_failure_dividend",
+    "name": "失败学大师证",
+    "badge": "命运筹码",
+    "rarity": "relic",
+    "flavor": "每一次翻车都能写成十万加复盘长文，付费阅读。",
+    "effectDesc": "每次掷骰失败或大失败时，反手收获智识 +8、资产 +6，且 50% 概率 +1 次🎲改命",
+    "riskDesc": "大失败仍会触发原本的惨痛惩罚",
+    "hooks": {
+      "onRollFail": { "int": 8, "wlth": 6, "rerollChance": 0.5 }
+    }
+  },
+  {
+    "id": "rel_shuffle_king",
+    "name": "老千洗牌袖",
+    "badge": "命运筹码",
+    "rarity": "relic",
+    "flavor": "不喜欢发到手的命运？袖口一抖，换一张。",
+    "effectDesc": "立刻 +3 次🃏换牌；换牌不再扣心态，反而心态 +4 且本幕检定 +12%",
+    "riskDesc": "无负面代价，专注精准挑牌与刷伏笔",
+    "hooks": {
+      "onAcquire": { "tactics": { "shuffle": 3 } },
+      "freeShuffleBuff": { "mind": 4, "checkBonus": 12 }
+    }
+  },
+  {
+    "id": "rel_mind_shield",
+    "name": "厚黑防破防甲",
+    "badge": "命运筹码",
+    "rarity": "relic",
+    "flavor": "脸皮焊成钛合金后，世界上就没有能让你内耗的话术。",
+    "effectDesc": "所有心态损失减半，且免疫大失败带来的额外心态崩盘",
+    "riskDesc": "立即扣除智识 -4（略微降低共情雷达）",
+    "hooks": {
+      "onAcquire": { "delta": { "int": -4 } },
+      "mindLossMult": 0.5,
+      "immuneBustedMind": true
+    }
+  },
+  {
+    "id": "rel_compound_vault",
+    "name": "离岸复利金库",
+    "badge": "命运筹码",
+    "rarity": "relic",
+    "flavor": "先割一笔肉建仓，剩下的交给时间和滚雪球。",
+    "effectDesc": "每幕按当前资产的 6% 产生复利（上限 +7），且大成功暴击收益额外 +15%",
+    "riskDesc": "建仓立即消耗资产 -10",
+    "hooks": {
+      "onAcquire": { "delta": { "wlth": -10 } },
+      "compoundWlthPct": 0.06,
+      "compoundCap": 7,
+      "critExtraMult": 0.15
+    }
+  },
+  {
+    "id": "rel_debt_fuel",
+    "name": "穷疯了引擎",
+    "badge": "疯狗赌具",
+    "rarity": "cursed",
+    "flavor": "兜里只剩钢镚的时候，你的大脑反而比华尔街精英更清醒。",
+    "effectDesc": "当资产 ≤ 22 时，所有检定 +18%，且检定成功额外暴击资产 +9、智识 +4",
+    "riskDesc": "资产一旦低于 -12 仍会破产，刀尖舔血",
+    "hooks": {
+      "lowWlthFuel": { "threshold": 22, "checkBonus": 18, "winWlth": 9, "winInt": 4 }
+    }
+  },
+  {
+    "id": "rel_blackswan_hunter",
+    "name": "做空黑天鹅凭证",
+    "badge": "命运筹码",
+    "rarity": "relic",
+    "flavor": "别人遇上黑天鹅抱头鼠窜，你反手挂出空单数钞票。",
+    "effectDesc": "遭遇黑天鹅事件时，所有负面损失减半，且额外套利资产 +10、智识 +4",
+    "riskDesc": "立即消耗资产 -6 支付期权费",
+    "hooks": {
+      "onAcquire": { "delta": { "wlth": -6 } },
+      "blackSwanShort": { "lossMult": 0.5, "wlth": 10, "int": 4 }
+    }
+  },
+  {
+    "id": "rel_tag_multiplier",
+    "name": "斜杠印钞机",
+    "badge": "命运筹码",
+    "rarity": "relic",
+    "flavor": "简历上的每一个斜杠，在关键赌局里都会变成杠杆。",
+    "effectDesc": "每持有 1 个 #词条，大成功或高风险赌局胜利额外叠加资产 +2、心态 +1（上限 +14）",
+    "riskDesc": "前期词条较少时收益平平，越后期越恐怖",
+    "hooks": {
+      "perTagBigWin": { "wlth": 2, "mind": 1, "cap": 14 }
+    }
+  },
+  {
+    "id": "rel_longevity_tonic",
+    "name": "赛博枸杞秘方",
+    "badge": "命运筹码",
+    "rarity": "relic",
+    "flavor": "熬夜修仙党私藏的古法保温杯，保命续杯两不误。",
+    "effectDesc": "立刻健康 +12、心态 +5；每次选「稳健」选项额外健康 +3 且 45% 概率返 1 次🎲改命",
+    "riskDesc": "稳健流神装，但不提供直接暴富加成",
+    "hooks": {
+      "onAcquire": { "delta": { "hp": 12, "mind": 5 } },
+      "steadyTonic": { "hp": 3, "rerollChance": 0.45 }
+    }
+  },
+  {
+    "id": "rel_midnight_overclock",
+    "name": "凌晨四点超频芯片",
+    "badge": "禁忌契约",
+    "rarity": "contract",
+    "flavor": "拆掉睡眠模块换取双倍算力，散热警告已被你手动屏蔽。",
+    "effectDesc": "每幕自动智识 +3、资产 +3；若健康 ≤ 35，所有正面收益 ×1.35",
+    "riskDesc": "每幕强行烧血健康 -3，随时可能直通 ICU",
+    "hooks": {
+      "onTurnStart": { "int": 3, "wlth": 3, "hp": -3 },
+      "lowHpGainMult": { "threshold": 35, "mult": 1.35 }
+    }
+  },
+  {
+    "id": "rel_samo_crown",
+    "name": "涂鸦皇冠特权",
+    "badge": "命运筹码",
+    "rarity": "relic",
+    "flavor": "巴斯奎特留在墙角的那顶三尖皇冠，只戴在敢掀桌子的人头上。",
+    "effectDesc": "立刻 +1🔥梭哈、+1🎲改命、+1🃏换牌；全检定 +8%，终局评分额外 +38",
+    "riskDesc": "立即消耗资产 -8 买下这张入场券",
+    "hooks": {
+      "onAcquire": { "delta": { "wlth": -8 }, "tactics": { "allIn": 1, "reroll": 1, "shuffle": 1 } },
+      "checkBonusAll": 8,
+      "scoreBonus": 38
+    }
+  }
+]
