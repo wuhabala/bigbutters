@@ -1,4 +1,4 @@
-const CACHE_NAME = 'basquiat-rebirth-v2';
+const CACHE_NAME = 'basquiat-rebirth-v3';
 
 const CORE_ASSETS = [
   '/rebirth/',

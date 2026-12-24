@@ -1,5 +1,6 @@
 // public/rebirth/app.js
-// Basquiat 5-Act Rebirth Roguelike V2 — UI Controller, 6 VFX, 5 Ending Styles, Anti-CLS Engine & 16-Group SFX
+// Basquiat 5-Act Rebirth Roguelike V3
+// 3-Stage Balatro Tabletop Layout · Bottom Vertical Hand Tray · 4 Game-Grade VFX · 5 Ending Styles · Web Audio SFX
 
 import {
   ACTS,
@@ -55,11 +56,40 @@ let toastTimer = null;
 let activeCodexTab = 'endings';
 let confirmResetArmed = false;
 let playShellMounted = false;
+let hudStatsMounted = false;
 let lastRenderedEventId = null;
 
+// V3 Vertical Hand Tray state
+let selectedHandCardId = null;
+let handAllOpen = false;
+let currentHandCards = [];
+
+// Centralized non-blocking FX timer registry (safe cancellation on rapid clicks)
+const fxTimers = new Set();
+let activeDiceInterval = null;
+let activeDiceSkipFn = null;
+let activeDealCallback = null;
+let p5SlashTimer = null;
+
 // DOM refs
+const elAppShell = document.getElementById('app-shell');
 const elMain = document.getElementById('app-main');
 const elTopSub = document.getElementById('topbar-sub');
+const elHudActStamp = document.getElementById('hud-act-stamp');
+const elHudActRoman = document.getElementById('hud-act-roman');
+const elHudActAge = document.getElementById('hud-act-age');
+const elHudActTurn = document.getElementById('hud-act-turn');
+const elHudStatsRow = document.getElementById('hud-stats-row');
+const elHandDock = document.getElementById('hand-dock');
+const elHandDockLabel = document.getElementById('hand-dock-label');
+const elHandDockHint = document.getElementById('hand-dock-hint');
+const elBtnHandAll = document.getElementById('btn-hand-all');
+const elHandScroll = document.getElementById('hand-scroll');
+const elHandDetailPop = document.getElementById('hand-detail-pop');
+const elHandAllPop = document.getElementById('hand-all-pop');
+const elHandDraftActions = document.getElementById('hand-draft-actions');
+const elAppFooter = document.getElementById('app-footer');
+
 const elBtnHome = document.getElementById('btn-home');
 const elBtnSfx = document.getElementById('btn-sfx');
 const elSfxIcon = document.getElementById('sfx-icon');
@@ -84,6 +114,15 @@ const elMetaThemeColor = document.getElementById('meta-theme-color');
 const elDangerVignette = document.getElementById('danger-vignette');
 const elPaintSwipe = document.getElementById('paint-swipe');
 const elBurstLayer = document.getElementById('fx-burst-layer');
+const elFloatLayer = document.getElementById('fx-float-layer');
+const elP5SlashLayer = document.getElementById('p5-slash-layer');
+const elP5SlashText = document.getElementById('p5-slash-text');
+const elDiceOverlay = document.getElementById('dice-stage-overlay');
+const elDiceKicker = document.getElementById('dice-stage-kicker');
+const elDicePair = document.getElementById('dice-pair');
+const elDieTensVal = document.getElementById('die-tens-val');
+const elDieOnesVal = document.getElementById('die-ones-val');
+const elDiceResult = document.getElementById('dice-stage-result');
 
 function esc(str) {
   return String(str ?? '')
@@ -95,6 +134,47 @@ function esc(str) {
 
 function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+}
+
+function scheduleFx(fn, ms) {
+  const id = setTimeout(() => {
+    fxTimers.delete(id);
+    fn();
+  }, ms);
+  fxTimers.add(id);
+  return id;
+}
+
+function cancelChainAndFloatFx() {
+  for (const id of fxTimers) clearTimeout(id);
+  fxTimers.clear();
+  if (elHandScroll) {
+    elHandScroll.querySelectorAll('.chain-pop, .chain-pop-neg').forEach((el) => {
+      el.classList.remove('chain-pop', 'chain-pop-neg');
+    });
+  }
+  if (elHudStatsRow) {
+    elHudStatsRow.querySelectorAll('.stat-bump-up, .stat-bump-down').forEach((el) => {
+      el.classList.remove('stat-bump-up', 'stat-bump-down');
+    });
+  }
+}
+
+function cancelAllFx() {
+  cancelChainAndFloatFx();
+  if (activeDiceInterval) {
+    clearInterval(activeDiceInterval);
+    activeDiceInterval = null;
+  }
+  activeDiceSkipFn = null;
+  activeDealCallback = null;
+  isRolling = false;
+  if (elDiceOverlay) {
+    elDiceOverlay.classList.add('hidden');
+  }
+  if (elFloatLayer) {
+    elFloatLayer.innerHTML = '';
+  }
 }
 
 function defaultMeta() {
@@ -176,7 +256,7 @@ function updateSfxButtonUI() {
   const on = sfx.isEnabled();
   elSfxIcon.textContent = on ? '🔊' : '🔇';
   elBtnSfx.setAttribute('aria-pressed', String(on));
-  elBtnSfx.title = on ? '点击静音（已开启 16 组合成音效）' : '点击开启合成音效';
+  elBtnSfx.title = on ? '点击静音（已开启 20 组合成音效）' : '点击开启合成音效';
 }
 
 function updateDangerVignette() {
@@ -188,7 +268,7 @@ function showToast(msg) {
   elToast.textContent = msg;
   elToast.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => elToast.classList.remove('show'), 2600);
+  toastTimer = setTimeout(() => elToast.classList.remove('show'), 2500);
 }
 
 function showActBanner(actObj) {
@@ -199,10 +279,44 @@ function showActBanner(actObj) {
   elActBannerStrike.textContent = actObj.crossedOut;
   elActBanner.classList.add('show');
   clearTimeout(bannerTimer);
-  bannerTimer = setTimeout(() => elActBanner.classList.remove('show'), 2400);
+  bannerTimer = setTimeout(() => elActBanner.classList.remove('show'), 2300);
 }
 
-// VFX 5: 3-Color Basquiat Wide Brush Paint Swipe
+// ==================== TABLETOP MODE SWITCHER ====================
+function setTabletopMode(mode) {
+  const isTabletop = mode === 'play' || mode === 'draft';
+  document.body.classList.toggle('mode-tabletop', isTabletop);
+  elAppShell.classList.toggle('mode-tabletop', isTabletop);
+
+  elHudActStamp.classList.toggle('hidden', mode !== 'play');
+  elHudStatsRow.classList.toggle('hidden', mode !== 'play');
+  elHandDock.classList.toggle('hidden', !isTabletop);
+  elHandDraftActions.classList.toggle('hidden', mode !== 'draft');
+  elAppFooter.classList.toggle('hidden', isTabletop);
+
+  // In Play mode, hide codex button from topbar so top HUD remains ultra-clean (SFX, Chronicle, Palette)
+  elBtnCodex.style.display = mode === 'play' ? 'none' : 'inline-flex';
+}
+
+// ==================== V3 VFX 2: PERSONA 5 DIAGONAL COMIC SLASH ====================
+function triggerP5Slash(variant, text) {
+  if (!elP5SlashLayer || !elP5SlashText) return;
+  sfx.slashBanner(variant);
+  if (prefersReducedMotion()) return;
+
+  clearTimeout(p5SlashTimer);
+  elP5SlashLayer.classList.remove('active', 'variant-allin', 'variant-blackswan', 'variant-crit', 'variant-busted');
+  elP5SlashText.textContent = text;
+  elP5SlashLayer.classList.add(`variant-${variant}`);
+  void elP5SlashLayer.offsetWidth;
+  elP5SlashLayer.classList.add('active');
+
+  p5SlashTimer = setTimeout(() => {
+    elP5SlashLayer.classList.remove('active');
+  }, 860);
+}
+
+// ==================== VFX 5: 3-COLOR BASQUIAT PAINT SWIPE ====================
 function triggerPaintSwipe(actObj, onMidpoint) {
   sfx.actTransition(actObj?.num || 2);
   if (!elPaintSwipe || prefersReducedMotion()) {
@@ -217,16 +331,16 @@ function triggerPaintSwipe(actObj, onMidpoint) {
   void elPaintSwipe.offsetWidth;
   elPaintSwipe.classList.add('active');
 
-  setTimeout(() => {
+  scheduleFx(() => {
     if (onMidpoint) onMidpoint();
   }, 240);
 
-  setTimeout(() => {
+  scheduleFx(() => {
     elPaintSwipe.classList.remove('active');
   }, 680);
 }
 
-// VFX 3: Geometric Oil-Paint Shard Burst on CRITICAL
+// ==================== VFX 3: GEOMETRIC OIL-PAINT SHARD BURST ====================
 function triggerCritShards(anchorEl) {
   if (!elBurstLayer || prefersReducedMotion()) return;
   const rect = anchorEl?.getBoundingClientRect() || {
@@ -259,11 +373,614 @@ function triggerCritShards(anchorEl) {
     frag.appendChild(shard);
   }
   elBurstLayer.appendChild(frag);
-  setTimeout(() => {
+  scheduleFx(() => {
     elBurstLayer.innerHTML = '';
   }, 760);
 }
 
+// ==================== V3 VFX 4b: FLOATING CARD DELTAS ====================
+function spawnCardFloatingDeltas(anchorEl, delta, gainedTags = []) {
+  if (!elFloatLayer || prefersReducedMotion()) return;
+  const rect = anchorEl?.getBoundingClientRect() || {
+    left: window.innerWidth / 2 - 140,
+    top: window.innerHeight * 0.3,
+    width: 280,
+    height: 240,
+  };
+
+  const items = [];
+  for (const k of STAT_KEYS) {
+    const v = delta?.[k] || 0;
+    if (v !== 0) {
+      items.push({
+        text: `${v > 0 ? '+' : ''}${v} ${STAT_META[k].label}`,
+        cls: v > 0 ? 'is-pos' : 'is-neg',
+      });
+    }
+  }
+  for (const tid of gainedTags || []) {
+    const tag = content.tagsById.get(tid);
+    if (tag) {
+      items.push({
+        text: `+${tag.label}`,
+        cls: tag.negative ? 'is-curse' : 'is-tag',
+      });
+    }
+  }
+
+  if (items.length === 0) return;
+
+  const baseCx = rect.left + rect.width / 2;
+  const baseCy = rect.top + Math.min(rect.height * 0.34, 130);
+  const spreadStep = Math.min(84, Math.max(46, Math.floor(rect.width / Math.max(2, items.length + 0.5))));
+
+  items.forEach((item, idx) => {
+    scheduleFx(() => {
+      const el = document.createElement('div');
+      el.className = `fx-card-delta ${item.cls}`;
+      const offsetX = (idx - (items.length - 1) / 2) * spreadStep * 0.55;
+      const offsetY = (idx % 2) * 18;
+      const x = Math.max(66, Math.min(window.innerWidth - 66, baseCx + offsetX));
+      const y = Math.max(96, baseCy + offsetY);
+      el.style.left = `${x}px`;
+      el.style.top = `${y}px`;
+      el.textContent = item.text;
+      elFloatLayer.appendChild(el);
+      scheduleFx(() => el.remove(), 960);
+    }, idx * 75);
+  });
+}
+
+// ==================== V3 VFX 1: BALATRO CHAIN TRIGGER POP ====================
+function triggerStatBump(statKey, isPositive = true) {
+  const box = elHudStatsRow?.querySelector(`.stat-box[data-stat="${statKey}"]`);
+  if (!box) return;
+  box.classList.remove('stat-bump-up', 'stat-bump-down');
+  void box.offsetWidth;
+  box.classList.add(isPositive ? 'stat-bump-up' : 'stat-bump-down');
+  scheduleFx(() => {
+    box.classList.remove('stat-bump-up', 'stat-bump-down');
+  }, 400);
+}
+
+function ensureHandCardVisibleInTrack(cardEl) {
+  if (!elHandScroll || !cardEl) return;
+  const trackRect = elHandScroll.getBoundingClientRect();
+  const cardRect = cardEl.getBoundingClientRect();
+  if (cardRect.left < trackRect.left + 8) {
+    elHandScroll.scrollLeft -= trackRect.left - cardRect.left + 14;
+  } else if (cardRect.right > trackRect.right - 8) {
+    elHandScroll.scrollLeft += cardRect.right - trackRect.right + 14;
+  }
+}
+
+function spawnChainPopBadge(cardEl, label, cardType, isNegative) {
+  if (!elFloatLayer || !cardEl) return;
+  const rect = cardEl.getBoundingClientRect();
+  const cx = Math.max(46, Math.min(window.innerWidth - 46, rect.left + rect.width / 2));
+  const cy = Math.max(70, rect.top - 10);
+
+  const badge = document.createElement('div');
+  badge.className = `fx-chain-badge ${isNegative ? 'is-neg' : cardType === 'relic' ? 'is-relic' : ''}`;
+  badge.style.left = `${cx}px`;
+  badge.style.top = `${cy}px`;
+  badge.textContent = label;
+  elFloatLayer.appendChild(badge);
+  scheduleFx(() => badge.remove(), 760);
+}
+
+function runBalatroChainSequence(chainPops = [], delta = {}) {
+  // Always bump stats that actually changed on settlement
+  for (const k of STAT_KEYS) {
+    if (delta?.[k] > 0) triggerStatBump(k, true);
+    else if (delta?.[k] < 0) triggerStatBump(k, false);
+  }
+
+  if (!chainPops || chainPops.length === 0 || prefersReducedMotion()) return;
+
+  chainPops.forEach((pop, idx) => {
+    scheduleFx(() => {
+      const cardEl = elHandScroll?.querySelector(`.v-card[data-card-id="${CSS.escape(pop.cardId)}"]`);
+      if (cardEl) {
+        ensureHandCardVisibleInTrack(cardEl);
+        cardEl.classList.remove('chain-pop', 'chain-pop-neg');
+        void cardEl.offsetWidth;
+        cardEl.classList.add(pop.isNegative ? 'chain-pop-neg' : 'chain-pop');
+        spawnChainPopBadge(cardEl, pop.label, pop.cardType, pop.isNegative);
+        scheduleFx(() => {
+          cardEl.classList.remove('chain-pop', 'chain-pop-neg');
+        }, 460);
+      }
+
+      // Synchronously bump corresponding top HUD stat boxes
+      const statsToBump = pop.statKeys && pop.statKeys.length > 0 ? pop.statKeys : [];
+      statsToBump.forEach((sk) => triggerStatBump(sk, !pop.isNegative));
+
+      sfx.chainPop(idx, Boolean(pop.isNegative));
+    }, 170 + idx * 220);
+  });
+}
+
+// ==================== V3 VFX 3: SLAY THE SPIRE CARD DEAL OUT & SLAP ====================
+function transitionCardWithDeal(updateFn) {
+  const elCard = document.getElementById('play-event-card');
+  if (!elCard || prefersReducedMotion()) {
+    updateFn();
+    return;
+  }
+
+  // If a previous deal is mid-flight, settle it immediately without stacking
+  if (activeDealCallback) {
+    const prev = activeDealCallback;
+    activeDealCallback = null;
+    prev();
+  }
+
+  sfx.cardFlip();
+  elCard.classList.remove('fx-deal-in', 'fx-deal-out');
+  void elCard.offsetWidth;
+  elCard.classList.add('fx-deal-out');
+
+  const completeDeal = () => {
+    if (activeDealCallback !== completeDeal) return;
+    activeDealCallback = null;
+    updateFn();
+    elMain.scrollTop = 0;
+    const freshCard = document.getElementById('play-event-card');
+    if (freshCard) {
+      freshCard.classList.remove('fx-deal-out', 'fx-deal-in');
+      void freshCard.offsetWidth;
+      freshCard.classList.add('fx-deal-in');
+      sfx.cardSlap();
+      scheduleFx(() => freshCard.classList.remove('fx-deal-in'), 260);
+    }
+  };
+  activeDealCallback = completeDeal;
+  scheduleFx(completeDeal, 155);
+}
+
+// ==================== TOP HUD STATS (PERSISTENT NODES, ZERO CLS) ====================
+function mountHudStatsOnce() {
+  if (hudStatsMounted) return;
+  elHudStatsRow.innerHTML = STAT_KEYS.map((k) => {
+    const m = STAT_META[k];
+    return `
+      <div class="stat-box" data-stat="${k}">
+        <div class="stat-head"><span>${m.icon} ${m.label}</span></div>
+        <div class="stat-num" id="hud-stat-val-${k}">0</div>
+        <div class="stat-bar"><div class="stat-bar-fill" id="hud-stat-bar-${k}" style="width:0%"></div></div>
+      </div>
+    `;
+  }).join('');
+  hudStatsMounted = true;
+}
+
+function updateTopHudStats() {
+  if (!runState) return;
+  mountHudStatsOnce();
+  for (const k of STAT_KEYS) {
+    const val = runState.stats[k];
+    const maxRef = k === 'hp' ? (runState.hpMaxCap || 120) : 120;
+    const pct = Math.max(0, Math.min(100, Math.round((val / maxRef) * 100)));
+    const lowWarn = (k === 'hp' && val <= 16) || (k === 'mind' && val <= 16) || (k === 'wlth' && val <= 0);
+    const box = elHudStatsRow.querySelector(`.stat-box[data-stat="${k}"]`);
+    const numEl = document.getElementById(`hud-stat-val-${k}`);
+    const barEl = document.getElementById(`hud-stat-bar-${k}`);
+    if (numEl) numEl.textContent = String(val);
+    if (barEl) barEl.style.width = `${pct}%`;
+    if (box) box.classList.toggle('low-warn', lowWarn);
+  }
+}
+
+function buildStaticStatsGridHtml() {
+  return STAT_KEYS.map((k) => {
+    const m = STAT_META[k];
+    const val = runState.stats[k];
+    const maxRef = k === 'hp' ? (runState.hpMaxCap || 120) : 120;
+    const pct = Math.max(0, Math.min(100, Math.round((val / maxRef) * 100)));
+    const lowWarn = (k === 'hp' && val <= 16) || (k === 'mind' && val <= 16) || (k === 'wlth' && val <= 0);
+    return `
+      <div class="stat-box ${lowWarn ? 'low-warn' : ''}" data-stat="${k}">
+        <div class="stat-head"><span>${m.icon} ${m.label}</span></div>
+        <div class="stat-num">${val}</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:${pct}%"></div></div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ==================== BOTTOM VERTICAL HAND TRAY ENGINE ====================
+function stripTagHash(label) {
+  return String(label || '').replace(/^#/, '').replace(/\s+/g, '');
+}
+
+function buildPlayHandCards() {
+  if (!runState) return [];
+  const triggeredSet = new Set(lastResolution?.entry?.triggeredCardIds || []);
+  const cards = [];
+
+  // 1. ☠ Negative Curses (highest priority)
+  const negTags = runState.tags
+    .map((id) => content.tagsById.get(id))
+    .filter((t) => t && t.negative);
+  for (const t of negTags) {
+    cards.push({
+      id: t.id,
+      type: 'curse',
+      icon: '☠',
+      shortName: stripTagHash(t.label),
+      fullName: t.label,
+      catLabel: '☠ 负面诅咒',
+      badge: '每幕触发/绝境联动',
+      desc: t.desc,
+      rule: t.passiveDesc,
+      risk: '部分高风险事件会因本诅咒解锁「⚡ 绝境破局」选项',
+      triggered: triggeredSet.has(t.id),
+      activeNote: triggeredSet.has(t.id) ? '⚡ 本幕已触发' : '☠ 缠身中',
+    });
+  }
+
+  // 2. ⏳ Active Contracts (countdown urgency)
+  for (const c of runState.contracts || []) {
+    cards.push({
+      id: `ctr_${c.id}`,
+      type: 'contract',
+      icon: '⏳',
+      shortName: `${c.name}${c.turnsLeft}`,
+      fullName: `${c.name}（剩 ${c.turnsLeft} 幕）`,
+      catLabel: '⏳ 对赌契约',
+      badge: `剩 ${c.turnsLeft} 幕验收`,
+      desc: `黑市签署的限时对赌协议，剩余 ${c.turnsLeft} 幕到期查账。`,
+      rule: `到期资产 ≥ ${c.targetWlth} 免还并额外奖励心态 +10、资产 +6`,
+      risk: `若到期资产不足 ${c.targetWlth}，强制罚没并挂上负面诅咒！`,
+      triggered: false,
+      activeNote: `⏳ 倒计时 ${c.turnsLeft} 幕`,
+    });
+  }
+
+  // 3. 🃏 Black Market Relics
+  const relics = (runState.relicIds || [])
+    .map((id) => content.relicsById?.get(id))
+    .filter(Boolean);
+  for (const r of relics) {
+    cards.push({
+      id: r.id,
+      type: 'relic',
+      icon: '🃏',
+      shortName: r.name,
+      fullName: r.name,
+      catLabel: `🃏 ${r.badge || '黑市筹码'}`,
+      badge: RARITY_LABELS[r.rarity] || '黑市筹码',
+      desc: `“${r.flavor}”`,
+      rule: `✓ ${r.effectDesc}`,
+      risk: `⚠ ${r.riskDesc}`,
+      triggered: triggeredSet.has(r.id),
+      activeNote: triggeredSet.has(r.id) ? '⚡ 本幕已触发' : '✓ 规则生效中',
+    });
+  }
+
+  // 4. ★ Starting Talents
+  const talents = runState.talentIds
+    .map((id) => content.talentsById.get(id))
+    .filter(Boolean);
+  for (const t of talents) {
+    cards.push({
+      id: t.id,
+      type: 'talent',
+      icon: '★',
+      shortName: t.name,
+      fullName: t.name,
+      catLabel: `★ 天赋 · ${t.build}流`,
+      badge: RARITY_LABELS[t.rarity] || t.rarity,
+      desc: t.desc,
+      rule: `本局常驻天赋（${t.build}流核心联动）`,
+      risk: '',
+      triggered: triggeredSet.has(t.id),
+      activeNote: triggeredSet.has(t.id) ? '⚡ 本幕已触发' : '✓ 常驻生效',
+    });
+  }
+
+  // 5. # In-Run Positive Tags
+  const posTags = runState.tags
+    .map((id) => content.tagsById.get(id))
+    .filter((t) => t && !t.negative);
+  for (const t of posTags) {
+    cards.push({
+      id: t.id,
+      type: 'tag',
+      icon: '#',
+      shortName: stripTagHash(t.label),
+      fullName: t.label,
+      catLabel: '# 局内词条',
+      badge: t.category === 'chain' ? '伏笔词条' : '永久特质',
+      desc: t.desc,
+      rule: t.passiveDesc,
+      risk: '',
+      triggered: triggeredSet.has(t.id),
+      activeNote: triggeredSet.has(t.id) ? '⚡ 本幕已触发' : '✓ 词条生效',
+    });
+  }
+
+  // 6. 🌐 Era Background Card
+  const era = content.erasById.get(runState.eraId);
+  if (era) {
+    cards.push({
+      id: era.id,
+      type: 'era',
+      icon: '🌐',
+      shortName: era.name,
+      fullName: `时代背景：${era.name}`,
+      catLabel: `🌐 ${era.badge}`,
+      badge: '全世环境',
+      desc: era.summary,
+      rule: `时代修正：${era.effectDesc}`,
+      risk: '',
+      triggered: triggeredSet.has(era.id),
+      activeNote: triggeredSet.has(era.id) ? '⚡ 本幕已触发' : '✓ 时代常驻',
+    });
+  }
+
+  return cards;
+}
+
+function buildDraftHandCards() {
+  if (!draftState) return [];
+  const cards = [];
+  const selectedTalents = draftState.selectedIds
+    .map((id) => content.talentsById.get(id))
+    .filter(Boolean);
+
+  for (const t of selectedTalents) {
+    cards.push({
+      id: t.id,
+      type: 'talent',
+      icon: '★',
+      shortName: t.name,
+      fullName: t.name,
+      catLabel: `★ 已选天赋 · ${t.build}流`,
+      badge: RARITY_LABELS[t.rarity] || t.rarity,
+      desc: t.desc,
+      rule: '开局带入本世牌组（可在上方再次点击取消）',
+      risk: '',
+      triggered: false,
+      activeNote: '✓ 已入选',
+    });
+  }
+
+  const era = draftState.era;
+  if (era) {
+    cards.push({
+      id: era.id,
+      type: 'era',
+      icon: '🌐',
+      shortName: era.name,
+      fullName: `时代背景：${era.name}`,
+      catLabel: `🌐 ${era.badge}`,
+      badge: '本世时代',
+      desc: era.summary,
+      rule: `时代修正：${era.effectDesc}`,
+      risk: '',
+      triggered: false,
+      activeNote: '✓ 已锁定',
+    });
+  }
+  return cards;
+}
+
+function closeHandPopups() {
+  selectedHandCardId = null;
+  handAllOpen = false;
+  elHandDetailPop?.classList.add('hidden');
+  elHandAllPop?.classList.add('hidden');
+  elBtnHandAll?.classList.remove('active');
+  elBtnHandAll?.setAttribute('aria-expanded', 'false');
+  elHandScroll?.querySelectorAll('.v-card.selected').forEach((el) => el.classList.remove('selected'));
+}
+
+function renderHandDetailPopup(card) {
+  if (!card) {
+    elHandDetailPop.classList.add('hidden');
+    return;
+  }
+  elHandDetailPop.className = `hand-detail-pop detail-${card.type}`;
+  elHandDetailPop.innerHTML = `
+    <div class="detail-pop-top">
+      <div class="detail-pop-badges">
+        <span class="detail-cat-stamp detail-cat-${card.type}">${esc(card.catLabel)}</span>
+        <span class="detail-status-pill ${card.triggered ? 'is-active' : ''}">${esc(card.activeNote)}</span>
+      </div>
+      <button type="button" class="detail-close-btn" id="btn-detail-close" aria-label="收起详情">✕</button>
+    </div>
+    <h3 class="detail-pop-title">${esc(card.icon)} ${esc(card.fullName)}</h3>
+    <p class="detail-pop-desc">${esc(card.desc)}</p>
+    ${card.rule ? `<div class="detail-pop-rule">${esc(card.rule)}</div>` : ''}
+    ${card.risk ? `<div class="detail-pop-risk">${esc(card.risk)}</div>` : ''}
+  `;
+  elHandDetailPop.classList.remove('hidden');
+  document.getElementById('btn-detail-close')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sfx.click();
+    closeHandPopups();
+  });
+}
+
+function renderHandAllPopup() {
+  if (!handAllOpen) {
+    elHandAllPop.classList.add('hidden');
+    elBtnHandAll.classList.remove('active');
+    elBtnHandAll.setAttribute('aria-expanded', 'false');
+    return;
+  }
+
+  const groups = [
+    { key: 'curse', title: '☠ 负面诅咒' },
+    { key: 'contract', title: '⏳ 进行中对赌' },
+    { key: 'relic', title: '🃏 命运黑市筹码' },
+    { key: 'talent', title: '★ 开局天赋' },
+    { key: 'tag', title: '# 局内词条' },
+    { key: 'era', title: '🌐 时代背景' },
+  ];
+
+  const groupsHtml = groups
+    .map((g) => {
+      const list = currentHandCards.filter((c) => c.type === g.key);
+      if (list.length === 0) return '';
+      return `
+        <div>
+          <div class="hand-all-group-title">${g.title} (${list.length})</div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            ${list
+              .map(
+                (c) => `
+              <button type="button" class="hand-all-item ${c.type === 'curse' ? 'is-curse' : ''}" data-pick-id="${esc(c.id)}">
+                <div class="hand-all-item-top">
+                  <span>${esc(c.icon)} ${esc(c.fullName)}</span>
+                  <span class="detail-status-pill ${c.triggered ? 'is-active' : ''}">${esc(c.activeNote)}</span>
+                </div>
+                <div class="hand-all-item-desc">${esc(c.rule || c.desc)}</div>
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+
+  elHandAllPop.innerHTML = `
+    <div class="hand-all-head">
+      <span>🎒 本世完整构筑盘点（${currentHandCards.length} 张）</span>
+      <button type="button" class="detail-close-btn" id="btn-hand-all-close" aria-label="收起全部清单">✕</button>
+    </div>
+    <div class="hand-all-body">
+      ${groupsHtml || '<div class="hand-all-item-desc">尚未选取手牌。</div>'}
+    </div>
+  `;
+
+  elHandAllPop.classList.remove('hidden');
+  elBtnHandAll.classList.add('active');
+  elBtnHandAll.setAttribute('aria-expanded', 'true');
+
+  document.getElementById('btn-hand-all-close')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sfx.click();
+    closeHandPopups();
+  });
+
+  elHandAllPop.querySelectorAll('.hand-all-item[data-pick-id]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const id = btn.dataset.pickId;
+      handAllOpen = false;
+      elHandAllPop.classList.add('hidden');
+      elBtnHandAll.classList.remove('active');
+      elBtnHandAll.setAttribute('aria-expanded', 'false');
+      selectHandCard(id);
+    });
+  });
+}
+
+function selectHandCard(cardId) {
+  const card = currentHandCards.find((c) => c.id === cardId);
+  if (!card) return;
+  if (selectedHandCardId === cardId) {
+    sfx.click();
+    closeHandPopups();
+    return;
+  }
+  handAllOpen = false;
+  elHandAllPop.classList.add('hidden');
+  elBtnHandAll.classList.remove('active');
+  elBtnHandAll.setAttribute('aria-expanded', 'false');
+
+  selectedHandCardId = cardId;
+  sfx.cardFlip();
+
+  elHandScroll.querySelectorAll('.v-card[data-card-id]').forEach((btn) => {
+    const match = btn.dataset.cardId === cardId;
+    btn.classList.toggle('selected', match);
+    btn.setAttribute('aria-pressed', String(match));
+    if (match) ensureHandCardVisibleInTrack(btn);
+  });
+
+  renderHandDetailPopup(card);
+}
+
+function renderHandDock(mode = 'play') {
+  currentHandCards = mode === 'draft' ? buildDraftHandCards() : buildPlayHandCards();
+
+  // Keep selected card valid if still in hand
+  if (selectedHandCardId && !currentHandCards.some((c) => c.id === selectedHandCardId)) {
+    selectedHandCardId = null;
+    elHandDetailPop.classList.add('hidden');
+  }
+
+  const totalCount = currentHandCards.length;
+  elHandDockLabel.textContent = mode === 'draft' ? `🎒 待入牌组 (${draftState?.selectedIds.length || 0}/3天赋)` : `🎒 本世构筑手牌`;
+  elHandDockHint.textContent = mode === 'draft' ? '点牌预览' : totalCount > 8 ? '左右滑动 · 点牌抽出' : '点牌抽出看规则';
+  elBtnHandAll.textContent = `全部 (${totalCount})`;
+
+  // Density tier for crisp overlapping on 390px mobile
+  elHandScroll.classList.remove('hand-density-loose', 'hand-density-medium', 'hand-density-tight');
+  if (totalCount >= 13) elHandScroll.classList.add('hand-density-tight');
+  else if (totalCount >= 9) elHandScroll.classList.add('hand-density-medium');
+  else elHandScroll.classList.add('hand-density-loose');
+
+  const cardsHtml = currentHandCards
+    .map((c) => {
+      const isSelected = selectedHandCardId === c.id;
+      const cleanName = String(c.shortName || '').replace(/\s+/g, '');
+      const sizeCls = cleanName.length >= 7 ? 'is-xlong' : cleanName.length >= 6 ? 'is-long' : '';
+      return `
+        <button
+          type="button"
+          role="listitem"
+          class="v-card v-card-${c.type} ${isSelected ? 'selected' : ''} ${c.triggered ? 'was-triggered' : ''}"
+          data-card-id="${esc(c.id)}"
+          data-card-type="${esc(c.type)}"
+          aria-pressed="${isSelected}"
+          title="${esc(c.fullName)}"
+        >
+          <span class="v-card-ico" aria-hidden="true">${esc(c.icon)}</span>
+          <span class="v-card-name ${sizeCls}">${esc(cleanName)}</span>
+        </button>
+      `;
+    })
+    .join('');
+
+  let emptySlotsHtml = '';
+  if (mode === 'draft' && draftState) {
+    const emptyNeeded = Math.max(0, 3 - draftState.selectedIds.length);
+    for (let i = 0; i < emptyNeeded; i++) {
+      emptySlotsHtml += `
+        <div class="v-card v-card-empty" aria-hidden="true">
+          <span class="v-card-ico">＋</span>
+          <span class="v-card-name">待选天赋</span>
+        </div>
+      `;
+    }
+  }
+
+  elHandScroll.innerHTML = cardsHtml + emptySlotsHtml;
+
+  elHandScroll.querySelectorAll('.v-card[data-card-id]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      selectHandCard(btn.dataset.cardId);
+    });
+  });
+
+  if (selectedHandCardId) {
+    const selected = currentHandCards.find((c) => c.id === selectedHandCardId);
+    if (selected) renderHandDetailPopup(selected);
+  }
+  if (handAllOpen) {
+    renderHandAllPopup();
+  }
+}
+
+// ==================== TOPBAR & MODALS ====================
 function getFreeRerollCount() {
   return Math.min(5, 1 + Math.floor((meta.reincarnationPoints || 0) / 2));
 }
@@ -276,15 +993,22 @@ function updateTopbar() {
 
   if (currentView === 'play' && runState) {
     const act = ACTS[runState.act - 1];
-    elTopSub.textContent = `${act.roman} · ${runState.age}岁`;
+    const totalTurnsDisplay = runState.turn > 17 ? 18 : 17;
+    elTopSub.textContent = act.name;
+    elHudActRoman.textContent = act.roman;
+    elHudActAge.textContent = `${runState.age}岁`;
+    elHudActTurn.textContent = `${runState.turn}/${totalTurnsDisplay}`;
+  } else if (currentView === 'draft') {
+    elTopSub.textContent = '开局抽卡';
   } else if (currentView === 'ending' && runState) {
     elTopSub.textContent = `ARCHIVE · ${runState.grade}`;
   } else {
-    elTopSub.textContent = 'REBIRTH · V2';
+    elTopSub.textContent = 'REBIRTH · V3';
   }
 }
 
 function openModal(title, html) {
+  closeHandPopups();
   sfx.cardFlip();
   elModalTitle.textContent = title;
   elModalBody.innerHTML = html;
@@ -294,7 +1018,9 @@ function openModal(title, html) {
 
 function closeModal() {
   elModalBackdrop.classList.add('hidden');
-  document.body.style.overflow = '';
+  if (!document.body.classList.contains('mode-tabletop')) {
+    document.body.style.overflow = '';
+  }
   confirmResetArmed = false;
 }
 
@@ -334,11 +1060,14 @@ async function loadGameContent() {
 
 // ==================== RENDER: TITLE VIEW ====================
 function renderTitle() {
+  cancelAllFx();
+  closeHandPopups();
   currentView = 'title';
   playShellMounted = false;
   lastResolution = null;
   allInArmed = false;
   isRolling = false;
+  setTabletopMode('none');
   applyPalette();
   updateTopbar();
   updateDangerVignette();
@@ -349,7 +1078,7 @@ function renderTitle() {
   elMain.innerHTML = `
     <section class="b-card hero-card">
       <div class="hero-top-meta">
-        <span class="stamp">BASQUIAT × ROGUELIKE V2</span>
+        <span class="stamp">BASQUIAT × TABLETOP V3</span>
         <span class="strike-word">ORDINARY</span>
         <span class="strike-word">稳定</span>
       </div>
@@ -365,7 +1094,7 @@ function renderTitle() {
       </div>
 
       <p class="hero-subtitle">
-        V2 高刺激博弈版：每幕 4–5 鲜明路线 · 四档暴击/大翻车掷骰 · 🔥梭哈/🎲改命/🃏换牌主动战术 · 转幕 18 张命运黑市禁忌筹码 · 5 套人生器物结局海报。
+        V3 实体牌桌高爽版：底部竖排手牌托盘点选抽出 · 小丑牌连锁计分弹跳 · P5 漫画斜切冲屏 · 实体甩卡拍桌换幕 · 双骰砸桌爆数飘字。
       </p>
 
       <div class="five-act-strip" aria-label="人生五幕色板预览">
@@ -397,7 +1126,7 @@ function renderTitle() {
         </button>
         <div class="action-row-2">
           <button type="button" class="btn-secondary" id="btn-open-codex">👑 结局图鉴</button>
-          <button type="button" class="btn-ghost" id="btn-open-howto">📖 V2 规则与流派</button>
+          <button type="button" class="btn-ghost" id="btn-open-howto">📖 V3 牌桌指南</button>
         </div>
       </div>
     </section>
@@ -411,8 +1140,10 @@ function renderTitle() {
   document.getElementById('btn-open-howto').addEventListener('click', openHowToModal);
 }
 
-// ==================== RENDER: DRAFT VIEW ====================
+// ==================== RENDER: DRAFT VIEW (3-STAGE TABLETOP) ====================
 function startDraft() {
+  cancelAllFx();
+  closeHandPopups();
   playShellMounted = false;
   const era = drawRandomEra(content);
   const drawnTalents = drawStartingTalents(content, {
@@ -426,6 +1157,7 @@ function startDraft() {
     rerollsLeft: getFreeRerollCount(),
   };
   currentView = 'draft';
+  setTabletopMode('draft');
   applyPalette();
   updateTopbar();
   updateDangerVignette();
@@ -452,7 +1184,7 @@ function renderDraft() {
     .join('');
 
   elMain.innerHTML = `
-    <div style="display:flex;flex-direction:column;gap:12px;">
+    <div class="draft-stage-wrap">
       <section class="b-card era-card">
         <div class="era-head">
           <span class="stamp stamp-blue">本世时代背景 · ${esc(era.badge)}</span>
@@ -463,10 +1195,10 @@ function renderDraft() {
         <div class="era-effect">时代修正：${esc(era.effectDesc)}</div>
       </section>
 
-      <section class="b-card" style="display:flex;flex-direction:column;gap:12px;">
+      <section class="b-card" style="display:flex;flex-direction:column;gap:9px;padding:12px;">
         <div class="draft-header">
           <h2 class="draft-title">开局天赋抽卡（6 选 3：已选 ${selectedIds.length}/3）</h2>
-          <button type="button" class="btn-ghost" id="btn-reroll" style="min-height:44px;padding:6px 12px;font-size:13px;" ${rerollsLeft <= 0 ? 'disabled' : ''}>
+          <button type="button" class="btn-ghost" id="btn-reroll" style="min-height:36px;padding:4px 10px;font-size:12px;" ${rerollsLeft <= 0 ? 'disabled' : ''}>
             🔄 免费重抽 (${rerollsLeft})
           </button>
         </div>
@@ -475,18 +1207,21 @@ function renderDraft() {
           ${talentCardsHtml}
         </div>
       </section>
-
-      <div class="draft-sticky-bar">
-        <button type="button" class="btn-ghost" id="btn-draft-back" style="flex:0 0 auto;">返回</button>
-        <button type="button" class="btn-primary" id="btn-confirm-draft" style="flex:1;" ${selectedIds.length !== 3 ? 'disabled' : ''}>
-          ${selectedIds.length === 3 ? '🚀 踏入第一幕 · 启蒙画布' : `请再选 ${3 - selectedIds.length} 个天赋`}
-        </button>
-      </div>
     </div>
+  `;
+
+  // Render live Draft vertical hand + confirm strip in Bottom Dock
+  renderHandDock('draft');
+  elHandDraftActions.innerHTML = `
+    <button type="button" class="btn-ghost" id="btn-draft-back" style="flex:0 0 auto;">返回</button>
+    <button type="button" class="btn-primary" id="btn-confirm-draft" style="flex:1;" ${selectedIds.length !== 3 ? 'disabled' : ''}>
+      ${selectedIds.length === 3 ? '🚀 踏入第一幕 · 启蒙画布' : `请再选 ${3 - selectedIds.length} 个天赋入牌`}
+    </button>
   `;
 
   elMain.querySelectorAll('.talent-card').forEach((btn) => {
     btn.addEventListener('click', () => {
+      closeHandPopups();
       const id = btn.dataset.tid;
       const idx = draftState.selectedIds.indexOf(id);
       if (idx !== -1) {
@@ -505,6 +1240,7 @@ function renderDraft() {
 
   document.getElementById('btn-reroll').addEventListener('click', () => {
     if (draftState.rerollsLeft <= 0) return;
+    closeHandPopups();
     sfx.shuffle();
     draftState.rerollsLeft -= 1;
     draftState.selectedIds = [];
@@ -528,8 +1264,10 @@ function renderDraft() {
   });
 }
 
-// ==================== GAMEPLAY (ANTI-CLS PERSISTENT SHELL) ====================
+// ==================== GAMEPLAY (V3 3-STAGE TABLETOP SHELL) ====================
 function beginRun(eraId, talentIds) {
+  cancelAllFx();
+  closeHandPopups();
   runState = createRunState(content, { eraId, talentIds });
   lastResolution = null;
   allInArmed = false;
@@ -538,12 +1276,14 @@ function beginRun(eraId, talentIds) {
   playShellMounted = false;
   lastRenderedEventId = null;
   currentView = 'play';
+  setTabletopMode('play');
   applyPalette();
   updateTopbar();
+  updateTopHudStats();
   updateDangerVignette();
   renderPlay();
   showActBanner(ACTS[0]);
-  window.scrollTo({ top: 0, behavior: 'auto' });
+  elMain.scrollTop = 0;
 }
 
 function formatRequirementHint(req) {
@@ -586,75 +1326,9 @@ function formatDeltaCompact(delta, mult = 1) {
     .join(' ');
 }
 
-function buildStatsHudInner() {
-  return STAT_KEYS.map((k) => {
-    const m = STAT_META[k];
-    const val = runState.stats[k];
-    const maxRef = k === 'hp' ? (runState.hpMaxCap || 120) : 120;
-    const pct = Math.max(0, Math.min(100, Math.round((val / maxRef) * 100)));
-    const lowWarn = (k === 'hp' && val <= 16) || (k === 'mind' && val <= 16) || (k === 'wlth' && val <= 0);
-    return `
-      <div class="stat-box ${lowWarn ? 'low-warn' : ''}" data-stat="${k}">
-        <div class="stat-head"><span>${m.icon} ${m.label}</span></div>
-        <div class="stat-num">${val}</div>
-        <div class="stat-bar"><div class="stat-bar-fill" style="width:${pct}%"></div></div>
-      </div>
-    `;
-  }).join('');
-}
-
-function buildStripInner() {
-  const era = content.erasById.get(runState.eraId);
-  const talents = runState.talentIds.map((id) => content.talentsById.get(id)).filter(Boolean);
-  const relics = (runState.relicIds || []).map((id) => content.relicsById?.get(id)).filter(Boolean);
-  const tags = runState.tags.map((id) => content.tagsById.get(id)).filter(Boolean);
-  const contracts = runState.contracts || [];
-
-  const chips = [
-    `<button type="button" class="build-chip build-chip-era" data-tip="${esc(era.name + '：' + era.effectDesc)}">🌐 ${esc(era.name)}</button>`,
-    ...contracts.map(
-      (c) => `<button type="button" class="build-chip build-chip-contract" data-tip="${esc(c.name + '：剩 ' + c.turnsLeft + ' 幕验收，资产需 ≥ ' + c.targetWlth)}">⏳ ${esc(c.name)}(${c.turnsLeft})</button>`
-    ),
-    ...relics.map(
-      (r) => `<button type="button" class="build-chip build-chip-relic" data-tip="${esc('筹码「' + r.name + '」：' + r.effectDesc + '（风险：' + r.riskDesc + '）')}">🃏 ${esc(r.name)}</button>`
-    ),
-    ...talents.map(
-      (t) => `<button type="button" class="build-chip" data-tip="${esc('天赋「' + t.name + '」：' + t.desc)}">★ ${esc(t.name)}</button>`
-    ),
-    ...tags.map(
-      (t) =>
-        `<button type="button" class="build-chip ${t.negative ? 'build-chip-curse' : 'build-chip-tag'}" data-tip="${esc(t.label + '：' + t.desc + '（' + t.passiveDesc + '）')}">${esc(t.label)}</button>`
-    ),
-  ];
-
-  const totalCount = talents.length + relics.length + tags.length;
-  return {
-    scrollHtml: chips.join(''),
-    countLabel: `全部(${totalCount})`,
-  };
-}
-
 function mountPlayShell() {
   elMain.innerHTML = `
-    <div class="play-shell" style="display:flex;flex-direction:column;gap:10px;">
-      <div class="act-status-strip" id="play-act-strip">
-        <div class="act-pill-left">
-          <span class="act-badge" id="play-act-badge">ACT I</span>
-          <span class="act-name-text" id="play-act-name">启蒙画布</span>
-        </div>
-        <div class="age-turn-meta">
-          <span class="age-chip" id="play-age-chip">6 岁</span>
-          <span id="play-turn-label">第 1/17 幕</span>
-        </div>
-      </div>
-
-      <div class="stats-grid" id="play-stats-grid" aria-label="当前四维属性"></div>
-
-      <div class="build-strip-wrap" aria-label="当前构筑、筹码与词条">
-        <div class="build-strip-scroll" id="play-build-scroll"></div>
-        <button type="button" class="build-all-btn" id="btn-build-all">全部</button>
-      </div>
-
+    <div class="play-stage-wrap">
       <div class="tactics-bar" id="play-tactics-bar" aria-label="局内主动战术">
         <button type="button" class="tactic-btn" id="btn-tactic-allin">
           <span>🔥 梭哈×2</span>
@@ -670,13 +1344,14 @@ function mountPlayShell() {
         </button>
       </div>
 
-      <section class="b-card event-card event-card-stable" id="play-event-card"></section>
+      <div class="stage-card-slot">
+        <section class="b-card event-card event-card-stable" id="play-event-card"></section>
+      </div>
     </div>
   `;
 
-  document.getElementById('btn-build-all').addEventListener('click', openBuildInventoryModal);
-
   document.getElementById('btn-tactic-allin').addEventListener('click', () => {
+    closeHandPopups();
     if (isRolling || lastResolution || runState.pendingMarket) return;
     if ((runState.tactics?.allIn || 0) <= 0) {
       showToast('本局 🔥梭哈加注 次数已用完（暴击或黑市可补充）');
@@ -685,6 +1360,7 @@ function mountPlayShell() {
     allInArmed = !allInArmed;
     if (allInArmed) {
       sfx.allIn();
+      triggerP5Slash('allin', '🔥 ALL-IN!! // 孤注一掷 🔥');
       showToast('🔥 梭哈已开启！本次检定正收益 ×2，失败惩罚也 ×2！');
     } else {
       sfx.click();
@@ -694,6 +1370,7 @@ function mountPlayShell() {
   });
 
   document.getElementById('btn-tactic-reroll').addEventListener('click', () => {
+    closeHandPopups();
     if (isRolling) return;
     if (lastResolution?.canReroll) {
       executeReroll();
@@ -704,33 +1381,24 @@ function mountPlayShell() {
   });
 
   document.getElementById('btn-tactic-shuffle').addEventListener('click', () => {
+    closeHandPopups();
     if (isRolling || lastResolution || runState.pendingMarket) return;
     const res = shuffleCurrentEvent(runState, content);
     if (!res.ok) {
       showToast(res.reason);
       return;
     }
+    cancelChainAndFloatFx();
     sfx.shuffle();
     allInArmed = false;
     lastRenderedEventId = null;
     showToast(`🃏 ${res.buffText}`);
-    renderPlay();
+    transitionCardWithDeal(() => {
+      renderPlay();
+    });
   });
 
   playShellMounted = true;
-}
-
-function keepCardComfortablyVisible() {
-  const card = document.getElementById('play-event-card');
-  if (!card) return;
-  const topbar = document.querySelector('.topbar');
-  const topLimit = (topbar?.getBoundingClientRect().bottom || 60) + 8;
-  const rect = card.getBoundingClientRect();
-  // Only adjust scroll if the card top has scrolled above the viewport topbar
-  if (rect.top < topLimit) {
-    const targetY = Math.max(0, window.scrollY + rect.top - topLimit);
-    window.scrollTo({ top: targetY, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
-  }
 }
 
 function renderPlay() {
@@ -739,28 +1407,15 @@ function renderPlay() {
   }
 
   const act = ACTS[runState.act - 1];
-  const totalTurnsDisplay = runState.turn > 17 ? 18 : 17;
 
-  // 1. Update constant-height HUD in place (Zero CLS!)
-  document.getElementById('play-act-badge').textContent = act.roman;
-  document.getElementById('play-act-name').textContent = act.name;
-  document.getElementById('play-age-chip').textContent = `${runState.age} 岁`;
-  document.getElementById('play-turn-label').textContent = `第 ${runState.turn}/${totalTurnsDisplay} 幕`;
+  // 1. Update locked-height Top Fixed HUD (0px layout shift!)
+  updateTopbar();
+  updateTopHudStats();
 
-  document.getElementById('play-stats-grid').innerHTML = buildStatsHudInner();
+  // 2. Update Bottom Fixed Vertical Hand Tray (0px layout shift!)
+  renderHandDock('play');
 
-  const stripData = buildStripInner();
-  const elScroll = document.getElementById('play-build-scroll');
-  elScroll.innerHTML = stripData.scrollHtml;
-  elScroll.querySelectorAll('.build-chip[data-tip]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      sfx.click();
-      showToast(btn.dataset.tip);
-    });
-  });
-  document.getElementById('btn-build-all').textContent = stripData.countLabel;
-
-  // 2. Update Tactics Bar
+  // 3. Update Tactics Bar
   const inDecision = !lastResolution && !runState.pendingMarket && !isRolling;
   const btnAllIn = document.getElementById('btn-tactic-allin');
   const btnReroll = document.getElementById('btn-tactic-reroll');
@@ -778,7 +1433,7 @@ function renderPlay() {
 
   updateDangerVignette();
 
-  // 3. Render Main Card Stage
+  // 4. Render Middle Main Stage Card
   const elCard = document.getElementById('play-event-card');
   elCard.classList.remove('fx-blackswan', 'fx-foreshadow', 'fx-crit-pop', 'fx-busted-shake');
 
@@ -812,7 +1467,7 @@ function renderBlackMarketInCard(elCard) {
           <span class="strike-word">循规蹈矩</span>
         </div>
         <h2 class="market-title">跨入「${esc(toAct?.name || '')}」前的禁忌交易</h2>
-        <p class="market-sub">挑一张改写命运规则的黑市筹码，或选择稳健休整跳过。</p>
+        <p class="market-sub">挑一张改写命运规则的黑市筹码入牌，或选择稳健休整跳过。</p>
       </div>
 
       <div class="market-cards">
@@ -849,23 +1504,35 @@ function renderBlackMarketInCard(elCard) {
 
   elCard.querySelectorAll('.relic-card[data-rid]').forEach((btn, idx) => {
     btn.addEventListener('click', () => {
+      closeHandPopups();
       const rid = btn.dataset.rid;
       const res = pickMarketRelic(runState, content, rid);
       sfx.talentPick(idx + 1);
       showToast(res.resultText);
       lastRenderedEventId = null;
-      renderPlay();
-      keepCardComfortablyVisible();
+      transitionCardWithDeal(() => {
+        renderPlay();
+        spawnCardFloatingDeltas(document.getElementById('play-event-card'), res.delta, []);
+        for (const k of STAT_KEYS) {
+          if (res.delta?.[k] > 0) triggerStatBump(k, true);
+          else if (res.delta?.[k] < 0) triggerStatBump(k, false);
+        }
+      });
     });
   });
 
   document.getElementById('btn-market-skip').addEventListener('click', () => {
+    closeHandPopups();
     const res = pickMarketRelic(runState, content, null);
-    sfx.cardFlip();
     showToast(res.resultText);
     lastRenderedEventId = null;
-    renderPlay();
-    keepCardComfortablyVisible();
+    transitionCardWithDeal(() => {
+      renderPlay();
+      spawnCardFloatingDeltas(document.getElementById('play-event-card'), res.delta, []);
+      for (const k of STAT_KEYS) {
+        if (res.delta?.[k] > 0) triggerStatBump(k, true);
+      }
+    });
   });
 }
 
@@ -878,7 +1545,10 @@ function renderEventInCard(elCard, act, event) {
 
   if (isBlackSwan) {
     elCard.classList.add('fx-blackswan');
-    if (isFreshEvent) sfx.blackSwan();
+    if (isFreshEvent) {
+      sfx.blackSwan();
+      triggerP5Slash('blackswan', '⚠ BLACK SWAN // 黑天鹅来袭 ⚠');
+    }
   } else if (isForeshadow) {
     elCard.classList.add('fx-foreshadow');
     if (isFreshEvent) sfx.foreshadow();
@@ -899,7 +1569,6 @@ function renderEventInCard(elCard, act, event) {
   const choicesData = getAvailableChoices(runState, event);
   const choicesHtml = choicesData
     .map(({ choice, unlocked }) => {
-      // Hide locked desperate choices when player already has >= 4 other options to keep mobile screen crisp
       if (!unlocked && choice.type === 'desperate' && choicesData.filter((x) => x.unlocked || x.choice.type !== 'desperate').length >= 4) {
         return '';
       }
@@ -981,95 +1650,166 @@ function renderEventInCard(elCard, act, event) {
 
   elCard.querySelectorAll('.choice-btn[data-cid]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      closeHandPopups();
       if (isRolling) return;
       const cid = btn.dataset.cid;
       const ch = event.choices.find((c) => c.id === cid);
       if (ch?.check) {
-        runDiceSequenceAndResolve(elCard, event, ch, allInArmed);
+        runDiceSequenceAndResolve(ch, allInArmed);
       } else {
+        cancelChainAndFloatFx();
         sfx.click();
         allInArmed = false;
         lastResolution = resolveChoice(runState, content, cid);
-        if (lastResolution.enteredDanger) sfx.dangerBeat();
         renderPlay();
-        keepCardComfortablyVisible();
+        const card = document.getElementById('play-event-card');
+        spawnCardFloatingDeltas(card, lastResolution.entry.delta, lastResolution.entry.gainedTags);
+        runBalatroChainSequence(lastResolution.entry.chainPops, lastResolution.entry.delta);
+        if (lastResolution.enteredDanger) {
+          scheduleFx(() => sfx.dangerBeat(), 200);
+        }
       }
     });
   });
 }
 
-// 0.3s Fast Dice Roller Animation (skips immediately when prefers-reduced-motion)
-function runDiceSequenceAndResolve(elCard, event, choice, useAllIn, customExec = null) {
+// ==================== V3 VFX 4: DISCO ELYSIUM PHYSICAL TWIN DICE BOUNCE ====================
+function splitRollToTwinDice(roll) {
+  const r = Math.max(1, Math.min(100, Math.round(roll)));
+  if (r === 100) return { tens: '00', ones: '0' };
+  const t = Math.floor(r / 10) * 10;
+  const o = r % 10;
+  return { tens: String(t).padStart(2, '0'), ones: String(o) };
+}
+
+function runDiceSequenceAndResolve(choice, useAllIn, customExec = null) {
+  cancelChainAndFloatFx();
   const calc = computeChoiceChance(runState, content, choice);
 
-  const finishRoll = () => {
+  const settleOutcomeUI = () => {
     isRolling = false;
     allInArmed = false;
+    activeDiceSkipFn = null;
+    elDiceOverlay.classList.add('hidden');
+
+    const entry = lastResolution?.entry;
+    const tier = entry?.rollInfo?.tier;
+
+    renderPlay();
+    const freshCard = document.getElementById('play-event-card');
+    spawnCardFloatingDeltas(freshCard, entry?.delta, entry?.gainedTags);
+
+    if (tier === 'crit') {
+      sfx.crit();
+      triggerP5Slash('crit', '🔥 CRITICAL!! // 命运暴击 🔥');
+      triggerCritShards(freshCard);
+    } else if (tier === 'busted') {
+      sfx.busted();
+      triggerP5Slash('busted', '💀 BUSTED!! // 当场大翻车 💀');
+    } else if (tier === 'success') {
+      sfx.success();
+    } else {
+      sfx.fail();
+    }
+
+    runBalatroChainSequence(entry?.chainPops || [], entry?.delta || {});
+
+    if (lastResolution?.enteredDanger) {
+      scheduleFx(() => sfx.dangerBeat(), 240);
+    }
+  };
+
+  const executeResolutionOnce = () => {
     if (customExec) {
       customExec();
     } else {
       lastResolution = resolveChoice(runState, content, choice.id, { allIn: useAllIn });
     }
-    const tier = lastResolution?.entry?.rollInfo?.tier;
-    if (tier === 'crit') {
-      sfx.crit();
-      renderPlay();
-      const card = document.getElementById('play-event-card');
-      triggerCritShards(card);
-    } else if (tier === 'busted') {
-      sfx.busted();
-      renderPlay();
-    } else if (tier === 'success') {
-      sfx.success();
-      renderPlay();
-    } else {
-      sfx.fail();
-      renderPlay();
-    }
-    if (lastResolution?.enteredDanger) {
-      setTimeout(() => sfx.dangerBeat(), 220);
-    }
-    keepCardComfortablyVisible();
   };
 
   if (prefersReducedMotion()) {
-    finishRoll();
+    executeResolutionOnce();
+    settleOutcomeUI();
     return;
   }
 
   isRolling = true;
-  elCard.innerHTML = `
-    <div class="event-stage">
-      <div class="event-meta-row">
-        <span class="stamp ${useAllIn ? 'stamp-red' : 'stamp-blue'}">${useAllIn ? '🔥 梭哈掷骰中…' : '🎲 命运掷骰中…'}</span>
-        <span class="strike-word">${esc(event.title)}</span>
-      </div>
-      <div class="dice-rolling-box">
-        <div class="dice-rolling-num" id="dice-live-num">00</div>
-        <div class="dice-rolling-meta">目标 ≤ ${calc.chance}% · 暴击 ≤ ${calc.critThreshold} · ${calc.bustedThreshold <= 100 ? `大翻车 ≥ ${calc.bustedThreshold}` : '免疫翻车'}</div>
-      </div>
-    </div>
-  `;
+  elDiceKicker.textContent = useAllIn ? '🔥 梭哈双骰砸桌中…' : '🎲 命运双骰砸桌中…';
+  elDiceKicker.classList.toggle('is-allin', Boolean(useAllIn));
+  elDiceResult.className = 'dice-stage-result';
+  elDiceResult.textContent = `目标线 ≤ ${calc.chance}% · 暴击 ≤ ${calc.critThreshold} · ${calc.bustedThreshold <= 100 ? `翻车 ≥ ${calc.bustedThreshold}` : '免疫翻车'}`;
+  elDicePair.classList.remove('rolling', 'landed');
+  elDiceOverlay.classList.remove('hidden');
+  void elDicePair.offsetWidth;
+  elDicePair.classList.add('rolling');
+
+  let resolved = false;
+  let settled = false;
+
+  const landNow = (instant = false) => {
+    if (activeDiceInterval) {
+      clearInterval(activeDiceInterval);
+      activeDiceInterval = null;
+    }
+    if (!resolved) {
+      resolved = true;
+      executeResolutionOnce();
+    }
+    if (instant) {
+      if (!settled) {
+        settled = true;
+        settleOutcomeUI();
+      }
+      return;
+    }
+
+    const ri = lastResolution?.entry?.rollInfo;
+    const split = splitRollToTwinDice(ri?.roll || 50);
+    elDieTensVal.textContent = split.tens;
+    elDieOnesVal.textContent = split.ones;
+    elDicePair.classList.remove('rolling');
+    void elDicePair.offsetWidth;
+    elDicePair.classList.add('landed');
+    sfx.diceLand();
+
+    const tierLabel = {
+      crit: '🔥 CRITICAL 暴击!',
+      success: ri?.flipped ? '⚡ 逆天翻盘!' : '✓ SUCCESS 检定过关',
+      fail: '✕ FAIL 检定未过',
+      busted: '💀 BUSTED 灾难翻车!',
+    }[ri?.tier || 'fail'];
+
+    elDiceResult.className = `dice-stage-result tier-${ri?.tier || 'fail'}`;
+    elDiceResult.textContent = `${split.tens} + ${split.ones} = ${ri?.roll} / 目标 ≤ ${ri?.chance}% · ${tierLabel}`;
+
+    scheduleFx(() => {
+      if (!settled) {
+        settled = true;
+        settleOutcomeUI();
+      }
+    }, 260);
+  };
+
+  activeDiceSkipFn = () => landNow(true);
 
   let step = 0;
   const totalSteps = 8;
-  const timer = setInterval(() => {
+  activeDiceInterval = setInterval(() => {
     step++;
-    const elNum = document.getElementById('dice-live-num');
-    if (elNum) {
-      const fake = Math.floor(Math.random() * 100) + 1;
-      elNum.textContent = String(fake).padStart(2, '0');
-    }
+    const fakeTens = String(Math.floor(Math.random() * 10) * 10).padStart(2, '0');
+    const fakeOnes = String(Math.floor(Math.random() * 10));
+    elDieTensVal.textContent = fakeTens;
+    elDieOnesVal.textContent = fakeOnes;
     sfx.diceTick(step);
     if (step >= totalSteps) {
-      clearInterval(timer);
-      finishRoll();
+      landNow(false);
     }
-  }, 36);
+  }, 52);
 }
 
 function executeReroll() {
   if (!lastResolution?.canReroll || isRolling) return;
+  closeHandPopups();
   const snap = lastResolution.preChoiceSnapshot;
   const cid = lastResolution.choiceId;
   const wasAllIn = lastResolution.allInActive;
@@ -1079,7 +1819,7 @@ function executeReroll() {
   if (!ev || !ch || !elCard) return;
 
   sfx.reroll();
-  runDiceSequenceAndResolve(elCard, ev, ch, wasAllIn, () => {
+  runDiceSequenceAndResolve(ch, wasAllIn, () => {
     const { state: nextState, resolution } = rerollChoice(snap, content, cid, { allIn: wasAllIn });
     runState = nextState;
     lastResolution = resolution;
@@ -1096,15 +1836,22 @@ function renderOutcomeInCard(elCard, resolution) {
   let rollHtml = '';
   if (ri) {
     const tierMeta = {
-      crit: { cls: 'roll-crit', stamp: 'CRITICAL!', desc: '🔥 大成功暴击' },
-      success: { cls: 'roll-win', stamp: 'SUCCESS', desc: ri.flipped ? '⚡ 逆天翻盘' : '✓ 检定成功' },
-      fail: { cls: 'roll-fail', stamp: 'FAIL', desc: '✕ 检定未过' },
-      busted: { cls: 'roll-busted', stamp: 'BUSTED!', desc: '💀 灾难大翻车' },
+      crit: { cls: 'roll-crit', stamp: 'CRITICAL!' },
+      success: { cls: 'roll-win', stamp: ri.flipped ? 'FLIPPED!' : 'SUCCESS' },
+      fail: { cls: 'roll-fail', stamp: 'FAIL' },
+      busted: { cls: 'roll-busted', stamp: 'BUSTED!' },
     }[ri.tier || (ri.success ? 'success' : 'fail')];
 
+    const split = splitRollToTwinDice(ri.roll);
     rollHtml = `
       <div class="roll-banner ${tierMeta.cls}">
-        <span>🎲 骰点 <strong>${ri.roll}</strong> / 目标 ≤ ${ri.chance}%${ri.allIn ? ' · 🔥梭哈×2' : ''}</span>
+        <span>
+          <span class="mini-dice-pair" aria-hidden="true">
+            <span class="mini-die mini-die-tens">${split.tens}</span>
+            <span class="mini-die mini-die-ones">${split.ones}</span>
+          </span>
+          <strong>${ri.roll}</strong> / 目标 ≤ ${ri.chance}%${ri.allIn ? ' · 🔥梭哈×2' : ''}
+        </span>
         <span class="roll-tier-stamp">${tierMeta.stamp}</span>
       </div>
     `;
@@ -1123,9 +1870,9 @@ function renderOutcomeInCard(elCard, resolution) {
       const t = content.tagsById.get(tid);
       if (!t) return '';
       if (t.negative) {
-        return `<div class="tag-curse-badge">💀 染上负面词条 ${esc(t.label)} — ${esc(t.passiveDesc)}</div>`;
+        return `<div class="tag-curse-badge">☠ 染上负面诅咒 ${esc(t.label)} — ${esc(t.passiveDesc)}</div>`;
       }
-      return `<div class="tag-gained-badge">🏷️ 获得永久词条 ${esc(t.label)} — ${esc(t.passiveDesc)}</div>`;
+      return `<div class="tag-gained-badge">🏷️ 入牌新词条 ${esc(t.label)} — ${esc(t.passiveDesc)}</div>`;
     })
     .join('');
 
@@ -1192,6 +1939,8 @@ function renderOutcomeInCard(elCard, resolution) {
   }
 
   document.getElementById('btn-next-turn').addEventListener('click', () => {
+    closeHandPopups();
+    cancelChainAndFloatFx();
     const wasFinished = resolution.finished;
     const actChanged = resolution.actChanged;
     const newAct = resolution.newAct;
@@ -1211,18 +1960,23 @@ function renderOutcomeInCard(elCard, resolution) {
         applyPalette();
         updateTopbar();
         renderPlay();
+        elMain.scrollTop = 0;
+        const freshCard = document.getElementById('play-event-card');
+        if (freshCard && !prefersReducedMotion()) {
+          freshCard.classList.add('fx-deal-in');
+          scheduleFx(() => freshCard.classList.remove('fx-deal-in'), 260);
+        }
         showActBanner(newAct);
         if (hasMarket) {
-          setTimeout(() => sfx.marketOpen(), 180);
+          scheduleFx(() => sfx.marketOpen(), 180);
         }
-        keepCardComfortablyVisible();
       });
     } else {
-      sfx.cardFlip();
-      applyPalette();
-      updateTopbar();
-      renderPlay();
-      keepCardComfortablyVisible();
+      transitionCardWithDeal(() => {
+        applyPalette();
+        updateTopbar();
+        renderPlay();
+      });
     }
   });
 }
@@ -1301,10 +2055,13 @@ function renderEndingStyleHeader(ending) {
 }
 
 function renderEnding() {
+  cancelAllFx();
+  closeHandPopups();
   currentView = 'ending';
   playShellMounted = false;
   elActBanner.classList.remove('show');
   clearTimeout(bannerTimer);
+  setTabletopMode('none');
   applyPalette();
   updateTopbar();
   updateDangerVignette();
@@ -1350,7 +2107,7 @@ function renderEnding() {
           享年 ${runState.age} 岁 · 时代「${esc(era?.name || '')}」 · ${runState.chronicle.length} 幕 · 暴击 ${runState.critCount || 0} 次 · 筹码 ${relics.length} 张
         </div>
 
-        <div class="stats-grid" aria-label="终局四维属性">${buildStatsHudInner()}</div>
+        <div class="stats-grid" aria-label="终局四维属性">${buildStaticStatsGridHtml()}</div>
 
         <blockquote class="poster-epitaph">“${esc(ending.epitaph)}”</blockquote>
         <p class="poster-desc">${esc(ending.desc)}</p>
@@ -1415,78 +2172,7 @@ function renderEnding() {
   document.getElementById('btn-ending-codex').addEventListener('click', () => openCodexModal('endings'));
 }
 
-// ==================== MODALS: BUILD INVENTORY, CHRONICLE, CODEX, HOW-TO ====================
-function openBuildInventoryModal() {
-  if (!runState) return;
-  const era = content.erasById.get(runState.eraId);
-  const talents = runState.talentIds.map((id) => content.talentsById.get(id)).filter(Boolean);
-  const relics = (runState.relicIds || []).map((id) => content.relicsById?.get(id)).filter(Boolean);
-  const tags = runState.tags.map((id) => content.tagsById.get(id)).filter(Boolean);
-  const contracts = runState.contracts || [];
-
-  const html = `
-    <div class="codex-card">
-      <div class="codex-card-title">🌐 时代背景：${esc(era.name)}</div>
-      <div class="codex-card-desc">${esc(era.effectDesc)}</div>
-    </div>
-    ${
-      contracts.length
-        ? contracts
-            .map(
-              (c) => `
-      <div class="codex-card" style="border-color:#E6322E;">
-        <div class="codex-card-title">⏳ 进行中对赌：${esc(c.name)}（剩 ${c.turnsLeft} 幕）</div>
-        <div class="codex-card-desc">到期验收条件：资产 ≥ ${c.targetWlth}，达标免还奖励，失败将强制罚没！</div>
-      </div>`
-            )
-            .join('')
-        : ''
-    }
-    ${
-      relics.length
-        ? relics
-            .map(
-              (r) => `
-      <div class="codex-card">
-        <div class="codex-card-top">
-          <span class="codex-card-title">🃏 ${esc(r.name)}</span>
-          <span class="rarity-pill rarity-legendary">${esc(r.badge)}</span>
-        </div>
-        <div class="codex-card-desc">✓ ${esc(r.effectDesc)}<br/>⚠ ${esc(r.riskDesc)}</div>
-      </div>`
-            )
-            .join('')
-        : '<div class="codex-card"><div class="codex-card-desc">尚未在转幕命运黑市签下筹码。</div></div>'
-    }
-    ${talents
-      .map(
-        (t) => `
-      <div class="codex-card">
-        <div class="codex-card-top">
-          <span class="codex-card-title">★ ${esc(t.name)}</span>
-          <span class="rarity-pill rarity-${t.rarity}">${RARITY_LABELS[t.rarity]}</span>
-        </div>
-        <div class="codex-card-desc">${esc(t.desc)}</div>
-      </div>`
-      )
-      .join('')}
-    ${tags
-      .map(
-        (t) => `
-      <div class="codex-card" ${t.negative ? 'style="border-color:#E6322E;"' : ''}>
-        <div class="codex-card-top">
-          <span class="codex-card-title">${t.negative ? '💀 ' : '🏷️ '}${esc(t.label)}</span>
-          <span class="rarity-pill">${t.negative ? '负面诅咒' : '永久词条'}</span>
-        </div>
-        <div class="codex-card-desc">${esc(t.desc)}（${esc(t.passiveDesc)}）</div>
-      </div>`
-      )
-      .join('')}
-  `;
-
-  openModal('本世完整构筑与筹码清单', html);
-}
-
+// ==================== MODALS: CHRONICLE, CODEX, HOW-TO ====================
 function openChronicleModal() {
   if (!runState || runState.chronicle.length === 0) {
     openModal('本世编年史', '<p style="margin:0;color:var(--ink-muted);">刚刚启程，尚未写下第一条人生记录。</p>');
@@ -1651,23 +2337,23 @@ function openCodexModal(tab = activeCodexTab) {
 
 function openHowToModal() {
   openModal(
-    'V2 玩法指南：高刺激博弈与命运黑市',
+    'V3 牌桌指南：竖排手牌 × 四大游戏级动效',
     `
       <div class="codex-card">
-        <div class="codex-card-title">🎲 四档暴击掷骰 & 主动战术</div>
-        <div class="codex-card-desc">每次概率检定包含 <strong>CRITICAL! 暴击</strong>（高倍收益+送战术次数）、<strong>SUCCESS</strong>、<strong>FAIL</strong> 与 <strong>BUSTED! 大翻车</strong>（惨痛惩罚+可能染上负面诅咒）。搭配 <strong>🔥梭哈×2</strong>、失败后 <strong>🎲不服改命重掷</strong> 与 <strong>🃏换牌重抽</strong>，把命运握在自己手里！</div>
+        <div class="codex-card-title">🎒 底部竖排手牌托盘（Balatro 牌桌美学）</div>
+        <div class="codex-card-desc">你的 <strong>☠ 负面诅咒 > 🃏 黑市筹码 > ★ 天赋 > # 局内词条</strong> 全部化作底部实体竖排手牌。点任意一张牌向上抽出并在正上方浮出详情卡（零位移不挤舞台），点右上角 <strong>全部 (N)</strong> 一键盘点全部构筑！</div>
       </div>
       <div class="codex-card">
-        <div class="codex-card-title">🃏 转幕命运黑市（18 张禁忌筹码）</div>
-        <div class="codex-card-desc">每跨入新一幕人生（ACT II / III / IV / V）都会开启命运黑市三选一：三年对赌杠杆、献血分红、黑红变现、残血双倍暴击、玻璃大炮……也可选择稳健休整回血跳过。</div>
+        <div class="codex-card-title">🃏 连锁计分弹跳 + 🎲 双骰砸桌爆数</div>
+        <div class="codex-card-desc">检定时两颗巴斯奎特粗框骰子砸桌落位，属性与词条从卡面爆散飘字；命中的筹码、天赋与词条在底部依次向上弹跳亮起并伴随升调音效，顶部四维同步跳数！</div>
       </div>
       <div class="codex-card">
-        <div class="codex-card-title">⚡ 绝境与负面词条反转</div>
-        <div class="codex-card-desc">低健康、低资产或背负 #失眠 / #社死 / #循环套现贷 时，多个事件会亮起专属「⚡ 绝境破局」选项，险中求富贵、荒诞翻盘！</div>
+        <div class="codex-card-title">⚡ 漫画斜切冲屏 + 🎴 甩卡拍桌换幕</div>
+        <div class="codex-card-desc">开启 <strong>🔥 梭哈×2</strong>、遭遇 <strong>⚡ 黑天鹅</strong> 或掷出 <strong>🔥 CRITICAL / 💀 BUSTED</strong> 时触发斜切漫画横幅；换幕与 <strong>🃏 换牌重抽</strong> 带实体甩飞与拍桌落位动效。</div>
       </div>
       <div class="codex-card">
-        <div class="codex-card-title">👑 5 套人生器物结局海报 & 16 组合成音效</div>
-        <div class="codex-card-desc">24 个结局按命运归属自动切换为「病历心电图 / 时代封面 / 复古明信片 / 美术馆展签 / 全息神谕」5 套视觉与高清 PNG 导出，右上角可一键开关纯 Web Audio 合成音效。</div>
+        <div class="codex-card-title">👑 24 结局 · 5 套人生器物海报 · 20 组合成音效</div>
+        <div class="codex-card-desc">完整保留 125 事件、18 黑市筹码、36 天赋与 5 套专属结局视觉（病历心电图 / 时代封面 / 复古明信片 / 美术馆展签 / 全息神谕），支持高清 PNG 导出与纯离线游玩。</div>
       </div>
     `
   );
@@ -1687,7 +2373,7 @@ function bindGlobalControls() {
   elBtnSfx.addEventListener('click', () => {
     const on = sfx.toggle();
     updateSfxButtonUI();
-    showToast(on ? '🔊 已开启 16 组巴斯奎特合成音效' : '🔇 已静音');
+    showToast(on ? '🔊 已开启 20 组巴斯奎特合成音效' : '🔇 已静音');
   });
 
   elBtnChronicle.addEventListener('click', () => {
@@ -1723,10 +2409,34 @@ function bindGlobalControls() {
     });
   });
 
+  // Hand Tray "全部 (N)" quick inventory toggle
+  elBtnHandAll.addEventListener('click', (e) => {
+    e.stopPropagation();
+    sfx.click();
+    if (handAllOpen) {
+      closeHandPopups();
+    } else {
+      selectedHandCardId = null;
+      elHandDetailPop.classList.add('hidden');
+      elHandScroll.querySelectorAll('.v-card.selected').forEach((el) => el.classList.remove('selected'));
+      handAllOpen = true;
+      renderHandAllPopup();
+    }
+  });
+
+  // Clicking on the twin dice overlay skips straight to landed outcome for fast players
+  elDiceOverlay.addEventListener('click', () => {
+    if (activeDiceSkipFn) activeDiceSkipFn();
+  });
+
+  // Clicking outside palette menu or hand detail popups dismisses them cleanly
   document.addEventListener('click', (e) => {
     if (!elPaletteMenu.classList.contains('hidden') && !elPaletteMenu.contains(e.target) && e.target !== elBtnPalette) {
       elPaletteMenu.classList.add('hidden');
       elBtnPalette.setAttribute('aria-expanded', 'false');
+    }
+    if ((selectedHandCardId || handAllOpen) && !elHandDock.contains(e.target)) {
+      closeHandPopups();
     }
   });
 

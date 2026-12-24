@@ -392,6 +392,63 @@ class RebirthSfx {
     } catch {}
   }
 
+  // ==================== 3.5 V3 TABLETOP JUICE SFX ====================
+  // 17. chainPop(step, isNegative): Balatro-style ascending crisp combo pop
+  chainPop(step = 0, isNegative = false) {
+    try {
+      const ctx = this._ready('chainPop', 24);
+      if (!ctx) return;
+      if (isNegative) {
+        const negNotes = [246.94, 220.0, 196.0, 174.61];
+        const f = negNotes[Math.min(negNotes.length - 1, Math.max(0, step))];
+        this._tone(ctx, { type: 'sawtooth', freq: f, freqEnd: f * 0.82, dur: 0.11, gain: 0.16, filterFreq: 850 });
+        this._noise(ctx, { dur: 0.03, gain: 0.08, filterType: 'lowpass', freq: 900 });
+        return;
+      }
+      const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+      const f = scale[Math.min(scale.length - 1, Math.max(0, step))];
+      this._tone(ctx, { type: 'triangle', freq: f, freqEnd: f * 1.03, dur: 0.13, gain: 0.24, attack: 0.003 });
+      this._tone(ctx, { type: 'sine', freq: f * 2, dur: 0.08, gain: 0.09, attack: 0.002 });
+      this._noise(ctx, { dur: 0.018, gain: 0.07, filterType: 'bandpass', freq: 2800, q: 2.0 });
+    } catch {}
+  }
+
+  // 18. cardSlap: crisp Slay-the-Spire tabletop card landing slap
+  cardSlap() {
+    try {
+      const ctx = this._ready('cardSlap', 35);
+      if (!ctx) return;
+      this._tone(ctx, { type: 'sine', freq: 165, freqEnd: 62, dur: 0.07, gain: 0.28, attack: 0.002 });
+      this._noise(ctx, { dur: 0.048, gain: 0.2, filterType: 'bandpass', freq: 1600, freqEnd: 650, q: 1.3 });
+    } catch {}
+  }
+
+  // 19. diceLand: crisp twin wooden dice table clack
+  diceLand() {
+    try {
+      const ctx = this._ready('diceLand', 40);
+      if (!ctx) return;
+      this._tone(ctx, { type: 'triangle', freq: 420, freqEnd: 210, start: 0, dur: 0.04, gain: 0.22, attack: 0.002 });
+      this._noise(ctx, { start: 0, dur: 0.025, gain: 0.16, filterType: 'bandpass', freq: 2200, q: 1.8 });
+      this._tone(ctx, { type: 'triangle', freq: 520, freqEnd: 260, start: 0.055, dur: 0.038, gain: 0.19, attack: 0.002 });
+      this._noise(ctx, { start: 0.055, dur: 0.022, gain: 0.14, filterType: 'bandpass', freq: 2600, q: 2.0 });
+    } catch {}
+  }
+
+  // 20. slashBanner(variant): Persona 5 comic diagonal whip-slash
+  slashBanner(variant = 'allin') {
+    try {
+      const ctx = this._ready('slashBanner', 80);
+      if (!ctx) return;
+      this._noise(ctx, { dur: 0.15, gain: 0.18, filterType: 'bandpass', freq: 750, freqEnd: 3400, q: 1.1 });
+      if (variant === 'busted') {
+        this._tone(ctx, { type: 'sawtooth', freq: 196, freqEnd: 98, start: 0.03, dur: 0.16, gain: 0.16, filterFreq: 760 });
+      } else {
+        this._tone(ctx, { type: 'sawtooth', freq: 293.66, freqEnd: 587.33, start: 0.02, dur: 0.12, gain: 0.13, filterFreq: 1400 });
+      }
+    } catch {}
+  }
+
   // ==================== 4. FIVE ENDING CODAS ====================
   ending(cardStyle = 'chill') {
     try {

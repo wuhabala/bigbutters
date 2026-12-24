@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>人生重开 · 五幕画布 | REBIRTH V2</title>
-  <meta name="description" content="巴斯奎特五幕变色 × 当代人生重开文字肉鸽 V2（多选项高刺激强博弈 · 离线 PWA）" />
+  <title>人生重开 · 五幕画布 | REBIRTH V3</title>
+  <meta name="description" content="巴斯奎特五幕变色 × 当代人生重开文字肉鸽 V3（三段式牌桌竖排手牌 × 四大游戏级强动效 · 离线 PWA）" />
   <meta name="theme-color" content="#E8DEC8" id="meta-theme-color" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -23,38 +23,82 @@
     <div class="paint-band band-3"></div>
   </div>
 
+  <!-- V3 VFX 2: Persona 5 Red-Black-Yellow Diagonal Comic Slash Banner -->
+  <div class="p5-slash-layer" id="p5-slash-layer" aria-hidden="true">
+    <div class="p5-slash-ribbon" id="p5-slash-ribbon">
+      <div class="p5-slash-stripes"></div>
+      <div class="p5-slash-inner">
+        <span class="p5-slash-text" id="p5-slash-text">🔥 ALL-IN!! // 孤注一掷 🔥</span>
+      </div>
+    </div>
+  </div>
+
   <!-- VFX 3: Ephemeral Oil-Paint Shard Burst Layer -->
   <div class="fx-burst-layer" id="fx-burst-layer" aria-hidden="true"></div>
 
-  <div class="app-shell">
-    <!-- Persistent Top Bar -->
-    <header class="topbar" role="banner">
-      <button type="button" class="topbar-brand" id="btn-home" aria-label="返回首页标题">
-        <svg class="brand-crown" viewBox="0 0 64 50" aria-hidden="true">
-          <path d="M6 42 L10 10 L24 28 L32 5 L40 28 L54 10 L58 42 Z" fill="var(--accent-3)" stroke="var(--border)" stroke-width="4.5" stroke-linejoin="miter"/>
-          <line x1="6" y1="47" x2="58" y2="45" stroke="var(--accent-1)" stroke-width="4" stroke-linecap="round"/>
-        </svg>
-        <span class="brand-title-wrap">
-          <span class="brand-title">五幕重开 ©</span>
-          <span class="brand-sub" id="topbar-sub">REBIRTH · V2</span>
-        </span>
-      </button>
+  <!-- V3 Floating FX Layer (Chain Pop Multipliers + Card Floating Deltas, non-blocking) -->
+  <div class="fx-float-layer" id="fx-float-layer" aria-hidden="true"></div>
 
-      <div class="topbar-actions">
-        <button type="button" class="icon-btn icon-btn-compact" id="btn-sfx" aria-pressed="true" title="开关合成音效">
-          <span id="sfx-icon">🔊</span>
-        </button>
-        <button type="button" class="icon-btn" id="btn-chronicle" title="本世编年史" style="display:none;">
-          <span>📜</span><span class="btn-hide-xs">史</span>
-        </button>
-        <button type="button" class="icon-btn" id="btn-codex" title="结局图鉴与轮回点数">
-          <span>👑</span><span id="codex-counter">0/24</span>
-        </button>
-        <button type="button" class="icon-btn palette-btn" id="btn-palette" aria-haspopup="true" aria-expanded="false" title="切换五幕色板">
-          <span class="palette-swatch-dot" aria-hidden="true"></span>
-          <span id="palette-btn-label">自动</span>
-        </button>
+  <!-- V3 VFX 4: Disco Elysium Physical Twin Dice Bounce Overlay -->
+  <div class="dice-stage-overlay hidden" id="dice-stage-overlay" aria-hidden="true">
+    <div class="dice-stage-panel" id="dice-stage-panel">
+      <div class="dice-stage-kicker" id="dice-stage-kicker">🎲 命运双骰掷出…</div>
+      <div class="dice-pair" id="dice-pair">
+        <div class="die-cube die-tens" id="die-tens">
+          <span class="die-sub-tag">十位</span>
+          <span class="die-face-val" id="die-tens-val">00</span>
+        </div>
+        <span class="die-plus">+</span>
+        <div class="die-cube die-ones" id="die-ones">
+          <span class="die-sub-tag">个位</span>
+          <span class="die-face-val" id="die-ones-val">0</span>
+        </div>
       </div>
+      <div class="dice-stage-result" id="dice-stage-result">目标线 ≤ 55%</div>
+    </div>
+  </div>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Stage 1: Persistent Top Fixed HUD -->
+    <header class="top-hud" id="top-hud" role="banner">
+      <div class="topbar">
+        <button type="button" class="topbar-brand" id="btn-home" aria-label="返回首页标题">
+          <svg class="brand-crown" viewBox="0 0 64 50" aria-hidden="true">
+            <path d="M6 42 L10 10 L24 28 L32 5 L40 28 L54 10 L58 42 Z" fill="var(--accent-3)" stroke="var(--border)" stroke-width="4.5" stroke-linejoin="miter"/>
+            <line x1="6" y1="47" x2="58" y2="45" stroke="var(--accent-1)" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-title-wrap">
+            <span class="brand-title">五幕重开 ©</span>
+            <span class="brand-sub" id="topbar-sub">REBIRTH · V3</span>
+          </span>
+        </button>
+
+        <!-- Compact Act / Age / Turn Stamp (Play & Black Market) -->
+        <div class="hud-act-stamp hidden" id="hud-act-stamp" aria-live="polite">
+          <span class="hud-act-roman" id="hud-act-roman">ACT I</span>
+          <span class="hud-act-age" id="hud-act-age">6岁</span>
+          <span class="hud-act-turn" id="hud-act-turn">1/17</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn icon-btn-compact" id="btn-sfx" aria-pressed="true" title="开关合成音效">
+            <span id="sfx-icon">🔊</span>
+          </button>
+          <button type="button" class="icon-btn icon-btn-compact" id="btn-chronicle" title="本世编年史" style="display:none;">
+            <span>📜</span>
+          </button>
+          <button type="button" class="icon-btn" id="btn-codex" title="结局图鉴与轮回点数">
+            <span>👑</span><span id="codex-counter">0/24</span>
+          </button>
+          <button type="button" class="icon-btn palette-btn" id="btn-palette" aria-haspopup="true" aria-expanded="false" title="切换五幕色板">
+            <span class="palette-swatch-dot" aria-hidden="true"></span>
+            <span id="palette-btn-label">自动</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact 4-Stat HUD Grid (Locked height inside top fixed HUD during Play/Market) -->
+      <div class="hud-stats-row hidden" id="hud-stats-row" aria-label="当前四维属性"></div>
     </header>
 
     <!-- Palette Switcher Popover -->
@@ -125,19 +169,43 @@
       <span class="strike-word" id="act-banner-strike" style="color:inherit;">标准答案</span>
     </div>
 
-    <!-- Main Dynamic View Root -->
-    <main id="app-main" aria-live="polite">
+    <!-- Stage 2: Middle Main Stage (Title / Draft / Play / Market / Ending) -->
+    <main class="main-stage" id="app-main" aria-live="polite">
       <section class="b-card" style="text-align:center;padding:36px 16px;">
         <p style="margin:0;font-weight:900;">正在铺开人生五幕画布…</p>
       </section>
     </main>
 
-    <footer class="footer-back-link">
+    <!-- Stage 3: Bottom Fixed Vertical Hand Tray Dock (Draft / Play / Black Market) -->
+    <aside class="hand-dock hidden" id="hand-dock" aria-label="本世构筑竖排手牌托盘">
+      <!-- Floating Horizontal Detail Card (position: absolute above tray, 0px layout shift!) -->
+      <div class="hand-detail-pop hidden" id="hand-detail-pop" role="region" aria-label="手牌详情"></div>
+
+      <!-- Floating Full Build Checklist ("全部 (N)", position: absolute above tray, 0px layout shift!) -->
+      <div class="hand-all-pop hidden" id="hand-all-pop" role="region" aria-label="全部构筑分类清单"></div>
+
+      <!-- Narrow Dock Header -->
+      <div class="hand-dock-head">
+        <div class="hand-dock-title">
+          <span id="hand-dock-label">🎒 本世构筑手牌</span>
+          <span class="hand-dock-hint" id="hand-dock-hint">点牌抽出</span>
+        </div>
+        <button type="button" class="hand-all-btn" id="btn-hand-all" aria-expanded="false">全部 (0)</button>
+      </div>
+
+      <!-- Vertical Hand Cards Track -->
+      <div class="hand-scroll" id="hand-scroll" role="list"></div>
+
+      <!-- Draft Dock Action Bar (visible only in Draft stage) -->
+      <div class="hand-draft-actions hidden" id="hand-draft-actions"></div>
+    </aside>
+
+    <footer class="footer-back-link" id="app-footer">
       <a href="/">← 返回大大黄油首页 bigbutters.top</a> · 零外部依赖离线 PWA
     </footer>
   </div>
 
-  <!-- Universal Bottom Sheet Modal (Chronicle / Codex / Build Details / Poster Preview) -->
+  <!-- Universal Bottom Sheet Modal (Chronicle / Codex / Poster Preview) -->
   <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-sheet">
       <div class="modal-head">

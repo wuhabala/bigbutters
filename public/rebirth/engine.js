@@ -407,7 +407,7 @@ export function computeChoiceChance(state, content, choice) {
   const eraBonus = era?.modifiers?.checkBonusByDomain?.[domain] || 0;
   if (eraBonus) {
     total += eraBonus;
-    breakdown.push({ label: `时代「${era.name}」`, value: eraBonus });
+    breakdown.push({ label: `时代「${era.name}」`, value: eraBonus, cardId: era.id, cardType: 'era' });
   }
 
   // Talent modifiers
@@ -423,7 +423,7 @@ export function computeChoiceChance(state, content, choice) {
     if (cb.minTags3 && state.tags.length >= 3) b += cb.minTags3;
     if (b !== 0) {
       total += b;
-      breakdown.push({ label: `天赋「${tal.name}」`, value: b });
+      breakdown.push({ label: `天赋「${tal.name}」`, value: b, cardId: tal.id, cardType: 'talent' });
     }
   }
 
@@ -438,7 +438,7 @@ export function computeChoiceChance(state, content, choice) {
     if ((choice.type === 'gamble' || choice.type === 'desperate') && p.checkBonusGamble) b += p.checkBonusGamble;
     if (b !== 0) {
       total += b;
-      breakdown.push({ label: tag.label, value: b });
+      breakdown.push({ label: tag.label, value: b, cardId: tag.id, cardType: tag.negative ? 'curse' : 'tag' });
     }
   }
 
@@ -454,22 +454,22 @@ export function computeChoiceChance(state, content, choice) {
     const h = rel.hooks || {};
     if (h.checkBonusAll) {
       total += h.checkBonusAll;
-      breakdown.push({ label: `筹码「${rel.name}」`, value: h.checkBonusAll });
+      breakdown.push({ label: `筹码「${rel.name}」`, value: h.checkBonusAll, cardId: rel.id, cardType: 'relic' });
     }
     if (h.lowHpBerserk && state.stats.hp <= h.lowHpBerserk.threshold) {
       total += h.lowHpBerserk.checkBonus || 0;
       critMult *= h.lowHpBerserk.critMult || 2;
       if (h.lowHpBerserk.immuneBusted) immuneBusted = true;
-      breakdown.push({ label: `残血「${rel.name}」`, value: h.lowHpBerserk.checkBonus || 0 });
+      breakdown.push({ label: `残血「${rel.name}」`, value: h.lowHpBerserk.checkBonus || 0, cardId: rel.id, cardType: 'relic' });
     }
     if (h.perNegativeTagCheckBonus && negTagCount > 0) {
       const b = negTagCount * h.perNegativeTagCheckBonus;
       total += b;
-      breakdown.push({ label: `诅咒转化「${rel.name}」`, value: b });
+      breakdown.push({ label: `诅咒转化「${rel.name}」`, value: b, cardId: rel.id, cardType: 'relic' });
     }
     if (h.lowWlthFuel && state.stats.wlth <= h.lowWlthFuel.threshold) {
       total += h.lowWlthFuel.checkBonus;
-      breakdown.push({ label: `穷疯了「${rel.name}」`, value: h.lowWlthFuel.checkBonus });
+      breakdown.push({ label: `穷疯了「${rel.name}」`, value: h.lowWlthFuel.checkBonus, cardId: rel.id, cardType: 'relic' });
     }
     if (h.critThresholdBonus) critBonus += h.critThresholdBonus;
     if (h.bustedThreshold) bustedThreshold = Math.max(bustedThreshold, h.bustedThreshold);
@@ -690,6 +690,11 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
   const talents = state.talentIds.map((id) => content.talentsById.get(id)).filter(Boolean);
   const relics = getRelics(state, content);
   const triggers = [];
+  const chainPops = [];
+  const pushChain = (cardId, cardType, label, statKeys = [], isNegative = false) => {
+    if (!cardId || !label) return;
+    chainPops.push({ cardId, cardType, label, statKeys, isNegative });
+  };
 
   // Activate ALL-IN if requested and eligible
   const allInActive = Boolean(wantAllIn && choice.check && (state.tactics?.allIn || 0) > 0);
@@ -709,6 +714,17 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
 
   if (choice.check) {
     const calc = computeChoiceChance(state, content, choice);
+    for (const b of calc.breakdown) {
+      if (b.cardId && b.value !== 0) {
+        pushChain(
+          b.cardId,
+          b.cardType,
+          `${b.value > 0 ? '+' : ''}${b.value}%`,
+          [choice.check.stat].filter(Boolean),
+          b.value < 0
+        );
+      }
+    }
     const roll = Math.floor(rng() * 100) + 1;
 
     if (roll <= calc.critThreshold) tier = 'crit';
@@ -727,6 +743,7 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
           kind: 'talent',
           text: '逆天改命！失败掷骰当场翻盘为成功',
         });
+        pushChain(schrodinger.id, 'talent', '⚡ 逆天翻盘', [choice.check.stat].filter(Boolean), false);
       }
     }
 
@@ -832,14 +849,19 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
   if ((choice.type === 'gamble' || choice.type === 'desperate' || allInActive) && isSuccess) {
     for (const rel of relics) {
       if (rel.hooks?.gambleWinMult) {
+        const affected = [];
         for (const k of STAT_KEYS) {
-          if (rawDelta[k] > 0) rawDelta[k] = Math.round(rawDelta[k] * rel.hooks.gambleWinMult);
+          if (rawDelta[k] > 0) {
+            rawDelta[k] = Math.round(rawDelta[k] * rel.hooks.gambleWinMult);
+            affected.push(k);
+          }
         }
         triggers.push({
           source: rel.name,
           kind: 'relic',
           text: `高风险正收益 ×${rel.hooks.gambleWinMult}！`,
         });
+        pushChain(rel.id, 'relic', `×${rel.hooks.gambleWinMult} 契约`, affected.length ? affected : ['wlth'], false);
       }
     }
   }
@@ -856,6 +878,7 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
         kind: 'talent',
         text: `高风险资产暴增 (+${extraWlth})，献祭健康 -${blood.hooks.onChoiceOutcome.highRiskExtraHpCost || 4}`,
       });
+      pushChain(blood.id, 'talent', `💰+${extraWlth} 献祭`, ['wlth', 'hp'], false);
     }
   }
 
@@ -867,11 +890,13 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
         const saved = Math.ceil(Math.abs(rawDelta.mind) * 0.5);
         rawDelta.mind += saved;
         triggers.push({ source: tal.name, kind: 'talent', text: `黑天鹅心态伤害减半 (+${saved})` });
+        pushChain(tal.id, 'talent', `护盾+${saved}`, ['mind'], false);
       }
       if (hook?.blackSwanWlthHalve && rawDelta.wlth < 0) {
         const saved = Math.ceil(Math.abs(rawDelta.wlth) * 0.5);
         rawDelta.wlth += saved;
         triggers.push({ source: tal.name, kind: 'talent', text: `反诈盾减免资产损失 (+${saved})` });
+        pushChain(tal.id, 'talent', `反诈+${saved}`, ['wlth'], false);
       }
     }
   }
@@ -888,26 +913,42 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
   for (const tagId of state.tags) {
     const tag = content.tagsById.get(tagId);
     if (tag?.passive?.gainMult) {
-      for (const [k, m] of Object.entries(tag.passive.gainMult)) gainMult[k] *= m;
+      for (const [k, m] of Object.entries(tag.passive.gainMult)) {
+        gainMult[k] *= m;
+        if (rawDelta[k] > 0) {
+          pushChain(tag.id, tag.negative ? 'curse' : 'tag', `×${m} ${STAT_META[k].label}`, [k], false);
+        }
+      }
     }
     if (tag?.passive?.lossMult) {
-      for (const [k, m] of Object.entries(tag.passive.lossMult)) lossMult[k] *= m;
+      for (const [k, m] of Object.entries(tag.passive.lossMult)) {
+        lossMult[k] *= m;
+        if (rawDelta[k] < 0) {
+          pushChain(tag.id, tag.negative ? 'curse' : 'tag', `损耗×${m}`, [k], m > 1);
+        }
+      }
     }
   }
   for (const rel of relics) {
     const h = rel.hooks || {};
     if (h.gainMultAll) {
+      const posKeys = STAT_KEYS.filter((k) => rawDelta[k] > 0);
       for (const k of STAT_KEYS) gainMult[k] *= h.gainMultAll;
+      if (posKeys.length > 0) pushChain(rel.id, 'relic', `×${h.gainMultAll} 火力`, posKeys, false);
     }
     if (h.lossMultAll) {
+      const negKeys = STAT_KEYS.filter((k) => rawDelta[k] < 0);
       for (const k of STAT_KEYS) lossMult[k] *= h.lossMultAll;
+      if (negKeys.length > 0) pushChain(rel.id, 'relic', `×${h.lossMultAll} 反噬`, negKeys, true);
     }
     if (h.mindLossMult) {
       lossMult.mind *= h.mindLossMult;
+      if (rawDelta.mind < 0) pushChain(rel.id, 'relic', '心态减半', ['mind'], false);
     }
     if (h.lowHpGainMult && state.stats.hp <= h.lowHpGainMult.threshold) {
       for (const k of STAT_KEYS) gainMult[k] *= h.lowHpGainMult.mult;
       triggers.push({ source: rel.name, kind: 'relic', text: `残血超频生效：正收益 ×${h.lowHpGainMult.mult}` });
+      pushChain(rel.id, 'relic', `×${h.lowHpGainMult.mult} 超频`, STAT_KEYS.filter((k) => rawDelta[k] > 0), false);
     }
     if (event.blackSwan && h.blackSwanShort) {
       for (const k of STAT_KEYS) lossMult[k] *= h.blackSwanShort.lossMult;
@@ -950,23 +991,28 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
     if (hook.hpLossToWlth && finalDelta.hp < 0) {
       finalDelta.wlth += hook.hpLossToWlth;
       triggers.push({ source: tal.name, kind: 'talent', text: `掉血换钱：资产 +${hook.hpLossToWlth}` });
+      pushChain(tal.id, 'talent', `💰+${hook.hpLossToWlth}`, ['wlth'], false);
     }
     if (hook.steadyBonus && choice.type === 'steady') {
       for (const [k, v] of Object.entries(hook.steadyBonus)) finalDelta[k] += v;
       triggers.push({ source: tal.name, kind: 'talent', text: '稳健摸鱼生效：健康 +3 心态 +2' });
+      pushChain(tal.id, 'talent', '摸鱼+3/+2', ['hp', 'mind'], false);
     }
     if (hook.gambleWinBonus && (choice.type === 'gamble' || choice.type === 'desperate') && isSuccess) {
       for (const [k, v] of Object.entries(hook.gambleWinBonus)) finalDelta[k] += v;
       triggers.push({ source: tal.name, kind: 'talent', text: '梭哈暴击：资产 +10 心态 +5' });
+      pushChain(tal.id, 'talent', '+10 赌徒', ['wlth', 'mind'], false);
     }
     if (hook.failToInt && rollInfo && !isSuccess) {
       finalDelta.int += hook.failToInt;
       if (hook.failToMind) finalDelta.mind += hook.failToMind;
       triggers.push({ source: tal.name, kind: 'talent', text: `失败复盘：智识 +${hook.failToInt} 心态 +${hook.failToMind || 0}` });
+      pushChain(tal.id, 'talent', `复盘+${hook.failToInt}`, ['int', 'mind'], false);
     }
     if (hook.socialDomainBonus && event.domain === 'social') {
       for (const [k, v] of Object.entries(hook.socialDomainBonus)) finalDelta[k] += v;
       triggers.push({ source: tal.name, kind: 'talent', text: '社牛加成：心态 +4 资产 +3' });
+      pushChain(tal.id, 'talent', '社牛+4/+3', ['mind', 'wlth'], false);
     }
   }
 
@@ -978,9 +1024,11 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
         state.tactics.allIn += 1;
         finalDelta.wlth += h.allInWinWlthBonus || 8;
         triggers.push({ source: rel.name, kind: 'relic', text: `梭哈胜出！返还 🔥梭哈 +1，资产 +${h.allInWinWlthBonus || 8}` });
+        pushChain(rel.id, 'relic', `返梭哈+${h.allInWinWlthBonus || 8}`, ['wlth'], false);
       } else {
         finalDelta.hp -= h.allInFailHpPenalty || 6;
         triggers.push({ source: rel.name, kind: 'relic', text: `梭哈失手反噬：健康 -${h.allInFailHpPenalty || 6}` });
+        pushChain(rel.id, 'relic', `反噬-${h.allInFailHpPenalty || 6}`, ['hp'], true);
       }
     }
     if (h.onRollFail && rollInfo && !isSuccess) {
@@ -992,16 +1040,19 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
         extra = '，并返还 🎲改命 +1';
       }
       triggers.push({ source: rel.name, kind: 'relic', text: `失败变现：智识 +${h.onRollFail.int} 资产 +${h.onRollFail.wlth}${extra}` });
+      pushChain(rel.id, 'relic', `变现+${h.onRollFail.int}/+${h.onRollFail.wlth}`, ['int', 'wlth'], false);
     }
     if (h.lowWlthFuel && state.stats.wlth <= h.lowWlthFuel.threshold && rollInfo && isSuccess) {
       finalDelta.wlth += h.lowWlthFuel.winWlth || 13;
       finalDelta.int += h.lowWlthFuel.winInt || 4;
       triggers.push({ source: rel.name, kind: 'relic', text: `穷疯了逆袭：资产 +${h.lowWlthFuel.winWlth} 智识 +${h.lowWlthFuel.winInt}` });
+      pushChain(rel.id, 'relic', `穷疯+${h.lowWlthFuel.winWlth}`, ['wlth', 'int'], false);
     }
     if (event.blackSwan && h.blackSwanShort) {
       finalDelta.wlth += h.blackSwanShort.wlth || 15;
       finalDelta.int += h.blackSwanShort.int || 5;
       triggers.push({ source: rel.name, kind: 'relic', text: `做空黑天鹅套利：损失减半，资产 +${h.blackSwanShort.wlth} 智识 +${h.blackSwanShort.int}` });
+      pushChain(rel.id, 'relic', `空单+${h.blackSwanShort.wlth}`, ['wlth', 'int'], false);
     }
     if (h.perTagBigWin && (tier === 'crit' || ((choice.type === 'gamble' || choice.type === 'desperate') && isSuccess)) && state.tags.length > 0) {
       const w = Math.min(h.perTagBigWin.cap || 14, state.tags.length * h.perTagBigWin.wlth);
@@ -1009,6 +1060,7 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
       finalDelta.wlth += w;
       finalDelta.mind += m;
       triggers.push({ source: rel.name, kind: 'relic', text: `词条杠杆变现：资产 +${w} 心态 +${m}` });
+      pushChain(rel.id, 'relic', `斜杠+${w}`, ['wlth', 'mind'], false);
     }
     if (h.steadyTonic && choice.type === 'steady') {
       finalDelta.hp += h.steadyTonic.hp || 3;
@@ -1018,6 +1070,7 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
         extra = ' · 🎲改命 +1';
       }
       triggers.push({ source: rel.name, kind: 'relic', text: `枸杞续命：健康 +${h.steadyTonic.hp}${extra}` });
+      pushChain(rel.id, 'relic', `枸杞+${h.steadyTonic.hp}`, ['hp'], false);
     }
   }
 
@@ -1053,6 +1106,7 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
         finalDelta.wlth += w;
         finalDelta.mind += m;
         triggers.push({ source: rel.name, kind: 'relic', text: `黑红变现：负面词条反赚资产 +${w} 心态 +${m}！` });
+        pushChain(rel.id, 'relic', `黑红+${w}`, ['wlth', 'mind'], false);
       }
     }
   }
@@ -1066,6 +1120,7 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
         const gain = bonus * gainedPosTags.length;
         for (const k of STAT_KEYS) finalDelta[k] += gain;
         triggers.push({ source: tal.name, kind: 'talent', text: `新词条联动：全属性 +${gain}` });
+        pushChain(tal.id, 'talent', `斜杠+${gain}`, [...STAT_KEYS], false);
       }
     }
   }
@@ -1084,38 +1139,45 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
       if (h[k]) {
         passiveDelta[k] += h[k];
         triggers.push({ source: tal.name, kind: 'talent', text: `每幕${STAT_META[k].label} +${h[k]}` });
+        pushChain(tal.id, 'talent', `${STAT_META[k].icon}+${h[k]}`, [k], false);
       }
     }
     if (h.compoundWlthPct && state.stats.wlth > 10) {
       const gain = clamp(Math.floor(state.stats.wlth * h.compoundWlthPct), 1, h.compoundCap || 8);
       passiveDelta.wlth += gain;
       triggers.push({ source: tal.name, kind: 'talent', text: `复利滚雪球：资产 +${gain}` });
+      pushChain(tal.id, 'talent', `复利+${gain}`, ['wlth'], false);
     }
     if (h.lowHpIntBonus && state.stats.hp < 50) {
       passiveDelta.int += h.lowHpIntBonus;
       triggers.push({ source: tal.name, kind: 'talent', text: `残血超频：智识 +${h.lowHpIntBonus}` });
+      pushChain(tal.id, 'talent', `超频+${h.lowHpIntBonus}`, ['int'], false);
     }
     if (h.perTagRandomCap && state.tags.length > 0) {
       const gain = Math.min(h.perTagRandomCap, state.tags.length);
       const rk = STAT_KEYS[Math.floor(rng() * STAT_KEYS.length)];
       passiveDelta[rk] += gain;
       triggers.push({ source: tal.name, kind: 'talent', text: `词条藏品联动：${STAT_META[rk].label} +${gain}` });
+      pushChain(tal.id, 'talent', `斜杠+${gain}`, [rk], false);
     }
     if (h.intSnowballThreshold && state.stats.int >= h.intSnowballThreshold) {
       passiveDelta.int += h.intSnowballInt || 3;
       passiveDelta.wlth += h.intSnowballWlth || 2;
       triggers.push({ source: tal.name, kind: 'talent', text: `心流滚雪球：智识 +${h.intSnowballInt || 3} 资产 +${h.intSnowballWlth || 2}` });
+      pushChain(tal.id, 'talent', `心流+${h.intSnowballInt || 3}`, ['int', 'wlth'], false);
     }
     if (h.socialLuckyChance && rng() < h.socialLuckyChance) {
       const rk = rng() < 0.5 ? 'wlth' : 'mind';
       const g = h.socialLuckyGain || 5;
       passiveDelta[rk] += g;
       triggers.push({ source: tal.name, kind: 'talent', text: `贵人搭线：${STAT_META[rk].label} +${g}` });
+      pushChain(tal.id, 'talent', `贵人+${g}`, [rk], false);
     }
     if (h.lowMindBounceThreshold && state.stats.mind < h.lowMindBounceThreshold && state.stats.mind > 0) {
       const g = h.lowMindBounceGain || 12;
       passiveDelta.mind += g;
       triggers.push({ source: tal.name, kind: 'talent', text: `自我和解触发：心态回弹 +${g}` });
+      pushChain(tal.id, 'talent', `和解+${g}`, ['mind'], false);
     }
   }
 
@@ -1126,11 +1188,13 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
         if (h.onTurnStart[k]) passiveDelta[k] += h.onTurnStart[k];
       }
       triggers.push({ source: rel.name, kind: 'relic', text: '每幕芯片超频：智识 +3 资产 +3 健康 -3' });
+      pushChain(rel.id, 'relic', '超频+3/+3', ['int', 'wlth', 'hp'], false);
     }
     if (h.compoundWlthPct && state.stats.wlth > 10) {
       const gain = clamp(Math.floor(state.stats.wlth * h.compoundWlthPct), 1, h.compoundCap || 11);
       passiveDelta.wlth += gain;
       triggers.push({ source: rel.name, kind: 'relic', text: `离岸复利生息：资产 +${gain}` });
+      pushChain(rel.id, 'relic', `生息+${gain}`, ['wlth'], false);
     }
   }
 
@@ -1148,6 +1212,7 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
             kind: 'relic',
             text: `资产达标（≥${ctr.targetWlth}），对赌免还并额外奖励！`,
           });
+          pushChain('rel_leverage_bet', 'relic', '✓ 对赌通关', ['wlth', 'mind'], false);
         } else {
           for (const [k, v] of Object.entries(ctr.failDelta || {})) passiveDelta[k] += v;
           if (ctr.failTag && !state.tags.includes(ctr.failTag) && content.tagsById.has(ctr.failTag)) {
@@ -1159,6 +1224,7 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
             kind: 'busted',
             text: `到期资产不足 ${ctr.targetWlth}，触发强制罚没并背上债务诅咒！`,
           });
+          pushChain('rel_leverage_bet', 'relic', '💀 对赌违约', ['wlth', 'mind'], true);
         }
       } else {
         remaining.push(ctr);
@@ -1173,9 +1239,23 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
   for (const tagId of state.tags) {
     const tag = content.tagsById.get(tagId);
     if (tag?.passive?.turnDelta) {
+      const parts = [];
+      const affected = [];
+      let isNeg = Boolean(tag.negative);
       for (const [k, v] of Object.entries(tag.passive.turnDelta)) {
-        if (v > 0) tagPosSum[k] += v;
-        else if (v < 0) tagNegSum[k] += v;
+        if (v > 0) {
+          tagPosSum[k] += v;
+          parts.push(`${STAT_META[k].icon}+${v}`);
+          affected.push(k);
+        } else if (v < 0) {
+          tagNegSum[k] += v;
+          parts.push(`${STAT_META[k].icon}${v}`);
+          affected.push(k);
+          isNeg = true;
+        }
+      }
+      if (parts.length > 0) {
+        pushChain(tag.id, tag.negative ? 'curse' : 'tag', parts.slice(0, 2).join(' '), affected, isNeg);
       }
     }
   }
@@ -1215,6 +1295,26 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
 
   const outcomeTextCombined = tierFlavor ? `${outcome.text} ${tierFlavor}` : outcome.text;
 
+  // Deduplicate chainPops per cardId while keeping priority order (curse > relic > talent > tag > era)
+  const dedupedChainMap = new Map();
+  for (const cp of chainPops) {
+    if (!dedupedChainMap.has(cp.cardId)) {
+      dedupedChainMap.set(cp.cardId, { ...cp, statKeys: [...new Set(cp.statKeys)] });
+    } else {
+      const prev = dedupedChainMap.get(cp.cardId);
+      if (prev.label !== cp.label && !prev.label.includes(cp.label)) {
+        prev.label = `${prev.label} ${cp.label}`;
+      }
+      prev.statKeys = [...new Set([...prev.statKeys, ...cp.statKeys])];
+      prev.isNegative = prev.isNegative && cp.isNegative;
+    }
+  }
+  const typeOrder = { curse: 0, relic: 1, talent: 2, tag: 3, era: 4 };
+  const finalChainPops = [...dedupedChainMap.values()]
+    .sort((a, b) => (typeOrder[a.cardType] ?? 9) - (typeOrder[b.cardType] ?? 9))
+    .slice(0, 7);
+  const triggeredCardIds = [...dedupedChainMap.keys()];
+
   const chronicleEntry = {
     turn: state.turn,
     act: state.act,
@@ -1231,6 +1331,8 @@ export function resolveChoice(state, content, choiceId, optionsOrRng = Math.rand
     gainedTags,
     removedTags,
     triggers,
+    chainPops: finalChainPops,
+    triggeredCardIds,
     frictionLabel: friction.label || '',
   };
   state.chronicle.push(chronicleEntry);
