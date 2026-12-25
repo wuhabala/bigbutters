@@ -12,9 +12,9 @@ export const STAT_META = {
 };
 
 export const ACTS = [
-  { id: 1, roman: 'ACT I',   name: '第一幕 · 觉醒与软件初体验', ageRange: [18, 24], turns: [1, 7],   vibe: '凌晨两点第一次下小蓝，每个0.3km都像命中注定' },
-  { id: 2, roman: 'ACT II',  name: '第二幕 · 名利场与欲望修罗场', ageRange: [25, 34], turns: [8, 15],  vibe: '巨富长、太古里与曼谷暗房，谁先认真谁先输' },
-  { id: 3, roman: 'ACT III', name: '第三幕 · 现实大考与终局抉择', ageRange: [35, 45], turns: [16, 22], vibe: '春节催婚、形婚剧本与岁月杀猪刀，终究要上岸或成神' },
+  { id: 1, roman: 'ACT I',   name: '第一幕 · 觉醒与软件初体验', ageRange: [18, 24], turns: [1, 5],   vibe: '凌晨两点第一次下小蓝，每个0.3km都像命中注定' },
+  { id: 2, roman: 'ACT II',  name: '第二幕 · 名利场与欲望修罗场', ageRange: [25, 34], turns: [6, 11],  vibe: '巨富长、太古里与曼谷暗房，谁先认真谁先输' },
+  { id: 3, roman: 'ACT III', name: '第三幕 · 现实大考与终局抉择', ageRange: [35, 45], turns: [12, 16], vibe: '春节催婚、形婚剧本与岁月杀猪刀，终究要上岸或成神' },
 ];
 
 export const SPECIES = [
@@ -495,7 +495,7 @@ export const ENDINGS = [
     quote: '“既然大家都发疯，那我就做分贝最高的那一只！”',
   },
 
-  // === 12+ 主线终局（满 22 回合抵达 45 岁） ===
+  // === 12+ 主线终局（满 16 回合抵达 45 岁） ===
   {
     id: 'end_taikooli',
     title: '太古里都市传说',

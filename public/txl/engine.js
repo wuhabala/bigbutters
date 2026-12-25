@@ -15,7 +15,7 @@ import { CORE_EVENTS } from './data/events-core.js';
 import { SPECIAL_EVENTS } from './data/events-special.js';
 import { EXTRA_EVENTS } from './data/events-extra.js';
 
-export const MAX_TURNS = 22;
+export const MAX_TURNS = 16;
 export const CODEX_STORAGE_KEY = 'txl_rebirth_codex_v1';
 
 export const ALL_EVENTS = [...CORE_EVENTS, ...SPECIAL_EVENTS, ...EXTRA_EVENTS];
@@ -41,16 +41,16 @@ export function getEndingById(id) {
 }
 
 export function getActForTurn(turn) {
-  if (turn <= 7) return ACTS[0];
-  if (turn <= 15) return ACTS[1];
+  if (turn <= 5) return ACTS[0];
+  if (turn <= 11) return ACTS[1];
   return ACTS[2];
 }
 
-// 22 回合映射到 18 → 45 岁（平滑三幕节奏）
+// 16 回合映射到 18 → 45 岁（平滑三幕节奏）
 const AGE_SCHEDULE = [
-  18, 19, 20, 21, 22, 23, 24,       // Act I  (turns 1–7)
-  25, 26, 27, 28, 29, 31, 32, 34,   // Act II (turns 8–15)
-  35, 37, 38, 40, 42, 43, 45,       // Act III (turns 16–22)
+  18, 19, 21, 22, 24,       // Act I  (turns 1–5)
+  25, 26, 27, 29, 31, 34,   // Act II (turns 6–11)
+  35, 37, 40, 42, 45,       // Act III (turns 12–16)
 ];
 
 export function getAgeForTurn(turn) {
@@ -204,13 +204,13 @@ export function pickNextEvent(state) {
   // 3) 若某幕临近尾声还没有标杆事件或关键链条，适度加权
   const weighted = eligible.map((ev) => {
     let w = ev.weight || 15;
-    if (ev.category === 'chain') w *= 1.7;
-    if (ev.category === 'species') w *= 1.35;
-    if (ev.category === 'evolve') w *= 1.25;
+    if (ev.category === 'chain') w *= 2.4;
+    if (ev.category === 'species') w *= 1.45;
+    if (ev.category === 'evolve') w *= 1.35;
     if (ev.category === 'landmark') {
-      if (act === 1 && state.turn >= 4) w *= 1.8;
-      if (act === 2 && state.turn >= 10) w *= 1.9;
-      if (act === 3 && state.turn >= 17) w *= 2.0;
+      if (act === 1 && state.turn >= 3) w *= 1.9;
+      if (act === 2 && state.turn >= 7) w *= 2.0;
+      if (act === 3 && state.turn >= 13) w *= 2.1;
     }
     if (ev.id === 'ev_landmark_er3am' && state.wild >= 55) w *= 1.8;
     if (ev.id === 'ev_extra_wild_afterparty' && state.wild >= 65) w *= 1.6;

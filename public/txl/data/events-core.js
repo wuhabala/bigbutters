@@ -264,7 +264,7 @@ export const CORE_EVENTS = [
     acts: [2, 3],
     weight: 34,
     category: 'landmark',
-    condition: (s) => s.wild >= 35 || s.turn >= 10,
+    condition: (s) => s.wild >= 35 || s.turn >= 7,
     meta: {
       distance: '医院急诊',
       status: '凌晨 03:17',
