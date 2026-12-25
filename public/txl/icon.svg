@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090B10"/>
+      <stop offset="100%" stop-color="#13192A"/>
+    </linearGradient>
+    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="55%" stop-color="#1DA1F2"/>
+      <stop offset="100%" stop-color="#FF2E93"/>
+    </linearGradient>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <rect x="6" y="6" width="116" height="116" rx="23" fill="none" stroke="url(#neon)" stroke-width="3" opacity="0.85"/>
+  <circle cx="64" cy="64" r="38" fill="none" stroke="#00E5FF" stroke-width="2" opacity="0.28" stroke-dasharray="6 6"/>
+  <circle cx="64" cy="64" r="24" fill="none" stroke="#FF2E93" stroke-width="2" opacity="0.45"/>
+  <path d="M64 26 L75 56 L104 56 L80 74 L89 102 L64 85 L39 102 L48 74 L24 56 L53 56 Z" fill="none" stroke="url(#neon)" stroke-width="4" stroke-linejoin="round" filter="url(#glow)"/>
+  <circle cx="96" cy="30" r="8" fill="#A3FF12" filter="url(#glow)"/>
+  <text x="64" y="71" text-anchor="middle" font-family="system-ui,-apple-system,sans-serif" font-weight="900" font-size="22" fill="#FFFFFF" letter-spacing="1">0.08</text>
+</svg>

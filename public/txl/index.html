@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>重生之我是gay佬 · 中国通讯录生存肉鸽</title>
+  <meta name="description" content="《重生之我是gay佬》V1：中国通讯录 R 级成人黑色喜剧文字肉鸽。16 大物种 × 5 大型号自由自选、15 大天赋、62 个高浓度黑话事件、直男翻译器与 15 大结局鉴定书。" />
+  <meta name="theme-color" content="#090B10" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="danger-edge" id="danger-edge" aria-hidden="true"></div>
+  <div class="fx-float-layer" id="fx-float-layer" aria-hidden="true"></div>
+  <div class="stamp-overlay hidden" id="stamp-overlay" aria-hidden="true">
+    <div class="stamp-badge" id="stamp-badge"></div>
+  </div>
+  <div class="act-banner-overlay hidden" id="act-banner" aria-hidden="true">
+    <div class="act-banner-inner">
+      <div class="act-banner-roman" id="act-banner-roman">ACT II</div>
+      <h2 class="act-banner-title" id="act-banner-title">第二幕 · 名利场与欲望修罗场</h2>
+      <p class="act-banner-vibe" id="act-banner-vibe"></p>
+    </div>
+  </div>
+
+  <div class="app-shell" id="app-shell">
+    <!-- 顶部常驻导航栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">重生之我是gay佬</span>
+      </div>
+      <nav class="topbar-actions" aria-label="快捷工具">
+        <button class="nav-pill nav-home hidden" id="btn-back-home" type="button" title="返回开局">
+          ↩ <span class="nav-label-hide-xs">重开</span>
+        </button>
+        <button class="nav-pill nav-glossary" id="btn-open-glossary" type="button">
+          📖 直男翻译器
+        </button>
+        <button class="nav-pill nav-codex" id="btn-open-codex" type="button">
+          🏆 图鉴 <span class="codex-count" id="codex-count-badge">0/15</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <!-- 视图 1：开局建号（16物种 + 5型号 + 毒舌判词） -->
+      <section class="view" id="view-setup">
+        <div class="hero-card">
+          <div class="hero-kicker">● 距离 0.08km · 刚刚活跃 · 18+ 成人黑色喜剧</div>
+          <h1 class="hero-title">重生之我是gay佬</h1>
+          <p class="hero-sub">
+            中国通讯录生存肉鸽 V1。从 18 岁第一次下载小蓝，到 45 岁太古里成神或青灯古佛——撞号、暗房、已婚主管、72h 小红盾与春节形婚修罗场，全靠你的五维与一张嘴硬扛！
+          </p>
+          <div class="hero-meta-row">
+            <button class="btn btn-random" id="btn-random-hero" type="button">🎲 随机投胎</button>
+            <span class="hero-chip">🧬 16 大物种全开放</span>
+            <span class="hero-chip">🏷️ 5 大型号（含 Side/未知）</span>
+            <span class="hero-chip">🔥 62 个高梗事件</span>
+            <span class="hero-chip">🏆 15 大结局图鉴</span>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2 class="section-title">A. 选择你的通讯录物种 <span class="section-hint" id="species-selected-label"></span></h2>
+          <button class="btn btn-ghost" id="btn-random-roll" type="button" style="padding:6px 12px;font-size:0.8rem;">🎲 手气随机</button>
+        </div>
+        <div class="species-grid" id="species-grid"></div>
+
+        <div class="section-head">
+          <h2 class="section-title">B. 选择你的初始型号</h2>
+          <span class="section-hint">选「未知」将在局内【觉醒之夜】现场定型</span>
+        </div>
+        <div class="role-grid" id="role-grid"></div>
+
+        <div class="verdict-box" id="verdict-box">
+          <div class="verdict-header">
+            <span class="verdict-kicker">⚡ 开局毒舌判词</span>
+            <span class="verdict-passive-chip" id="verdict-passive-chip"></span>
+          </div>
+          <p class="verdict-text" id="verdict-text"></p>
+          <div class="preview-stats" id="preview-stats"></div>
+          <div class="verdict-actions">
+            <button class="btn btn-random" id="btn-random-bottom" type="button">🎲 换个投胎</button>
+            <button class="btn btn-primary" id="btn-to-talents" type="button">抽取天赋（6选3）→ 开启人生</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 视图 2：15 天赋抽 6 选 3 -->
+      <section class="view hidden" id="view-talents">
+        <div class="talent-banner">
+          <div class="talent-combo-line" id="talent-combo-line"></div>
+          <p class="verdict-text" id="talent-verdict-recap" style="margin:0;font-size:0.94rem;color:var(--text-dim);"></p>
+        </div>
+
+        <div class="section-head" style="margin-top:8px;">
+          <h2 class="section-title">抽取你的 3 个 R 级天赋 <span class="section-hint" id="talent-picked-count">已选 0 / 3</span></h2>
+          <button class="btn btn-ghost" id="btn-reroll-talents" type="button" style="padding:6px 12px;font-size:0.8rem;">🔄 换一批</button>
+        </div>
+        <div class="talent-grid" id="talent-grid"></div>
+
+        <div class="talent-footer">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-ghost" id="btn-talent-back" type="button">← 返回重选</button>
+            <button class="btn btn-secondary" id="btn-talent-auto" type="button">✨ 一键随机选 3</button>
+          </div>
+          <button class="btn btn-primary" id="btn-start-run" type="button" disabled>正式发车 · 18岁上线小蓝 →</button>
+        </div>
+      </section>
+
+      <!-- 视图 3：局内主循环 -->
+      <section class="view hidden" id="view-game">
+        <div class="hud-card">
+          <div class="hud-top-row">
+            <div class="hud-progress">
+              <span class="act-pill" id="hud-act">ACT I</span>
+              <span class="age-pill" id="hud-age">18 岁</span>
+              <span class="turn-pill" id="hud-turn">第 1 / 22 回合</span>
+            </div>
+            <div class="status-pills" id="hud-status-pills"></div>
+          </div>
+          <div class="stats-row" id="hud-stats"></div>
+          <div class="tag-strip hidden" id="hud-tags"></div>
+        </div>
+
+        <article class="event-card" id="event-card">
+          <div class="blue-app-bar">
+            <div class="blue-profile">
+              <div class="blue-avatar">
+                <span id="ev-avatar-emoji">💬</span>
+                <span class="blue-avatar-dot"></span>
+              </div>
+              <div class="blue-meta-lines">
+                <div class="blue-meta-top">
+                  <span id="ev-distance">0.08km</span>
+                  <span>·</span>
+                  <span id="ev-status">刚刚活跃</span>
+                </div>
+                <div class="blue-meta-sub" id="ev-profile">182 / 78 / 0.5</div>
+              </div>
+            </div>
+            <span class="ev-badge" id="ev-badge">事件</span>
+          </div>
+
+          <div class="event-body-wrap">
+            <div class="event-location" id="ev-location">📍</div>
+            <h2 class="event-title" id="ev-title"></h2>
+            <p class="event-body" id="ev-body"></p>
+
+            <div class="choices-list" id="choices-list"></div>
+
+            <div class="result-panel hidden" id="result-panel">
+              <div class="result-top-row">
+                <span class="result-outcome-pill" id="result-outcome-pill">结算</span>
+                <span class="result-roll" id="result-roll"></span>
+              </div>
+              <p class="result-text" id="result-text"></p>
+              <div class="delta-row" id="result-deltas"></div>
+              <div class="special-callout hidden" id="result-special"></div>
+              <div class="result-next-row">
+                <button class="btn btn-primary" id="btn-next-turn" type="button">下一回合 →</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 视图 4：结局鉴定书 -->
+      <section class="view hidden" id="view-ending">
+        <div class="cert-card" id="cert-card">
+          <div class="cert-top">
+            <div>
+              <div class="cert-kicker">
+                <span class="cert-badge" id="cert-badge">终局认证</span>
+                <span class="new-badge hidden" id="cert-new-badge">NEW 图鉴解锁!</span>
+              </div>
+              <h2 class="cert-title" id="cert-title"></h2>
+            </div>
+            <div class="grade-stamp">
+              <span class="grade-letter" id="cert-grade">S</span>
+              <span class="grade-score" id="cert-score">0 分</span>
+            </div>
+          </div>
+
+          <div class="cert-meta-grid">
+            <div class="cert-meta-box">
+              <div class="cert-meta-label">物种演变轨迹</div>
+              <div class="cert-meta-val" id="cert-species-chain"></div>
+            </div>
+            <div class="cert-meta-box">
+              <div class="cert-meta-label">最终型号 / 柜门 / 防护</div>
+              <div class="cert-meta-val" id="cert-role-status"></div>
+            </div>
+          </div>
+
+          <div class="cert-stats" id="cert-stats"></div>
+          <div class="cert-summary" id="cert-summary"></div>
+          <p class="cert-quote" id="cert-quote"></p>
+
+          <div id="cert-highlights-wrap">
+            <div class="cert-meta-label" style="margin-bottom:6px;">一生高光名场面</div>
+            <ul class="cert-highlights" id="cert-highlights"></ul>
+          </div>
+
+          <div class="tag-strip" id="cert-tags"></div>
+        </div>
+
+        <div class="cert-actions">
+          <button class="btn btn-primary" id="btn-gen-poster" type="button">🖼️ 生成鉴定书图片</button>
+          <button class="btn btn-secondary" id="btn-copy-share" type="button">📋 复制分享文案</button>
+          <button class="btn btn-ghost" id="btn-ending-codex" type="button">🏆 查看图鉴</button>
+          <button class="btn btn-random" id="btn-play-again" type="button">🎲 再来一局</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 弹窗：直男翻译器（黑话词典） -->
+  <div class="modal-backdrop hidden" id="modal-glossary" role="dialog" aria-modal="true" aria-labelledby="glossary-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 class="modal-title" id="glossary-modal-title">📖 直男翻译器 · 通讯录黑话词典</h3>
+        <button class="modal-close" type="button" data-close="modal-glossary" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <input class="search-input" id="glossary-search" type="search" placeholder="搜索黑话（如：淋语、撞号、小红盾、Side、CD）..." />
+        <div class="filter-row" id="glossary-filters"></div>
+        <div class="glossary-list" id="glossary-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：图鉴收集 -->
+  <div class="modal-backdrop hidden" id="modal-codex" role="dialog" aria-modal="true" aria-labelledby="codex-modal-title">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 class="modal-title" id="codex-modal-title">🏆 通讯录人生图鉴</h3>
+        <button class="modal-close" type="button" data-close="modal-codex" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="codex-summary-row" id="codex-summary"></div>
+
+        <div class="section-head" style="margin-top:4px;">
+          <h4 class="section-title" style="font-size:0.94rem;">结局图鉴（<span id="codex-end-progress">0/15</span>）</h4>
+        </div>
+        <div class="codex-grid" id="codex-endings"></div>
+
+        <div class="section-head">
+          <h4 class="section-title" style="font-size:0.94rem;">物种图鉴（<span id="codex-sp-progress">0/16</span>）</h4>
+          <span class="section-hint">青色描边为已通过进化达成</span>
+        </div>
+        <div class="codex-sp-wrap" id="codex-species"></div>
+
+        <div class="section-head">
+          <h4 class="section-title" style="font-size:0.94rem;">型号图鉴（<span id="codex-role-progress">0/5</span>）</h4>
+        </div>
+        <div class="codex-sp-wrap" id="codex-roles"></div>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+          <button class="btn btn-danger" id="btn-reset-codex" type="button" style="padding:7px 14px;font-size:0.8rem;">清空本地图鉴存档</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：海报预览与下载 -->
+  <div class="modal-backdrop hidden" id="modal-poster" role="dialog" aria-modal="true" aria-labelledby="poster-modal-title">
+    <div class="modal-panel" style="max-width:520px;">
+      <div class="modal-head">
+        <h3 class="modal-title" id="poster-modal-title">🖼️ 通讯录人生鉴定书（长按/点击保存）</h3>
+        <button class="modal-close" type="button" data-close="modal-poster" aria-label="关闭">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="poster-preview-wrap">
+          <img class="poster-preview-img" id="poster-preview-img" alt="通讯录人生鉴定书分享图" />
+          <div style="display:flex;gap:10px;width:100%;">
+            <a class="btn btn-primary" id="btn-download-poster" download="txl-certificate.png" style="flex:1;text-decoration:none;">⬇️ 下载 PNG 图片</a>
+            <button class="btn btn-secondary" id="btn-poster-copy" type="button" style="flex:1;">📋 复制配文</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
