@@ -1,5 +1,5 @@
 // public/txl/poster.js
-// 生成「通讯录人生鉴定书」分享长图（Canvas 2D 纯前端零依赖）+ 文案拼接
+// 生成「0.08km 人生鉴定书」分享长图（Canvas 2D 纯前端零依赖）+ 文案拼接
 
 import { STAT_KEYS, STAT_META } from './data/meta.js';
 
@@ -51,14 +51,15 @@ export function buildShareText(state, summary) {
     : '';
 
   return [
-    `【通讯录人生鉴定书】《重生之我是gay佬》`,
+    `【0.08km 人生鉴定书】`,
+    `我刚在《0.08km》刷完 ${state.timeline.length} 回合，活到了 ${state.age} 岁！`,
     `最终称号：${summary.ending.title}（评级 ${summary.grade} / 总分 ${summary.score}）`,
     `物种轨迹：${chainText} ｜ 型号：${roleText}`,
     `五维：天菜 ${state.face} · 名媛 ${state.clout} · 淋力 ${state.diva} · 道心 ${state.san} · 浪值 ${state.wild}`,
     `状态：柜门「${state.closet}」${state.shield ? ` · 防护「${state.shield}」` : ''}`,
     `金句：${summary.ending.quote}${topHighlight}`,
     tagLine,
-    `来测你的物种与结局：https://bigbutters.top/txl/`,
+    `深夜刷新档案，看看你能刷到哪个结局：https://bigbutters.top/txl/`,
   ].join('\n');
 }
 
@@ -98,13 +99,15 @@ export function renderCertificateCanvas(state, summary) {
   ctx.lineWidth = 3;
   ctx.stroke();
 
-  // 顶部小蓝条
-  ctx.fillStyle = 'rgba(0, 229, 255, 0.14)';
-  roundRect(ctx, 64, 66, 260, 42, 21);
-  ctx.fill();
+  // 顶部状态条
+  const badgeText = '● 0.08km 人生鉴定书';
   ctx.font = `700 20px ${font}`;
+  const badgeW = Math.ceil(ctx.measureText(badgeText).width) + 44;
+  ctx.fillStyle = 'rgba(0, 229, 255, 0.14)';
+  roundRect(ctx, 64, 66, badgeW, 42, 21);
+  ctx.fill();
   ctx.fillStyle = '#00E5FF';
-  ctx.fillText('● 通讯录人生鉴定书 · V1', 86, 94);
+  ctx.fillText(badgeText, 86, 94);
 
   ctx.textAlign = 'right';
   ctx.fillStyle = '#8B9BB4';
@@ -260,7 +263,7 @@ export function renderCertificateCanvas(state, summary) {
   // 页脚水印
   ctx.fillStyle = '#6C7A93';
   ctx.font = `600 18px ${font}`;
-  ctx.fillText('《重生之我是gay佬》 · 中国通讯录 R 级文字肉鸽', 64, H - 64);
+  ctx.fillText('《0.08km》 · 深夜刷新档案', 64, H - 64);
   ctx.textAlign = 'right';
   ctx.fillStyle = '#00E5FF';
   ctx.font = `700 19px ${font}`;

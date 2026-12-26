@@ -1,5 +1,5 @@
 // public/txl/app.js
-// 《重生之我是gay佬》V1 — 主界面交互控制器
+// 《0.08km》— 主界面交互控制器
 
 import {
   ACTS,
@@ -579,7 +579,7 @@ function openPosterModal() {
   $('poster-preview-img').src = dataUrl;
   const dl = $('btn-download-poster');
   dl.href = dataUrl;
-  dl.download = `txl-life-${app.lastSummary.ending.id}.png`;
+  dl.download = `008km-life-${app.lastSummary.ending.id}.png`;
   openModal('modal-poster');
 }
 

@@ -1,5 +1,5 @@
 // public/txl/data/meta.js
-// 《重生之我是gay佬》V1 — 16大物种、5大型号、毒舌判词、15大R级天赋、直男翻译器词典、15大结局
+// 《0.08km》— 16大物种、5大型号、毒舌判词、15大天赋、直男翻译器词典、15大结局
 
 export const STAT_KEYS = ['face', 'clout', 'diva', 'san', 'wild'];
 

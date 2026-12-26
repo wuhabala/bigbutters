@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>重生之我是gay佬 · 中国通讯录生存肉鸽</title>
-  <meta name="description" content="《重生之我是gay佬》V1：中国通讯录 R 级成人黑色喜剧文字肉鸽。16 大物种 × 5 大型号自由自选、15 大天赋、62 个高浓度黑话事件、直男翻译器与 15 大结局鉴定书。" />
+  <title>0.08km — 深夜刷新 · 16 回合都市生存录</title>
+  <meta name="description" content="《0.08km》：深夜刷新 · 16 回合都市生存录。16 大物种 × 5 大初始型号自由自选、15 大天赋、62 个高梗都市事件、直男翻译器与 15 大结局人生鉴定书。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="0.08km — 深夜刷新 · 16 回合都市生存录" />
+  <meta property="og:description" content="深夜刷新 · 16 回合都市生存录。16 大物种 × 5 大初始型号、15 大天赋、62 个高梗都市事件与 15 大结局人生鉴定书。" />
+  <meta property="og:url" content="https://bigbutters.top/txl/" />
   <meta name="theme-color" content="#090B10" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="stylesheet" href="./styles.css" />
@@ -28,7 +32,7 @@
     <header class="topbar">
       <div class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-title">重生之我是gay佬</span>
+        <span class="brand-title">0.08km</span>
       </div>
       <nav class="topbar-actions" aria-label="快捷工具">
         <button class="nav-pill nav-home hidden" id="btn-back-home" type="button" title="返回开局">
@@ -47,10 +51,10 @@
       <!-- 视图 1：开局建号（16物种 + 5型号 + 毒舌判词） -->
       <section class="view" id="view-setup">
         <div class="hero-card">
-          <div class="hero-kicker">● 距离 0.08km · 刚刚活跃 · 18+ 成人黑色喜剧</div>
-          <h1 class="hero-title">重生之我是gay佬</h1>
+          <div class="hero-kicker">● 凌晨一点 · 刚刚活跃 · 都市黑色幽默</div>
+          <h1 class="hero-title">0.08km</h1>
           <p class="hero-sub">
-            中国通讯录生存肉鸽 V1。从 18 岁第一次下载小蓝，到 45 岁太古里成神或青灯古佛——撞号、暗房、已婚主管、72h 小红盾与春节形婚修罗场，全靠你的五维与一张嘴硬扛！
+            深夜刷新 · 16 回合都市生存录。从 18 岁第一次上线，到 45 岁太古里成神或青灯古佛——撞号、暗房、已婚主管、72h 小红盾与春节形婚修罗场，全靠你的五维与一张嘴硬扛！
           </p>
           <div class="hero-meta-row">
             <button class="btn btn-random" id="btn-random-hero" type="button">🎲 随机投胎</button>
@@ -62,7 +66,7 @@
         </div>
 
         <div class="section-head">
-          <h2 class="section-title">A. 选择你的通讯录物种 <span class="section-hint" id="species-selected-label"></span></h2>
+          <h2 class="section-title">A. 选择你的初始物种 <span class="section-hint" id="species-selected-label"></span></h2>
           <button class="btn btn-ghost" id="btn-random-roll" type="button" style="padding:6px 12px;font-size:0.8rem;">🎲 手气随机</button>
         </div>
         <div class="species-grid" id="species-grid"></div>
@@ -95,7 +99,7 @@
         </div>
 
         <div class="section-head" style="margin-top:8px;">
-          <h2 class="section-title">抽取你的 3 个 R 级天赋 <span class="section-hint" id="talent-picked-count">已选 0 / 3</span></h2>
+          <h2 class="section-title">抽取你的 3 个天赋 <span class="section-hint" id="talent-picked-count">已选 0 / 3</span></h2>
           <button class="btn btn-ghost" id="btn-reroll-talents" type="button" style="padding:6px 12px;font-size:0.8rem;">🔄 换一批</button>
         </div>
         <div class="talent-grid" id="talent-grid"></div>
@@ -235,7 +239,7 @@
   <div class="modal-backdrop hidden" id="modal-codex" role="dialog" aria-modal="true" aria-labelledby="codex-modal-title">
     <div class="modal-panel">
       <div class="modal-head">
-        <h3 class="modal-title" id="codex-modal-title">🏆 通讯录人生图鉴</h3>
+        <h3 class="modal-title" id="codex-modal-title">🏆 0.08km 人生图鉴</h3>
         <button class="modal-close" type="button" data-close="modal-codex" aria-label="关闭">×</button>
       </div>
       <div class="modal-body">
@@ -268,14 +272,14 @@
   <div class="modal-backdrop hidden" id="modal-poster" role="dialog" aria-modal="true" aria-labelledby="poster-modal-title">
     <div class="modal-panel" style="max-width:520px;">
       <div class="modal-head">
-        <h3 class="modal-title" id="poster-modal-title">🖼️ 通讯录人生鉴定书（长按/点击保存）</h3>
+        <h3 class="modal-title" id="poster-modal-title">🖼️ 0.08km 人生鉴定书（长按/点击保存）</h3>
         <button class="modal-close" type="button" data-close="modal-poster" aria-label="关闭">×</button>
       </div>
       <div class="modal-body">
         <div class="poster-preview-wrap">
-          <img class="poster-preview-img" id="poster-preview-img" alt="通讯录人生鉴定书分享图" />
+          <img class="poster-preview-img" id="poster-preview-img" alt="0.08km 人生鉴定书分享图" />
           <div style="display:flex;gap:10px;width:100%;">
-            <a class="btn btn-primary" id="btn-download-poster" download="txl-certificate.png" style="flex:1;text-decoration:none;">⬇️ 下载 PNG 图片</a>
+            <a class="btn btn-primary" id="btn-download-poster" download="008km-certificate.png" style="flex:1;text-decoration:none;">⬇️ 下载 PNG 图片</a>
             <button class="btn btn-secondary" id="btn-poster-copy" type="button" style="flex:1;">📋 复制配文</button>
           </div>
         </div>
